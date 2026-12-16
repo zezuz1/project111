@@ -109,6 +109,7 @@ header>div:first-child{flex:1 1 300px}
 .pi img+img{transform:rotateY(180deg)}
 @media(prefers-reduced-motion:reduce){.pi{transition:none}}
 .vid{max-width:1100px;margin:0 auto;padding:40px 20px 64px}
+.vplay{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);border-radius:18px;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.45)}
 .vbox{aspect-ratio:16/9;display:grid;place-content:center;gap:8px;text-align:center;padding:24px;border:1.5px dashed var(--faint);border-radius:18px;background:var(--card)}
 .vbox svg{width:56px;min-width:0;margin:0 auto 8px}
 .vbox h2{margin:0;font:800 clamp(24px,3.4vw,36px)/1.1 "Inter Tight",sans-serif}
@@ -155,11 +156,7 @@ header>div:first-child{flex:1 1 300px}
 </section>
 </main>
 <section class="vid" id="p-video" role="tabpanel" aria-labelledby="tab-video" hidden>
- <!-- Video hazır olunca .vbox içini <iframe> ya da <video> ile değiştirin -->
- <div class="vbox" id="vbox">
-  <svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="26" fill="none" stroke="var(--blue)" stroke-width="2.5"/><path d="M23 18l16 10-16 10z" fill="var(--blue)"/></svg>
-  <h2 id="vh"></h2><p id="vp"></p>
- </div>
+ <video class="vplay" id="vplayer" controls playsinline preload="metadata" src="video/istanbul-courier-city-en.mp4"></video>
 </section>
 <section class="uc" id="p-cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
  <div class="ulh"><div><h2 lang="en">Unlearning Cards</h2><p class="lead" id="uclead"></p></div><button class="ghost" id="ucflip"></button></div>
@@ -399,7 +396,7 @@ ucf.onclick=()=>{const all=ucAll();for(const b of pcs)if((b.getAttribute('aria-p
 function applyLang(){
   const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
   $('h1').textContent=t.h1;$('intro').textContent=t.intro;$('ulh').textContent=t.ulh;$('ullead').textContent=t.ullead;
-  $('tab-map').textContent=t.tabMap;$('tab-video').textContent=t.tabVideo;$('tablist').setAttribute('aria-label',t.tabs);$('uclead').textContent=t.uclead;$('ucs1').textContent=t.ucs1;$('ucs2').textContent=t.ucs2;syncUC();$('home').setAttribute('aria-label',t.home);$('gohome').setAttribute('aria-label',t.home);$('gohome').title=t.home;$('vh').textContent=t.vh;$('vp').textContent=t.vp;
+  $('tab-map').textContent=t.tabMap;$('tab-video').textContent=t.tabVideo;$('tablist').setAttribute('aria-label',t.tabs);$('uclead').textContent=t.uclead;$('ucs1').textContent=t.ucs1;$('ucs2').textContent=t.ucs2;syncUC();$('home').setAttribute('aria-label',t.home);$('gohome').setAttribute('aria-label',t.home);$('gohome').title=t.home;$('vplayer').setAttribute('aria-label',t.tabVideo);
   $('key').innerHTML='<span><i style="border-top:3px dotted var(--blue)"></i></span><span><i style="border-top:1.5px solid var(--ink);opacity:.5"></i></span><span></span>';
   const ks=$('key').children;ks[0].append(t.k1);ks[1].append(t.k2);ks[2].textContent=t.k3;
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===lang);
@@ -415,6 +412,7 @@ function setView(id){
   const home=id==='home';$('home').hidden=!home;$('top').hidden=home;
   for(const b of tabEls){const on=b.id==='tab-'+id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}
   if(id!=='map'&&timer){stop();clear();defCard()}
+  if(id!=='video')try{$('vplayer').pause()}catch(e){}
   scrollTo(0,0);
 }
 const route=()=>{const h=location.hash.slice(1);setView(['map','video','cards'].includes(h)?h:'home')};

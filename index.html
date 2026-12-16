@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zihin haritası 2: Kenti yeniden öğrenmek</title>
+<meta name="claude:search" content="Kenti yeniden öğrenmek ana teması altında dört araştırma kolunu gösteren koyu temalı konu haritası, Türkçe ve İngilizce. Dijital ticaret ve karanlık mağaza, kuryenin deneyimi, kentin zamanı ve kentin ritmini kim tutar sorusu. Altında haritaya dayanan on unlearning kartı: bırakılacak inanış ve verinin söylediği.">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#111214;--ink:#ece7db;--soft:rgba(236,231,219,.64);--faint:rgba(236,231,219,.2);--blue:#7aa2ff;--warm:#f0c15c;--card:#1b1c1f;--card2:#20253a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+header{max-width:1600px;margin:0 auto;padding:32px 20px 0;display:flex;flex-wrap:wrap;gap:16px 32px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(32px,4.6vw,52px)/1.05 "Inter Tight",sans-serif;margin:0 0 8px;text-wrap:balance}
+header p{font-size:17px;margin:0;max-width:60ch;color:var(--soft)}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 15px "Inter Tight",sans-serif;min-height:44px;padding:0 18px;border-radius:22px;border:1.5px solid var(--blue);background:var(--blue);color:#0d1020;cursor:pointer}
+button:focus-visible,.lanehit:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.lang{display:inline-flex;border:1.5px solid var(--faint);border-radius:22px;padding:3px}
+.lang button{min-height:38px;min-width:48px;padding:0 12px;border:0;background:none;color:var(--soft)}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.n{outline:none}.n:focus-visible .sh{stroke:var(--blue);stroke-width:4}
+.scroll{overflow-x:auto;max-width:1600px;margin:0 auto;padding:0 8px}
+svg{display:block;width:100%;min-width:980px;height:auto;user-select:none}
+.e{fill:none;stroke:var(--faint);stroke-width:1.5;transition:stroke .25s,opacity .25s}
+.e.j{stroke:var(--blue);stroke-width:3;stroke-dasharray:1 9;stroke-linecap:round;opacity:.75}
+.n{cursor:pointer;transition:opacity .25s}
+.n text{fill:var(--ink);text-anchor:middle}
+.n .lb{font:700 19px "Inter Tight",sans-serif;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.n .sb{font:500 14px "Inter Tight",sans-serif;fill:var(--soft);letter-spacing:.01em;paint-order:stroke;stroke:var(--bg);stroke-width:5px}
+.n .sh{stroke:var(--ink);stroke-width:2;fill:var(--bg)}
+.n .num{font:700 13px "Inter Tight",sans-serif;fill:var(--ink)}
+.n.start .sh{stroke:var(--warm);stroke-width:3}
+.n.end .sh{fill:var(--blue);stroke:var(--blue)}
+.n.end .num{fill:#0d1020}
+.n.end .lb{fill:var(--blue);font-size:21px}
+.dim .n{opacity:.15}.dim .e{opacity:.06}
+.dim .n.on{opacity:1}.dim .e.on{opacity:1;stroke:var(--ink);stroke-width:2.2}
+.dim .e.j.on{stroke:var(--blue);stroke-dasharray:none;stroke-width:3.4}
+.el{font:italic 500 14px "Inter Tight",sans-serif;fill:var(--ink);text-anchor:middle;opacity:0;transition:opacity .25s;paint-order:stroke;stroke:var(--bg);stroke-width:6px}
+.dim .el.on{opacity:1}
+.card{max-width:760px;margin:4px auto 0;padding:0 20px;min-height:130px;text-align:center}
+.card small{font:600 13px "Inter Tight",sans-serif;color:var(--blue);letter-spacing:.04em}
+.card h2{margin:2px 0 6px;font:800 26px/1.15 "Inter Tight",sans-serif}
+.card p{margin:0 auto;max-width:60ch;font-size:16px}
+.key{max-width:1600px;margin:0 auto;padding:16px 20px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font:14px "Inter Tight",sans-serif;color:var(--soft);align-items:center}
+.key i{display:inline-block;width:30px;height:0;margin-right:8px;vertical-align:middle}
+@media(prefers-reduced-motion:no-preference){.n{animation:in .6s ease-out backwards}@keyframes in{from{opacity:0}}}
+.lane{fill:var(--ink);opacity:.04}
+.ln{font:800 21px "Inter Tight",sans-serif;fill:var(--ink)}
+.lq{font:500 14px "Inter Tight",sans-serif;fill:var(--soft)}
+.lk{font:700 13px "Inter Tight",sans-serif;fill:var(--blue);letter-spacing:.06em}
+.root{font:800 30px "Inter Tight",sans-serif;fill:var(--ink)}
+.spine{stroke:var(--ink);stroke-width:2;fill:none}
+.lanehit{cursor:pointer;outline:none}
+/* unlearning cards */
+.ul{max-width:1600px;margin:0 auto;padding:40px 20px 64px;border-top:1px solid var(--faint)}
+.ulh{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.ul h2{font:800 clamp(28px,3.4vw,40px)/1.1 "Inter Tight",sans-serif;margin:0 0 6px}
+.ul .lead{margin:0;max-width:62ch;color:var(--soft);font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.fc{perspective:1200px;background:none;border:0;padding:0;min-height:0;border-radius:18px;color:inherit;text-align:left;font:inherit;cursor:pointer}
+.fi{display:grid;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d;height:100%}
+.fc[aria-pressed=true] .fi{transform:rotateY(180deg)}
+@media(prefers-reduced-motion:reduce){.fi{transition:none}}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;min-height:250px}
+.front{background:var(--card);border:1.5px solid var(--faint)}
+.back{background:var(--card2);border:1.5px solid var(--blue);transform:rotateY(180deg)}
+.tag{font:700 12px "Inter Tight",sans-serif;letter-spacing:.08em;color:var(--warm)}
+.back .tag{color:var(--blue)}
+.q{font:700 21px/1.3 "Inter Tight",sans-serif;margin:0;text-wrap:pretty}
+.front .q{text-decoration:line-through;text-decoration-color:rgba(240,193,92,.0);transition:text-decoration-color .3s}
+.fc:hover .front .q{text-decoration-color:rgba(240,193,92,.7)}
+.a{margin:0;font-size:16px;line-height:1.5;text-wrap:pretty}
+.rel{margin-top:auto;font-size:13px;color:var(--soft)}
+.hint{margin-top:auto;font-size:13px;color:var(--soft)}
+.ghost{background:none;color:var(--ink);border-color:var(--faint)}
+header>div:first-child{flex:1 1 300px}
+@media(max-width:700px){
+ header{padding:22px 16px 0}header p{font-size:16px}
+ .scroll{overflow:visible;padding:0}
+ svg{min-width:0}
+ .card{margin-top:12px!important}
+ .card.pin{position:sticky;bottom:0;z-index:2;text-align:left;min-height:0;margin:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(17,18,20,.96);border-top:1px solid var(--faint);backdrop-filter:blur(6px)}
+ .card h2{font-size:20px}.card p{font-size:15px;max-height:32vh;overflow:auto}
+ .key{justify-content:flex-start;padding:16px}
+ .ul{padding:32px 16px 48px}
+ .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<header>
+<div><h1 id="h1"></h1><p id="intro"></p></div>
+<div class="ctl">
+ <div class="lang" role="group" aria-label="Dil / Language"><button data-l="tr" aria-pressed="true">TR</button><button data-l="en" aria-pressed="false">EN</button></div>
+ <button id="play"></button>
+</div>
+</header>
+<div class="scroll"><svg id="m" viewBox="0 0 1780 900" role="img"></svg></div>
+<div class="card" id="card" aria-live="polite"></div>
+<div class="key" id="key"></div>
+<section class="ul" aria-labelledby="ulh">
+ <div class="ulh"><div><h2 id="ulh"></h2><p class="lead" id="ullead"></p></div><button class="ghost" id="flipall"></button></div>
+ <div class="grid" id="grid"></div>
+</section>
+<script>
+{
+const T={
+ tr:{h1:'Kenti yeniden öğrenmek',intro:'Ticaretin dijitalleşmesiyle başladık; karanlık mağazalardan kuryelere, oradan kentin saatine ve bir soruya vardık: kentin ritmini kim tutar? Ana temanın altında dört araştırma kolu var; bir konuya ya da kola dokunun.',
+  play:'Yolculuğu oynat',stop:'Durdur',theme:'ANA TEMA',root:'Kenti yeniden öğrenmek',kol:'KOL',Kol:'Kol',
+  cardS:'Ana tema',cardH:'Kenti yeniden öğrenmek',cardP:'Kentin ritmini sabah ve akşam trafiğinden bildiğimizi sanıyorduk. Ticaret dijitalleşip hareket kuryeye devredilince bu bilgiyi bırakıp kenti yeniden öğrenmemiz gerekti.',
+  k1:'ilerleyişimiz',k2:'konular arası ilişki',k3:'Kurye sayıları araştırma simülasyonundan; trafik ve yolcu verisi İBB Açık Veri, 2024.',
+  aria:'Kenti yeniden öğrenmek: dört araştırma kolu ve konuları',
+  ulh:'Unlearning kartları',ullead:'Kenti yeniden öğrenmek için önce bırakmamız gereken inanışlar. Her kartın önünde bildiğimizi sandığımız şey, arkasında verimizin söylediği var. Karta dokunun.',
+  bir:'UNLEARN',ogren:'RELEARN',hint:'Çevirmek için dokunun',rel:'Haritada: ',flip:'Hepsini çevir',unflip:'Hepsini geri çevir',title:'Zihin haritası 2: Kenti yeniden öğrenmek'},
+ en:{h1:'Relearning the city',intro:'We began with commerce going digital; from dark stores to couriers, then to the city’s clock and one question: who keeps the city’s rhythm? Under the main theme run four research strands; tap a topic or a strand.',
+  play:'Play the journey',stop:'Stop',theme:'MAIN THEME',root:'Relearning the city',kol:'STRAND',Kol:'Strand',
+  cardS:'Main theme',cardH:'Relearning the city',cardP:'We thought we knew the city’s rhythm from morning and evening traffic. Once commerce went digital and movement was handed to couriers, we had to let go of that and learn the city again.',
+  k1:'our path',k2:'link between topics',k3:'Courier figures from the research simulation; traffic and passenger data from IBB Open Data, 2024.',
+  aria:'Relearning the city: four research strands and their topics',
+  ulh:'Unlearning cards',ullead:'Beliefs we had to let go of before we could learn the city again. The front of each card holds what we thought we knew; the back holds what our data says. Tap a card.',
+  bir:'UNLEARN',ogren:'RELEARN',hint:'Tap to turn over',rel:'On the map: ',flip:'Turn all over',unflip:'Turn all back',title:'Mind map 2: Relearning the city'}
+};
+// research strands (lanes)
+const L=[
+ {id:'A',n:{tr:'Dijital ticaret',en:'Digital commerce'},q:{tr:['Ticaret dijitalleşince','kent nasıl değişiyor?'],en:['When commerce goes digital,','how does the city change?']},
+  d:{tr:'Alışveriş ekrana taşındı, depo mahallenin ortasına indi. Bu kol, hızlı ticaretin kentte bıraktığı izi sorar: depo nerede, siparişler nereye gidiyor, yakınlık nasıl yeniden tanımlanıyor?',en:'Shopping moved to the screen and the depot moved into the middle of the neighbourhood. This strand asks what fast commerce leaves in the city: where is the depot, where do orders go, how is nearness redefined?'}},
+ {id:'B',n:{tr:'Kuryenin deneyimi',en:'The courier’s experience'},q:{tr:['Kurye kenti','nasıl yaşıyor?'],en:['How does the courier','live the city?']},
+  d:{tr:'Ekrandaki on dakikanın arkasındaki insan. Bu kol kuryenin gününü, saatini, bekleyişini ve güvenliğini izler.',en:'The person behind the ten minutes on screen. This strand follows the courier’s day, hours, waiting and safety.'}},
+ {id:'C',n:{tr:'Kentin zamanı',en:'The city’s time'},q:{tr:['Kent ne zaman,','kimin için atıyor?'],en:['When does the city beat,','and for whom?']},
+  d:{tr:'Araçların, insanların ve kuryenin günü aynı saatte akmıyor. Bu kol kentin zamanını ölçer ve zamanın kime göre değiştiğini sorar.',en:'Cars, people and couriers don’t move through the same hours. This strand measures the city’s time and asks for whom it changes.'}},
+ {id:'D',n:{tr:'Kentin ritmi',en:'The city’s rhythm'},q:{tr:['Kentin ritmini','kim tutar?'],en:['Who keeps','the city’s rhythm?']},
+  d:{tr:'Kentte durma hakkı, çoğu zaman başka birinin hareketine bağlıdır. Bu kol hareketin kime devredildiğini ve kentin saatini kimin belirlediğini sorar.',en:'In the city, the right to stop often depends on someone else’s movement. This strand asks to whom movement is handed over and who sets the city’s clock.'}}
+];
+const LY={A:200,B:380,C:560,D:740};
+// id, lane, x, class, {tr:[title,sub,text], en:[...]}
+const N=[
+ ['dijital','A',360,'start',{tr:['Ticaretin dijitalleşmesi','çıkış noktası','Alışveriş ekrana taşındı; mağaza ile ev arasındaki yolu artık müşteri değil, kurye katediyor. Araştırma buradan başladı.'],en:['Commerce goes digital','starting point','Shopping moved to the screen; the trip between shop and home is now made by the courier, not the customer. The research started here.']}],
+ ['dark','A',600,'',{tr:['Karanlık mağaza','vitrinsiz depo','Yalnızca teslimat için çalışan, kimsenin içeri girmediği depolar. Akat\'taki depo mahallenin tam ortasında.'],en:['Dark store','a depot with no window','Depots that work only for delivery and that nobody walks into. The one in Akat sits right in the middle of the neighbourhood.']}],
+ ['gorunmez','A',1320,'',{tr:['Görünmeyen hareket','konut sokakları','Siparişlerin %72\'si konut sokaklarına gidiyor; araç trafiğinin ise %34\'ü orada. Kentin sayaçları bu sokakları sakin görüyor.'],en:['Invisible movement','residential streets','72% of orders go to residential streets, but only 34% of car traffic does. The city’s counters see these streets as quiet.']}],
+ ['tunel','A',1550,'',{tr:['Tünelleme','sipariş vermeden yakınlaşmak','Talep tahmin edilip raflar mahallenin ortasına dizilince sipariş, siz vermeden size yaklaşmış oluyor. Mesafe duvarı yokmuş gibi görünür; ama onu geçen kuryedir.'],en:['Tunnelling','closer before you order','When demand is predicted and shelves are placed in the middle of the neighbourhood, your order has come closer before you place it. The wall of distance seems gone, but it is the courier who crosses it.']}],
+ ['gece','B',600,'',{tr:['Gece güvenliği','ilk soru','Kuryelerin gece ne kadar güvende olduğunu sorduk. Bunu ölçecek veri yoktu; soru, kuryenin hangi saatte yaşadığına kaydı.'],en:['Night safety','first question','We asked how safe couriers are at night. There was no data to measure it, so the question shifted to the hours the courier lives in.']}],
+ ['cog','B',810,'',{tr:['Zaman coğrafyası','günü bir yol olarak çizmek','Yatayda mekân, yukarı doğru zaman. Duran birinin yolu dimdik yükselir, kuryeninki depo ile kapılar arasında zikzak çizer.'],en:['Time geography','drawing the day as a path','Space across, time upward. Someone standing still draws a straight vertical line; a courier zigzags between the depot and the doors.']}],
+ ['prizma','B',1010,'',{tr:['Zaman prizması','olası yollar','İki iş arasında gidilebilecek yerlerin alanı. Aralar iki dakikaya inince prizma daralıyor; hiçbir ara beş dakikayı geçmiyor.'],en:['Time prism','possible paths','The area you can reach between two jobs. With breaks down to two minutes the prism narrows; no break lasts longer than five.']}],
+ ['ters','B',1210,'',{tr:['Ters saat','kurye beş saat geç','Mahallenin araçları günü 13.14\'te, insanları 16.40\'ta, kurye 18.34\'te yoğunlaşıyor. Kurye kentten beş saat geç yaşıyor.'],en:['Reverse clock','the courier runs five hours late','In the neighbourhood, cars peak at 13:14, people at 16:40 and the courier at 18:34. The courier lives five hours behind the city.']}],
+ ['ritim','C',980,'',{tr:['Ritim analizi','kentin nabzı','Tek tek yolların toplamı kentin ritmini verir: kim ne zaman hareket ediyor, kent ne zaman atıyor?'],en:['Rhythm analysis','the city’s pulse','Add up the individual paths and you get the city’s rhythm: who moves when, and when does the city beat?']}],
+ ['goreli','C',1180,'',{tr:['Zamanın göreliliği','aynı saat, farklı alan','Saat herkes için altmış dakika, ama aynı saat araçlar, insanlar ve kurye için aynı dolulukta yaşanmıyor.'],en:['Relativity of time','same hour, different space','An hour is sixty minutes for everyone, but the same hour is not equally full for cars, people and couriers.']}],
+ ['uyur','C',1380,'',{tr:['Kent ne zaman uyur?','uyanma ve uyuma','Kentin gününü bir ağırlık merkeziyle ölçtük: kent ne zaman uyanıyor, ne zaman sakinleşiyor, kurye bu ritmin neresinde?'],en:['When does it sleep?','waking and sleeping','We measured the city’s day with a centre of gravity: when does the city wake, when does it calm down, and where is the courier in this rhythm?']}],
+ ['uyumaz','C',1580,'',{tr:['İstanbul uyumaz mı?','bilinen bir söz','Söz araçlar için doğru, insanlar için değil: 20.00–02.00 arasında yolculukların %11\'i, araç trafiğinin %19\'u, siparişlerin %40\'ı var. Kentin döngüsü kırılmıyor, kayıyor: kent dururken hareket, beş saat geç işleyen ikinci bir döngüde, kuryede sürüyor.'],en:['Istanbul never sleeps?','a familiar saying','The saying holds for cars, not for people: 20:00–02:00 holds 11% of trips, 19% of car traffic and 40% of orders. The city’s cycle doesn’t break, it shifts: while the city rests, movement goes on in a second cycle five hours late, in the courier.']}],
+ ['vekil','D',1150,'',{tr:['Vekil hareketlilik','biri durur, öteki gider','Sipariş veren durur, kurye onun yerine hareket eder. Hareket ortadan kalkmıyor; başka birine ve başka bir saate devrediliyor.'],en:['Proxy mobility','one stops, another goes','The person who orders stays put and the courier moves instead. Movement doesn’t disappear; it is handed to someone else and to another hour.']}],
+ ['durma','D',1400,'end',{tr:['Kentin ritmini kim tutar?','durma hakkı','İstanbul hareketli, ama bir noktada o da duruyor. O durgunluk bedava değil: siparişi veren dinlenirken, aynı saatte bir kurye onun yerine yolda. Durma hakkı herkese eşit dağılmıyor.'],en:['Who keeps the rhythm?','the right to stop','Istanbul is restless, yet at some point it stops too. That stillness isn’t free: while the customer rests, a courier is on the road at the same hour. The right to stop is not shared equally.']}],
+ ['saat','D',1648,'',{tr:['Kentin saatini kim belirler?','senaryolar','Talep yayılırsa ve saati platformlar belirlerse uykusuz bir kent; kamu ve mahalle belirlerse bir zaman uzlaşısı. Dört gelecek bu iki soruya bağlı.'],en:['Who sets the clock?','scenarios','If demand spreads and platforms set the clock, a sleepless city; if the public and the neighbourhood set it, a negotiated time. Four futures hang on these two questions.']}]
+];
+const J=['dijital','dark','gece','cog','prizma','ters','ritim','goreli','uyur','uyumaz','gorunmez','tunel','vekil','durma','saat'];
+const JL={tr:{'dijital>dark':'ticaret depoya iniyor','dark>gece':'depodan çıkan kim?','gece>cog':'soru zamana kaydı','cog>prizma':'yolun çevresindeki olasılıklar','prizma>ters':'kuryenin saati','ters>ritim':'kentin saatiyle karşılaştırmak','ritim>goreli':'farklı ritimler','goreli>uyur':'kentin gününü ölçmek','uyur>uyumaz':'sözü sınamak','uyumaz>gorunmez':'döngü kırılmıyor, kayıyor','gorunmez>tunel':'hareket nereden başlıyor?','tunel>vekil':'mesafeyi kim taşıyor?','vekil>durma':'durma hakkı kimde?','durma>saat':'gelecek'},
+ en:{'dijital>dark':'commerce moves into the depot','dark>gece':'who leaves the depot?','gece>cog':'the question turned to time','cog>prizma':'possibilities around the path','prizma>ters':'the courier’s clock','ters>ritim':'compare with the city’s clock','ritim>goreli':'different rhythms','goreli>uyur':'measuring the city’s day','uyur>uyumaz':'testing the saying','uyumaz>gorunmez':'the cycle shifts, it doesn’t break','gorunmez>tunel':'where does movement start?','tunel>vekil':'who carries the distance?','vekil>durma':'who has the right to stop?','durma>saat':'the future'}};
+const X=[['dijital','vekil','yolu müşteri değil kurye katediyor','the courier, not the customer, makes the trip'],['dark','gorunmez','siparişler konut sokaklarına','orders go to residential streets'],['dark','ters','akşam siparişi, akşam vardiyası','evening orders, evening shifts'],['cog','vekil','yolu devretmek','handing over the path'],['prizma','durma','dar prizma, durmak yok','narrow prism, no stopping'],['ritim','uyur','nabız','pulse'],['goreli','durma','kimin için boş, kimin için dolu','empty for whom, full for whom'],['ters','vekil','dinlenme saatinde iş','work in rest hours'],['gorunmez','vekil','hareket mahalleye taşınıyor','movement moves into the neighbourhood'],['gece','durma','gece hem risk hem iş','night is both risk and work'],['tunel','saat','yakınlığı kim yönetiyor?','who manages nearness?']];
+// unlearning cards: [tr belief, tr relearn, en belief, en relearn, related topics]
+const U=[
+ ['Alışveriş, müşterinin mağazaya gittiği bir yolculuktur.','Yolu artık kurye katediyor. Hareket ortadan kalkmadı, el değiştirdi.','Shopping is a trip the customer makes to the shop.','The courier now makes the trip. Movement didn’t disappear, it changed hands.',['dijital','vekil']],
+ ['Mağaza, vitrini olan ve içine girilen bir yerdir.','Karanlık mağazanın vitrini yok: mahallenin ortasında, yalnızca kuryeye açık bir depo.','A shop is a place with a window that you walk into.','A dark store has no window: a depot in the middle of the neighbourhood, open only to couriers.',['dark']],
+ ['Yakınlık, mesafeyle ölçülür.','Talep tahmin edilip raflar mahalleye dizilince sipariş, siz vermeden yaklaşıyor. Mesafe kaybolmuyor; onu kurye taşıyor.','Nearness is measured in distance.','When demand is predicted and shelves move into the neighbourhood, your order comes closer before you place it. Distance doesn’t vanish; the courier carries it.',['tunel','dark']],
+ ['Konut sokakları sakindir.','Siparişlerin %72\'si konut sokaklarına gidiyor; araç trafiğinin ise yalnızca %34\'ü orada. Sayaçlar bu hareketi görmüyor.','Residential streets are quiet.','72% of orders go to residential streets, where only 34% of car traffic runs. The city’s counters don’t see this movement.',['gorunmez']],
+ ['Kentin yoğun saati, sabah ve akşam trafiğidir.','Araçlar günü 13.14\'te, insanlar 16.40\'ta, kurye 18.34\'te yoğunlaşıyor. Kurye kentten beş saat geç yaşıyor.','The city’s rush hour is the morning and evening commute.','Cars peak at 13:14, people at 16:40, the courier at 18:34. The courier lives five hours behind the city.',['ters','ritim']],
+ ['Bir saat, herkes için bir saattir.','Saat herkes için altmış dakika, ama aynı saat araçlar, insanlar ve kurye için aynı dolulukta yaşanmıyor.','An hour is an hour for everyone.','Every hour is sixty minutes, but the same hour is not equally full for cars, people and couriers.',['goreli','ritim']],
+ ['Kurye, trafikte hız demektir.','Zaman prizması daralıyor: işler arasında iki dakika var, hiçbir ara beş dakikayı geçmiyor. Kurye için durmak yok.','A courier means speed in traffic.','The time prism narrows: two minutes between jobs, no break longer than five. For the courier there is no stopping.',['prizma','cog']],
+ ['İstanbul uyumaz.','Araçlar için doğru, insanlar için değil: 20.00–02.00 arasında yolculukların %11\'i, siparişlerin %40\'ı var. Kent uyuyor; hareket kuryede sürüyor.','Istanbul never sleeps.','True for cars, not for people: 20:00–02:00 holds 11% of trips but 40% of orders. The city sleeps; movement goes on in the courier.',['uyumaz','uyur']],
+ ['Durmak, herkesin eşit sahip olduğu bir haktır.','Birinin dinlenebilmesi çoğu zaman başka birinin aynı saatte yolda olmasına bağlı. Durma hakkı eşit dağılmıyor.','Stopping is a right everyone holds equally.','One person’s rest often depends on someone else being on the road at the same hour. The right to stop is not shared equally.',['durma','vekil']],
+ ['Kentin saatini doğa ve alışkanlıklar belirler.','Saati giderek platformlar ve talep algoritmaları belirliyor. Kamu ve mahalle de söz hakkı isteyebilir.','Nature and habit set the city’s clock.','Platforms and demand algorithms increasingly set it. The public and the neighbourhood can claim a say too.',['saat','tunel']]
+];
+let lang='tr';
+try{const q=new URLSearchParams(location.search).get('lang')||localStorage.getItem('zh2lang');if(q==='en'||q==='tr')lang=q}catch(e){}
+const svg=document.getElementById('m'),NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
+const mk=(n,a,p=svg)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const tx=(p,a,s)=>{const e=mk('text',a,p);e.textContent=s;return e};
+const wob=(r,k)=>{let s='';for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,rr=r*(1+.035*Math.sin(i*1.3+k)+.02*Math.sin(i*2.9+k));s+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(1)+' '+(Math.sin(a)*rr).toFixed(1)}return s+'Z'};
+const card=$('card'),pb=$('play');
+let B={},E=[],laneEl={},pinned=null,timer=null;
+const setCard=(sm,h,p)=>{card.innerHTML='<small></small><h2></h2><p></p>';card.querySelector('small').textContent=sm;card.querySelector('h2').textContent=h;card.querySelector('p').textContent=p};
+const LN=id=>{const i=L.findIndex(l=>l.id===id);return T[lang].Kol+' '+(i+1)+' · '+L[i].n[lang]};
+function show(id,step){const n=B[id];setCard((step?`${step} / ${J.length} · `:'')+LN(n.ln),n.lb,n.d)}
+function focus(id){svg.classList.add('dim');for(const n of Object.values(B))n.el.classList.toggle('on',n.id===id);
+  for(const e of E){const on=e.a===id||e.b===id;e.el.classList.toggle('on',on);e.tl&&e.tl.classList.toggle('on',on);if(on){B[e.a].el.classList.add('on');B[e.b].el.classList.add('on')}}}
+function focusLane(l){svg.classList.add('dim');for(const n of Object.values(B))n.el.classList.toggle('on',n.ln===l);
+  for(const e of E){const on=B[e.a].ln===l&&B[e.b].ln===l;e.el.classList.toggle('on',on);e.tl&&e.tl.classList.remove('on')}}
+const clear=()=>svg.classList.remove('dim');
+const defCard=()=>setCard(T[lang].cardS,T[lang].cardH,T[lang].cardP);
+const restore=()=>{card.classList.toggle('pin',!!pinned);if(!pinned){clear();return defCard()}if(pinned.startsWith('L:')){const l=pinned.slice(2);focusLane(l);const o=L.find(x=>x.id===l);setCard(LN(l),o.q[lang].join(' '),o.d[lang])}else{focus(pinned);show(pinned)}};
+function stop(){clearInterval(timer);timer=null;pb.textContent=T[lang].play;card.classList.toggle('pin',!!pinned)}
+const MQ=matchMedia('(max-width:700px)');
+function build(){
+  svg.textContent='';svg.setAttribute('aria-label',T[lang].aria);
+  if(MQ.matches)return buildMobile();
+  svg.setAttribute('viewBox','0 0 1780 900');
+  const gb=mk('g',{});
+  L.forEach((l,i)=>{const y=LY[l.id];if(i%2===0)mk('rect',{x:0,y:y-90,width:1780,height:180,class:'lane'},gb)});
+  tx(gb,{x:40,y:62,class:'lk'},T[lang].theme);tx(gb,{x:40,y:96,class:'root'},T[lang].root);
+  mk('path',{d:`M52 114V${LY.D}`,class:'spine'},gb);
+  laneEl={};
+  L.forEach((l,i)=>{const y=LY[l.id],g=mk('g',{class:'lanehit',tabindex:0,role:'button','aria-label':T[lang].Kol+' '+(i+1)+': '+l.n[lang]},gb);laneEl[l.id]=g;
+    mk('path',{d:`M52 ${y}H70`,class:'spine'},g);
+    tx(g,{x:80,y:y-34,class:'lk'},T[lang].kol+' '+(i+1));tx(g,{x:80,y:y-8,class:'ln'},l.n[lang]);
+    l.q[lang].forEach((q,k)=>tx(g,{x:80,y:y+16+k*18,class:'lq'},q))});
+  B=Object.fromEntries(N.map(n=>[n[0],{id:n[0],ln:n[1],x:n[2],y:LY[n[1]],c:n[3],lb:n[4][lang][0],sb:n[4][lang][1],d:n[4][lang][2]}]));
+  E=[];for(let i=1;i<J.length;i++)E.push({a:J[i-1],b:J[i],l:JL[lang][J[i-1]+'>'+J[i]],j:1});for(const x of X)E.push({a:x[0],b:x[1],l:lang==='tr'?x[2]:x[3],j:0});
+  const ge=mk('g',{}),gl=mk('g',{}),gn=mk('g',{});
+  E.forEach((e,i)=>{const a=B[e.a],b=B[e.b];let d,lx,ly;
+    if(e.j){if(a.y===b.y){d=`M${a.x} ${a.y}L${b.x} ${b.y}`;lx=(a.x+b.x)/2;ly=a.y-14}else{const my=(a.y+b.y)/2;d=`M${a.x} ${a.y}C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`;lx=(a.x+b.x)/2;ly=my}}
+    else{const dx=b.x-a.x,dy=b.y-a.y,bend=i%2?.22:-.22;const cx=(a.x+b.x)/2-dy*bend,cy=(a.y+b.y)/2+dx*bend*.35;d=`M${a.x} ${a.y}Q${cx} ${cy} ${b.x} ${b.y}`;lx=(a.x+2*cx+b.x)/4;ly=(a.y+2*cy+b.y)/4}
+    e.el=mk('path',{d,class:'e'+(e.j?' j':'')},ge);if(e.l){e.tl=mk('text',{x:lx,y:ly+5,class:'el'},gl);e.tl.textContent=e.l}});
+  let i=0;for(const n of Object.values(B)){
+    const g=mk('g',{class:'n '+n.c,transform:`translate(${n.x} ${n.y})`,tabindex:0,role:'button','aria-label':n.lb},gn);g.style.animationDelay=(i*.05)+'s';n.el=g;
+    const r=n.c==='end'?30:22;mk('path',{d:wob(r,i),class:'sh'},g);
+    const k=J.indexOf(n.id);if(k>=0)tx(g,{y:5,class:'num'},k+1);
+    tx(g,{y:r+28,class:'lb'},n.lb);tx(g,{y:r+48,class:'sb'},n.sb);
+    g.addEventListener('mouseenter',()=>{if(!timer){focus(n.id);show(n.id)}});
+    g.addEventListener('mouseleave',()=>{if(!timer)restore()});
+    g.addEventListener('click',()=>{stop();pinned=pinned===n.id?null:n.id;restore()});
+    g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g.dispatchEvent(new Event('click'))}});
+    g.addEventListener('focus',()=>{if(!timer){focus(n.id);show(n.id)}});
+    i++;
+  }
+  for(const l of L){const g=laneEl[l.id],key='L:'+l.id;
+    const sh=()=>{focusLane(l.id);setCard(LN(l.id),l.q[lang].join(' '),l.d[lang])};
+    g.addEventListener('mouseenter',()=>{if(!timer)sh()});g.addEventListener('mouseleave',()=>{if(!timer)restore()});
+    g.addEventListener('click',()=>{stop();pinned=pinned===key?null:key;restore()});
+    g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g.dispatchEvent(new Event('click'))}});
+    g.addEventListener('focus',()=>{if(!timer)sh()});
+  }
+}
+// phone layout: topics top to bottom in the order of our journey, strands as four columns
+function buildMobile(){
+  const CX=l=>34+'ABCD'.indexOf(l)*32,TOP=232,ROW=88,LX=166,H=TOP+(J.length-1)*ROW+70;
+  svg.setAttribute('viewBox',`0 0 440 ${H}`);
+  const gb=mk('g',{});
+  L.forEach((l,i)=>{if(i%2===0)mk('rect',{x:CX(l.id)-16,y:118,width:32,height:H-118,class:'lane'},gb)});
+  tx(gb,{x:16,y:30,class:'lk'},T[lang].theme);tx(gb,{x:16,y:62,class:'root'},T[lang].root);
+  laneEl={};
+  L.forEach((l,i)=>{const y=100+i*30,x=CX(l.id),g=mk('g',{class:'lanehit',tabindex:0,role:'button','aria-label':T[lang].Kol+' '+(i+1)+': '+l.n[lang]},gb);laneEl[l.id]=g;
+    mk('rect',{x:0,y:y-20,width:440,height:28,fill:'transparent'},g);
+    mk('path',{d:`M${x} ${y-4}V${H-20}`,class:'spine',style:'opacity:.25'},g);
+    mk('circle',{cx:x,cy:y-4,r:5,fill:'var(--blue)'},g);
+    tx(g,{x:LX-14,y:y+1,class:'lk'},T[lang].kol+' '+(i+1));tx(g,{x:LX+72,y:y+1,class:'lq',style:'font-weight:700;fill:var(--ink)'},l.n[lang])});
+  B=Object.fromEntries(N.map(n=>{const k=J.indexOf(n[0]);return [n[0],{id:n[0],ln:n[1],x:CX(n[1]),y:TOP+k*ROW,c:n[3],lb:n[4][lang][0],sb:n[4][lang][1],d:n[4][lang][2]}]}));
+  E=[];for(let i=1;i<J.length;i++)E.push({a:J[i-1],b:J[i],j:1});for(const x of X)E.push({a:x[0],b:x[1],j:0});
+  const ge=mk('g',{}),gn=mk('g',{});
+  E.forEach(e=>{const a=B[e.a],b=B[e.b];let d;
+    if(e.j){const my=(a.y+b.y)/2;d=a.x===b.x?`M${a.x} ${a.y}L${b.x} ${b.y}`:`M${a.x} ${a.y}C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`}
+    else{const cx=Math.min(a.x,b.x)-14-Math.abs(b.y-a.y)*.02;d=`M${a.x} ${a.y}Q${cx} ${(a.y+b.y)/2} ${b.x} ${b.y}`}
+    e.el=mk('path',{d,class:'e'+(e.j?' j':'')},ge)});
+  let i=0;for(const n of Object.values(B)){
+    const g=mk('g',{class:'n '+n.c,transform:`translate(${n.x} ${n.y})`,tabindex:0,role:'button','aria-label':n.lb},gn);n.el=g;
+    mk('rect',{x:-24,y:-30,width:440-n.x+24,height:62,fill:'transparent'},g);
+    const r=n.c==='end'?19:15;mk('path',{d:wob(r,i),class:'sh'},g);
+    tx(g,{y:4,class:'num',style:'font-size:11px'},J.indexOf(n.id)+1);
+    tx(g,{x:LX-n.x,y:-2,class:'lb',style:'text-anchor:start'},n.lb);tx(g,{x:LX-n.x,y:18,class:'sb',style:'text-anchor:start'},n.sb);
+    g.addEventListener('click',()=>{stop();pinned=pinned===n.id?null:n.id;restore()});
+    g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g.dispatchEvent(new Event('click'))}});
+    i++}
+  for(const l of L){const g=laneEl[l.id],key='L:'+l.id;
+    g.addEventListener('click',()=>{stop();pinned=pinned===key?null:key;restore()});
+    g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g.dispatchEvent(new Event('click'))}})}
+}
+{const onMQ=()=>{stop();build();restore()};try{MQ.addEventListener?MQ.addEventListener('change',onMQ):MQ.addListener(onMQ)}catch(e){}}
+pb.onclick=()=>{if(timer){stop();clear();defCard();return}let k=0;pinned=null;pb.textContent=T[lang].stop;
+  const step=()=>{if(k>=J.length){stop();setTimeout(()=>{if(!timer){clear();defCard()}},3000);return}const id=J[k];svg.classList.add('dim');
+    for(const n of Object.values(B))n.el.classList.toggle('on',J.slice(0,k+1).includes(n.id));
+    for(const e of E){const on=e.j&&J.indexOf(e.b)<=k;e.el.classList.toggle('on',on);e.tl&&e.tl.classList.toggle('on',e.j&&e.b===id)}
+    show(id,k+1);card.classList.add('pin');k++};
+  step();timer=setInterval(step,3000)};
+// unlearning cards
+const grid=$('grid'),fa=$('flipall');
+function cards(){
+  const t=T[lang],flipped=[...grid.children].map(b=>b.getAttribute('aria-pressed')==='true');grid.textContent='';
+  U.forEach((u,i)=>{const b=document.createElement('button');b.className='fc';b.setAttribute('aria-pressed',flipped[i]?'true':'false');
+    const bel=lang==='tr'?u[0]:u[2],rel=lang==='tr'?u[1]:u[3],num=String(i+1).padStart(2,'0'),topics=u[4].map(id=>B[id].lb).join(' · ');
+    b.innerHTML='<div class="fi"><div class="face front"><span class="tag"></span><p class="q"></p><span class="hint"></span></div><div class="face back"><span class="tag"></span><p class="a"></p><span class="rel"></span></div></div>';
+    const f=b.querySelector('.front'),k=b.querySelector('.back');
+    f.querySelector('.tag').textContent=t.bir+' · '+num;f.querySelector('.q').textContent='“'+bel+'”';f.querySelector('.hint').textContent=t.hint;
+    k.querySelector('.tag').textContent=t.ogren+' · '+num;k.querySelector('.a').textContent=rel;k.querySelector('.rel').textContent=t.rel+topics;
+    b.setAttribute('aria-label',t.bir+' '+num+': '+bel);
+    b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',(on?t.ogren+' '+num+': '+rel:t.bir+' '+num+': '+bel));syncFA()};
+    grid.appendChild(b)});
+  syncFA();
+}
+function syncFA(){const all=[...grid.children].every(b=>b.getAttribute('aria-pressed')==='true');fa.textContent=all?T[lang].unflip:T[lang].flip}
+fa.onclick=()=>{const all=[...grid.children].every(b=>b.getAttribute('aria-pressed')==='true');for(const b of grid.children){if((b.getAttribute('aria-pressed')==='true')===all)b.click()}};
+function applyLang(){
+  const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
+  $('h1').textContent=t.h1;$('intro').textContent=t.intro;$('ulh').textContent=t.ulh;$('ullead').textContent=t.ullead;
+  $('key').innerHTML='<span><i style="border-top:3px dotted var(--blue)"></i></span><span><i style="border-top:1.5px solid var(--ink);opacity:.5"></i></span><span></span>';
+  const ks=$('key').children;ks[0].append(t.k1);ks[1].append(t.k2);ks[2].textContent=t.k3;
+  for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===lang);
+  stop();pinned=null;build();defCard();cards();
+}
+for(const b of document.querySelectorAll('.lang button'))b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('zh2lang',lang)}catch(e){}applyLang()};
+applyLang();
+}
+</script>
+</body>
+</html>

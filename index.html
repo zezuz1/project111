@@ -79,6 +79,13 @@ header>div:first-child{flex:1 1 300px}
 /* tabs */
 [hidden]{display:none!important}
 .top{max-width:1600px;margin:0 auto;padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--faint)}
+.home{min-height:100vh;min-height:100dvh;display:grid;place-content:center;background:#3b3c40}
+.home div{display:flex;flex-wrap:wrap;gap:18px;justify-content:center;padding:20px}
+.home button{min-height:64px;min-width:210px;padding:0 32px;border-radius:32px;font-size:20px;font-weight:700;background:var(--ink);border-color:var(--ink);color:#111214}
+.home button:hover{background:#fff;border-color:#fff}
+.home button:focus-visible{outline-color:var(--ink)}
+.tl{display:flex;align-items:flex-end;gap:10px}
+.homeb{min-height:40px;min-width:40px;padding:0;margin-bottom:6px;border-radius:20px;background:none;border-color:var(--faint);color:var(--ink);font-size:18px}
 .tabs{display:flex;gap:4px}
 .tabs button{min-height:48px;padding:0 20px;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;background:none;color:var(--soft);font-size:17px;font-weight:700}
 .tabs button:hover{color:var(--ink)}
@@ -106,11 +113,12 @@ header>div:first-child{flex:1 1 300px}
 </style>
 </head>
 <body>
-<nav class="top">
- <div class="tabs" role="tablist" id="tablist"><button role="tab" id="tab-map" aria-controls="p-map" aria-selected="true"></button><button role="tab" id="tab-video" aria-controls="p-video" aria-selected="false" tabindex="-1"></button></div>
+<section class="home" id="home"><div><button id="go-map"></button><button id="go-video"></button></div></section>
+<nav class="top" id="top" hidden>
+ <div class="tl"><button class="homeb" id="gohome">←</button><div class="tabs" role="tablist" id="tablist"><button role="tab" id="tab-map" aria-controls="p-map" aria-selected="false" tabindex="-1"></button><button role="tab" id="tab-video" aria-controls="p-video" aria-selected="false" tabindex="-1"></button></div></div>
  <div class="lang" role="group" aria-label="Dil / Language"><button data-l="tr" aria-pressed="true">TR</button><button data-l="en" aria-pressed="false">EN</button></div>
 </nav>
-<main id="p-map" role="tabpanel" aria-labelledby="tab-map">
+<main id="p-map" role="tabpanel" aria-labelledby="tab-map" hidden>
 <header>
 <div><h1 id="h1"></h1><p id="intro"></p></div>
 <div class="ctl">
@@ -142,7 +150,7 @@ const T={
   aria:'Kenti yeniden öğrenmek: dört araştırma kolu ve konuları',
   ulh:'Unlearning kartları',ullead:'Kenti yeniden öğrenmek için önce bırakmamız gereken inanışlar. Her kartın önünde bildiğimizi sandığımız şey, arkasında verimizin söylediği var. Karta dokunun.',
   bir:'UNLEARN',ogren:'RELEARN',hint:'Çevirmek için dokunun',rel:'Haritada: ',flip:'Hepsini çevir',unflip:'Hepsini geri çevir',title:'Zihin haritası 2: Kenti yeniden öğrenmek',
-  tabMap:'Zihin haritası',tabVideo:'Video',tabs:'Sayfa bölümleri',vh:'Video yakında',vp:'Hazır olduğunda burada izleyebileceksiniz.'},
+  tabMap:'Zihin haritası',tabVideo:'Video',tabs:'Sayfa bölümleri',home:'Açılış sayfası',vh:'Video yakında',vp:'Hazır olduğunda burada izleyebileceksiniz.'},
  en:{h1:'Relearning the city',intro:'We began with commerce going digital; from dark stores to couriers, then to the city’s clock and one question: who keeps the city’s rhythm? Under the main theme run four research strands; tap a topic or a strand.',
   play:'Play the journey',stop:'Stop',theme:'MAIN THEME',root:'Relearning the city',kol:'STRAND',Kol:'Strand',
   cardS:'Main theme',cardH:'Relearning the city',cardP:'We thought we knew the city’s rhythm from morning and evening traffic. Once commerce went digital and movement was handed to couriers, we had to let go of that and learn the city again.',
@@ -150,7 +158,7 @@ const T={
   aria:'Relearning the city: four research strands and their topics',
   ulh:'Unlearning cards',ullead:'Beliefs we had to let go of before we could learn the city again. The front of each card holds what we thought we knew; the back holds what our data says. Tap a card.',
   bir:'UNLEARN',ogren:'RELEARN',hint:'Tap to turn over',rel:'On the map: ',flip:'Turn all over',unflip:'Turn all back',title:'Mind map 2: Relearning the city',
-  tabMap:'Mind map',tabVideo:'Video',tabs:'Page sections',vh:'Video coming soon',vp:'You will be able to watch it here once it is ready.'}
+  tabMap:'Mind map',tabVideo:'Video',tabs:'Page sections',home:'Start page',vh:'Video coming soon',vp:'You will be able to watch it here once it is ready.'}
 };
 // research strands (lanes)
 const L=[
@@ -319,7 +327,7 @@ fa.onclick=()=>{const all=[...grid.children].every(b=>b.getAttribute('aria-press
 function applyLang(){
   const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
   $('h1').textContent=t.h1;$('intro').textContent=t.intro;$('ulh').textContent=t.ulh;$('ullead').textContent=t.ullead;
-  $('tab-map').textContent=t.tabMap;$('tab-video').textContent=t.tabVideo;$('tablist').setAttribute('aria-label',t.tabs);$('vh').textContent=t.vh;$('vp').textContent=t.vp;
+  $('tab-map').textContent=t.tabMap;$('tab-video').textContent=t.tabVideo;$('tablist').setAttribute('aria-label',t.tabs);$('go-map').textContent=t.tabMap;$('go-video').textContent=t.tabVideo;$('home').setAttribute('aria-label',t.home);$('gohome').setAttribute('aria-label',t.home);$('gohome').title=t.home;$('vh').textContent=t.vh;$('vp').textContent=t.vp;
   $('key').innerHTML='<span><i style="border-top:3px dotted var(--blue)"></i></span><span><i style="border-top:1.5px solid var(--ink);opacity:.5"></i></span><span></span>';
   const ks=$('key').children;ks[0].append(t.k1);ks[1].append(t.k2);ks[2].textContent=t.k3;
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===lang);
@@ -327,17 +335,25 @@ function applyLang(){
 }
 for(const b of document.querySelectorAll('.lang button'))b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('zh2lang',lang)}catch(e){}applyLang()};
 applyLang();
-// tabs: mind map / video
+// views: plain start page (home), then two tabs: mind map / video
 const tabEls=[...document.querySelectorAll('[role=tab]')];
-function setTab(id,write){
+let view=null;
+function setView(id){
+  if(id===view)return;view=id;
+  const home=id==='home';$('home').hidden=!home;$('top').hidden=home;
   for(const b of tabEls){const on=b.id==='tab-'+id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}
   if(id!=='map'&&timer){stop();clear();defCard()}
-  if(write)try{history.replaceState(null,'',location.pathname+location.search+(id==='video'?'#video':''))}catch(e){}
+  scrollTo(0,0);
 }
-tabEls.forEach((b,i)=>{b.onclick=()=>setTab(b.id.slice(4),1);
+const route=()=>setView(location.hash==='#video'?'video':location.hash==='#map'?'map':'home');
+// the address keeps the view, so the browser's back button returns to the start page
+function go(id){if(id===view)return;try{history.pushState(null,'',id==='home'?location.pathname+location.search:'#'+id)}catch(e){}setView(id)}
+tabEls.forEach((b,i)=>{b.onclick=()=>go(b.id.slice(4));
   b.addEventListener('keydown',ev=>{const d=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!d)return;ev.preventDefault();const n=tabEls[(i+d+tabEls.length)%tabEls.length];n.focus();n.click()})});
-const hashTab=()=>setTab(location.hash==='#video'?'video':'map');
-addEventListener('hashchange',hashTab);hashTab();
+$('go-map').onclick=()=>{go('map');$('tab-map').focus({preventScroll:true})};
+$('go-video').onclick=()=>{go('video');$('tab-video').focus({preventScroll:true})};
+$('gohome').onclick=()=>go('home');
+addEventListener('hashchange',route);addEventListener('popstate',route);route();
 }
 </script>
 </body>

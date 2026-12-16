@@ -1,0 +1,1 @@
+# zihin-haritasi-2

@@ -117,7 +117,7 @@ header>div:first-child{flex:1 1 300px}
 </style>
 </head>
 <body>
-<section class="home" id="home"><div><button id="go-map"></button><button id="go-video"></button></div></section>
+<section class="home" id="home"><div><button id="go-map" lang="en">Mind map</button><button id="go-video" lang="en">Video</button></div></section>
 <nav class="top" id="top" hidden>
  <div class="tl"><button class="homeb" id="gohome">←</button><div class="tabs" role="tablist" id="tablist"><button role="tab" id="tab-map" aria-controls="p-map" aria-selected="false" tabindex="-1"></button><button role="tab" id="tab-video" aria-controls="p-video" aria-selected="false" tabindex="-1"></button></div></div>
  <div class="lang" role="group" aria-label="Dil / Language"><button data-l="tr" aria-pressed="true">TR</button><button data-l="en" aria-pressed="false">EN</button></div>
@@ -331,7 +331,7 @@ fa.onclick=()=>{const all=[...grid.children].every(b=>b.getAttribute('aria-press
 function applyLang(){
   const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
   $('h1').textContent=t.h1;$('intro').textContent=t.intro;$('ulh').textContent=t.ulh;$('ullead').textContent=t.ullead;
-  $('tab-map').textContent=t.tabMap;$('tab-video').textContent=t.tabVideo;$('tablist').setAttribute('aria-label',t.tabs);$('go-map').textContent=t.tabMap;$('go-video').textContent=t.tabVideo;$('home').setAttribute('aria-label',t.home);$('gohome').setAttribute('aria-label',t.home);$('gohome').title=t.home;$('vh').textContent=t.vh;$('vp').textContent=t.vp;
+  $('tab-map').textContent=t.tabMap;$('tab-video').textContent=t.tabVideo;$('tablist').setAttribute('aria-label',t.tabs);$('home').setAttribute('aria-label',t.home);$('gohome').setAttribute('aria-label',t.home);$('gohome').title=t.home;$('vh').textContent=t.vh;$('vp').textContent=t.vp;
   $('key').innerHTML='<span><i style="border-top:3px dotted var(--blue)"></i></span><span><i style="border-top:1.5px solid var(--ink);opacity:.5"></i></span><span></span>';
   const ks=$('key').children;ks[0].append(t.k1);ks[1].append(t.k2);ks[2].textContent=t.k3;
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===lang);

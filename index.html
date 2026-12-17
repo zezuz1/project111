@@ -160,7 +160,8 @@ header>div:first-child{flex:1 1 300px}
  .card{margin-top:12px!important}
  .card.pin{position:sticky;bottom:0;z-index:2;text-align:left;min-height:0;margin:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(17,18,20,.96);border-top:1px solid var(--faint);backdrop-filter:blur(6px)}
  .card h2{font-size:20px}.card p{font-size:15px;max-height:32vh;overflow:auto}
- .key{justify-content:flex-start;padding:16px}
+ .key{justify-content:flex-start;padding:16px}.key span:nth-child(2){display:none}
+ .card.pin{cursor:pointer}.card.pin small::after{content:"\00d7";float:right;margin:-4px 0 0 12px;font-size:22px;line-height:1;color:var(--soft)}
  .ul{padding:32px 16px 48px}
  .grid{grid-template-columns:1fr}
 }
@@ -274,7 +275,7 @@ const setCard=(sm,h,p)=>{card.innerHTML='<small></small><h2></h2><p></p>';card.q
 const LN=id=>{const i=L.findIndex(l=>l.id===id);return T[lang].Kol+' '+(i+1)+' · '+L[i].n[lang]};
 function show(id,step){const n=B[id];setCard((step?`${step} / ${J.length} · `:'')+LN(n.ln),n.lb,n.d)}
 function focus(id){svg.classList.add('dim');for(const n of Object.values(B))n.el.classList.toggle('on',n.id===id);
-  for(const e of E){const on=e.a===id||e.b===id;e.el.classList.toggle('on',on);e.tl&&e.tl.classList.toggle('on',on);if(on){B[e.a].el.classList.add('on');B[e.b].el.classList.add('on')}}}
+  for(const e of E){const on=!MQ.matches&&(e.a===id||e.b===id);e.el.classList.toggle('on',on);e.tl&&e.tl.classList.toggle('on',on);if(on){B[e.a].el.classList.add('on');B[e.b].el.classList.add('on')}}}
 function focusLane(l){svg.classList.add('dim');for(const n of Object.values(B))n.el.classList.toggle('on',n.ln===l);
   for(const e of E){const on=B[e.a].ln===l&&B[e.b].ln===l;e.el.classList.toggle('on',on);e.tl&&e.tl.classList.remove('on')}}
 const clear=()=>svg.classList.remove('dim');
@@ -322,45 +323,42 @@ function build(){
     g.addEventListener('focus',()=>{if(!timer)sh()});
   }
 }
-// phone layout: topics top to bottom in the order of our journey, strands as four columns
+// phone layout: one straight line, topics top to bottom in the order of our journey, a heading wherever the strand changes.
+// The cross-links between topics are left out here: in a narrow column they only tangle.
 function buildMobile(){
-  const CX=l=>34+'ABCD'.indexOf(l)*32,TOP=232,ROW=88,LX=166,H=TOP+(J.length-1)*ROW+70;
-  svg.setAttribute('viewBox',`0 0 440 ${H}`);
-  const gb=mk('g',{});
-  L.forEach((l,i)=>{if(i%2===0)mk('rect',{x:CX(l.id)-16,y:118,width:32,height:H-118,class:'lane'},gb)});
-  tx(gb,{x:16,y:30,class:'lk'},T[lang].theme);tx(gb,{x:16,y:62,class:'root'},T[lang].root);
-  laneEl={};
-  L.forEach((l,i)=>{const y=100+i*30,x=CX(l.id),g=mk('g',{class:'lanehit',tabindex:0,role:'button','aria-label':T[lang].Kol+' '+(i+1)+': '+l.n[lang]},gb);laneEl[l.id]=g;
-    mk('rect',{x:0,y:y-20,width:440,height:28,fill:'transparent'},g);
-    mk('path',{d:`M${x} ${y-4}V${H-20}`,class:'spine',style:'opacity:.25'},g);
-    mk('circle',{cx:x,cy:y-4,r:5,fill:'var(--blue)'},g);
-    tx(g,{x:LX-14,y:y+1,class:'lk'},T[lang].kol+' '+(i+1));tx(g,{x:LX+72,y:y+1,class:'lq',style:'font-weight:700;fill:var(--ink)'},l.n[lang])});
-  B=Object.fromEntries(N.map(n=>{const k=J.indexOf(n[0]);return [n[0],{id:n[0],ln:n[1],x:CX(n[1]),y:TOP+k*ROW,c:n[3],lb:n[4][lang][0],sb:n[4][lang][1],d:n[4][lang][2]}]}));
-  E=[];for(let i=1;i<J.length;i++)E.push({a:J[i-1],b:J[i],j:1});for(const x of X)E.push({a:x[0],b:x[1],j:0});
-  const ge=mk('g',{}),gn=mk('g',{});
-  E.forEach(e=>{const a=B[e.a],b=B[e.b];let d;
-    if(e.j){const my=(a.y+b.y)/2;d=a.x===b.x?`M${a.x} ${a.y}L${b.x} ${b.y}`:`M${a.x} ${a.y}C${a.x} ${my} ${b.x} ${my} ${b.x} ${b.y}`}
-    else{const cx=Math.min(a.x,b.x)-14-Math.abs(b.y-a.y)*.02;d=`M${a.x} ${a.y}Q${cx} ${(a.y+b.y)/2} ${b.x} ${b.y}`}
-    e.el=mk('path',{d,class:'e'+(e.j?' j':'')},ge)});
-  let i=0;for(const n of Object.values(B)){
-    const g=mk('g',{class:'n '+n.c,transform:`translate(${n.x} ${n.y})`,tabindex:0,role:'button','aria-label':n.lb},gn);n.el=g;
-    mk('rect',{x:-24,y:-30,width:440-n.x+24,height:62,fill:'transparent'},g);
+  const W=390,NX=30,LX=64,ROW=70,HEAD=66;
+  B=Object.fromEntries(N.map(n=>[n[0],{id:n[0],ln:n[1],x:NX,y:0,c:n[3],lb:n[4][lang][0],sb:n[4][lang][1],d:n[4][lang][2]}]));
+  const gb=mk('g',{}),ge=mk('g',{}),gn=mk('g',{});
+  let y=6,prev=null;
+  J.forEach(id=>{const n=B[id];
+    if(n.ln!==prev){prev=n.ln;const li=L.findIndex(l=>l.id===n.ln),l=L[li],key='L:'+l.id;
+      const g=mk('g',{class:'lanehit',tabindex:0,role:'button','aria-label':T[lang].Kol+' '+(li+1)+': '+l.n[lang]},gb);
+      mk('rect',{x:LX-12,y:y,width:W-LX+12,height:HEAD-8,fill:'transparent'},g);
+      if(y>10)mk('path',{d:`M${LX} ${y+4}H${W-14}`,class:'spine',style:'opacity:.3'},g);
+      tx(g,{x:LX,y:y+28,class:'lk'},T[lang].kol+' '+(li+1));tx(g,{x:LX,y:y+50,class:'ln',style:'font-size:19px'},l.n[lang]);
+      g.addEventListener('click',()=>{stop();pinned=pinned===key?null:key;restore()});
+      g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g.dispatchEvent(new Event('click'))}});
+      y+=HEAD}
+    n.y=y+30;y+=ROW});
+  svg.setAttribute('viewBox',`0 0 ${W} ${y+8}`);
+  E=[];for(let i=1;i<J.length;i++){const a=B[J[i-1]],b=B[J[i]],e={a:a.id,b:b.id,j:1};e.el=mk('path',{d:`M${NX} ${a.y}V${b.y}`,class:'e j'},ge);E.push(e)}
+  J.forEach((id,i)=>{const n=B[id];
+    const g=mk('g',{class:'n '+n.c,transform:`translate(${n.x} ${n.y})`,tabindex:0,role:'button','aria-label':(i+1)+'. '+n.lb},gn);n.el=g;
+    mk('rect',{x:-NX,y:-32,width:W,height:64,fill:'transparent'},g);
     const r=n.c==='end'?19:15;mk('path',{d:wob(r,i),class:'sh'},g);
-    tx(g,{y:4,class:'num',style:'font-size:11px'},J.indexOf(n.id)+1);
-    tx(g,{x:LX-n.x,y:-2,class:'lb',style:'text-anchor:start'},n.lb);tx(g,{x:LX-n.x,y:18,class:'sb',style:'text-anchor:start'},n.sb);
+    tx(g,{y:4,class:'num',style:'font-size:12px'},i+1);
+    tx(g,{x:LX-NX,y:-2,class:'lb',style:'text-anchor:start'},n.lb);tx(g,{x:LX-NX,y:18,class:'sb',style:'text-anchor:start'},n.sb);
     g.addEventListener('click',()=>{stop();pinned=pinned===n.id?null:n.id;restore()});
-    g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g.dispatchEvent(new Event('click'))}});
-    i++}
-  for(const l of L){const g=laneEl[l.id],key='L:'+l.id;
-    g.addEventListener('click',()=>{stop();pinned=pinned===key?null:key;restore()});
-    g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g.dispatchEvent(new Event('click'))}})}
+    g.addEventListener('keydown',ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();g.dispatchEvent(new Event('click'))}})});
 }
+// on a phone the explanation card stays at the bottom of the screen while a topic is open; tapping it closes it
+card.addEventListener('click',()=>{if(!MQ.matches)return;if(timer){pinned=null;stop();clear();defCard()}else if(pinned){pinned=null;restore()}});
 {const onMQ=()=>{stop();build();restore()};try{MQ.addEventListener?MQ.addEventListener('change',onMQ):MQ.addListener(onMQ)}catch(e){}}
 pb.onclick=()=>{if(timer){stop();clear();defCard();return}let k=0;pinned=null;pb.textContent=T[lang].stop;
   const step=()=>{if(k>=J.length){stop();setTimeout(()=>{if(!timer){clear();defCard()}},3000);return}const id=J[k];svg.classList.add('dim');
     for(const n of Object.values(B))n.el.classList.toggle('on',J.slice(0,k+1).includes(n.id));
     for(const e of E){const on=e.j&&J.indexOf(e.b)<=k;e.el.classList.toggle('on',on);e.tl&&e.tl.classList.toggle('on',e.j&&e.b===id)}
-    show(id,k+1);card.classList.add('pin');k++};
+    show(id,k+1);card.classList.add('pin');if(MQ.matches)try{B[id].el.scrollIntoView({block:'center',behavior:'smooth'})}catch(e){}k++};
   step();timer=setInterval(step,3000)};
 // unlearning cards
 const grid=$('grid'),fa=$('flipall');

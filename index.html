@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zihin haritası 2: Kenti yeniden öğrenmek</title>
 <meta name="claude:search" content="Kenti yeniden öğrenmek ana teması altında dört araştırma kolunu gösteren koyu temalı konu haritası, Türkçe ve İngilizce. Dijital ticaret ve karanlık mağaza, kuryenin deneyimi, kentin zamanı ve kentin ritmini kim tutar sorusu. Altında haritaya dayanan on unlearning kartı: bırakılacak inanış ve verinin söylediği.">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,500;0,700;0,800;0,900;1,900&family=Inter:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#111214;--ink:#ece7db;--soft:rgba(236,231,219,.64);--faint:rgba(236,231,219,.2);--blue:#7aa2ff;--warm:#f0c15c;--card:#1b1c1f;--card2:#20253a}
 *{box-sizing:border-box;min-width:0}
@@ -95,18 +95,50 @@ header>div:first-child{flex:1 1 300px}
 .tabs button:hover{color:var(--ink)}
 .tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
 .top .lang{margin-bottom:10px}
-/* unlearning cards tab: card faces are images cut from the print PDFs */
+/* unlearning cards tab: card faces are drawn in HTML after the print PDFs, so they follow the language switch.
+   Sizes inside a card are in cqw (1cqw = 1% of the card's width), so a card looks the same at every size. */
 .uc{max-width:1600px;margin:0 auto;padding:36px 20px 64px}
 .uc h2{font:800 clamp(28px,3.4vw,40px)/1.1 "Inter Tight",sans-serif;margin:0 0 6px}
 .uc .lead{margin:0;max-width:62ch;color:var(--soft);font-size:17px}
 .ucs{font:700 14px "Inter Tight",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:40px 0 16px}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:24px}
-.pc{display:block;width:100%;aspect-ratio:719/1027;perspective:1400px;min-height:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer}
+.pc{display:block;width:100%;aspect-ratio:719/1027;perspective:1400px;min-height:0;padding:0;border:0;border-radius:0;background:none;cursor:pointer;container-type:inline-size;text-align:left;font-weight:400}
 .pc:focus-visible{outline-offset:5px;border-radius:16px}
 .pi{position:relative;display:block;width:100%;height:100%;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
 .pc[aria-pressed=true] .pi{transform:rotateY(180deg)}
-.pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:7.7%/5.35%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.45);background:var(--card)}
-.pi img+img{transform:rotateY(180deg)}
+/* colours: pastel sets (labor, time, space, method) and dark sets (the four map strands) */
+.kL{--cb:#f5b2bc;--ac:#a3304f;--rg:#d79aa6}.kT{--cb:#b3c2f7;--ac:#2f4399;--rg:#98a5d8}.kS{--cb:#b2e0c8;--ac:#27704f;--rg:#93bfa8}.kM{--cb:#f8e5a1;--ac:#7a5a05;--rg:#d6c486}
+.kL,.kT,.kS,.kM{--ln:rgba(255,255,255,.85);--ov:#fff;--ol:color-mix(in srgb,var(--cb) 55%,#fff);--ub:var(--ac);--ut:#fff;--tx:var(--ac);--bar:var(--cb);--pn:#fff;--qt:#fff;--sb:var(--cb);--sx:var(--ac);--bd:#23233a;--dp:color-mix(in srgb,var(--ac) 70%,#fff);--fx:#fff}
+.kA{--ac:#7da2ff}.kB{--ac:#f2c35b}.kC{--ac:#f4a3c2}.kD{--ac:#a8b2e3}
+.kA,.kB,.kC,.kD{--cb:#121315;--rg:#303032;--ln:color-mix(in srgb,var(--ac) 70%,#121315);--ov:#e9e5d9;--ol:#b9b5aa;--ub:#121315;--ut:var(--ac);--tx:#121315;--bar:#8d8a83;--pn:#1f2338;--qt:#10121c;--sb:var(--ac);--sx:#10121c;--bd:#e6e6ec;--dp:#9799a6;--fx:#10121c}
+.pc .f{position:absolute;inset:0;display:block;overflow:hidden;border-radius:7cqw;background:var(--cb);color:var(--ac);font-family:"Inter Tight",sans-serif;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 10px 26px rgba(0,0,0,.45)}
+.pc .f *{display:block}
+.pc .fb{transform:rotateY(180deg)}
+.pc .fr{position:absolute;inset:3.1cqw;border:.28cqw solid var(--ln);border-radius:4.4cqw}
+.pc .ct{position:absolute;left:0;right:0;top:6.3cqw;text-align:center;font:800 3.1cqw/1 "Inter Tight",sans-serif;letter-spacing:.24em;text-indent:.24em;text-transform:uppercase;white-space:nowrap}
+.pc .nm{position:absolute;left:8cqw;top:7.4cqw;font:italic 900 12cqw/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.pc .ct.b{top:auto;bottom:6.3cqw;transform:rotate(180deg)}
+.pc .nm.b{left:auto;top:auto;right:8cqw;bottom:7.4cqw;transform:rotate(180deg)}
+/* front: tilted oval with the belief struck through */
+.pc .ov{position:absolute;left:50%;top:50%;width:87.6cqw;height:121cqw;margin:-60.5cqw 0 0 -43.8cqw;border-radius:50%;background:var(--ov);box-shadow:-1.8cqw .4cqw 0 var(--rg);transform:rotate(-20deg)}
+.pc .ov::after{content:"";position:absolute;inset:3.4cqw;border-radius:50%;border:.25cqw solid var(--ol)}
+.pc .md{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.pc .pp{width:fit-content;font:800 3.5cqw/1 "Inter Tight",sans-serif;letter-spacing:.22em;text-transform:uppercase;padding:2cqw 4cqw 2cqw 4.7cqw;border-radius:9cqw;background:var(--ub);color:var(--ut);white-space:nowrap}
+.pc .be{max-width:72cqw;margin-top:3.6cqw;font:900 9.2cqw/1.2 "Inter Tight",sans-serif;letter-spacing:-.015em;color:var(--tx);text-decoration:line-through;text-decoration-thickness:.75cqw;text-decoration-skip-ink:none;text-wrap:balance;overflow-wrap:break-word}
+.pc .br{width:20cqw;height:1.2cqw;margin-top:4.8cqw;border-radius:1cqw;background:var(--bar)}
+/* back: panel with what replaces the belief */
+.pc .pn{position:absolute;left:6.1cqw;right:6.1cqw;top:15cqw;bottom:14.9cqw;border-radius:5.4cqw;background:var(--pn);box-shadow:0 0 0 1.9cqw var(--rg);overflow:hidden}
+.pc .pb{padding:6.4cqw 5.6cqw 0}
+.pc .pn .pp{font-size:2.6cqw;letter-spacing:.16em;padding:1.5cqw 3.2cqw 1.5cqw 3.6cqw;background:var(--ac);color:var(--qt)}
+.pc .hl{margin-top:2.4cqw;font:800 5.3cqw/1.24 "Inter Tight",sans-serif;letter-spacing:-.01em;text-wrap:pretty}
+.pc .st{display:flex;align-items:center;gap:3.4cqw;margin-top:3.4cqw;padding:3cqw 4.6cqw;min-height:15.6cqw;border-radius:3.4cqw;background:var(--sb);color:var(--sx)}
+.pc .st b{flex:none;font:italic 900 8.6cqw/1 "Inter Tight",sans-serif;letter-spacing:-.03em;white-space:nowrap}
+.pc .st i{font:normal 700 2.5cqw/1.3 "Inter","Inter Tight",sans-serif}
+.pc .pr{margin-top:4cqw;padding-left:4.4cqw;border-left:1.2cqw solid var(--sb)}
+.pc .pk{padding-top:.4cqw;font:800 2.3cqw/1 "Inter Tight",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.pc .px{margin-top:1.8cqw;font:500 3.3cqw/1.5 "Inter","Inter Tight",sans-serif;color:var(--bd)}
+.pc .dr{margin-top:3.4cqw;font:600 2.9cqw/1.35 "Inter","Inter Tight",sans-serif;color:var(--dp);text-decoration:line-through}
+.pc .ft{position:absolute;left:0;right:0;bottom:0;height:9cqw;display:flex;align-items:center;justify-content:space-between;gap:3cqw;padding:0 5.6cqw;background:var(--ac);color:var(--fx);font:800 2.5cqw/1 "Inter Tight",sans-serif;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.pi{transition:none}}
 .vid{max-width:1100px;margin:0 auto;padding:40px 20px 64px}
 .vplay{display:block;width:100%;height:auto;max-height:calc(100vh - 150px);border-radius:18px;background:#000;box-shadow:0 12px 32px rgba(0,0,0,.45)}
@@ -173,7 +205,7 @@ const T={
   aria:'Kenti yeniden öğrenmek: dört araştırma kolu ve konuları',
   ulh:'Unlearning kartları',ullead:'Kenti yeniden öğrenmek için önce bırakmamız gereken inanışlar. Her kartın önünde bildiğimizi sandığımız şey, arkasında verimizin söylediği var. Karta dokunun.',
   bir:'UNLEARN',ogren:'RELEARN',hint:'Çevirmek için dokunun',rel:'Haritada: ',flip:'Hepsini çevir',unflip:'Hepsini geri çevir',title:'Zihin haritası 2: Kenti yeniden öğrenmek',
-  tabMap:'Zihin haritası',tabVideo:'Video',tabs:'Sayfa bölümleri',home:'Açılış sayfası',uclead:'Her kartın önünde bırakılacak inanış (Unlearn), arkasında yerine konacak olan (Relearn) var. Çevirmek için karta dokunun. Kartlar İngilizcedir.',ucs1:'Emek · Zaman · Mekân · Yöntem · 20 kart',ucs2:'Kenti yeniden öğrenmek · 16 kart',vh:'Video yakında',vp:'Hazır olduğunda burada izleyebileceksiniz.'},
+  tabMap:'Zihin haritası',tabVideo:'Video',tabs:'Sayfa bölümleri',home:'Açılış sayfası',uclead:'Her kartın önünde bırakılacak inanış (Unlearn), arkasında yerine konacak olan (Relearn) var. Çevirmek için karta dokunun.',ucRep:'Yerine',ucProp:'Öneri',ucMap:'Haritada',ucDrop:'Bırakılan: ',ucs1:'Emek · Zaman · Mekân · Yöntem · 20 kart',ucs2:'Kenti yeniden öğrenmek · 16 kart',vh:'Video yakında',vp:'Hazır olduğunda burada izleyebileceksiniz.'},
  en:{h1:'Relearning the city',intro:'We began with commerce going digital; from dark stores to couriers, then to the city’s clock and one question: who keeps the city’s rhythm? Under the main theme run four research strands; tap a topic or a strand.',
   play:'Play the journey',stop:'Stop',theme:'MAIN THEME',root:'Relearning the city',kol:'STRAND',Kol:'Strand',
   cardS:'Main theme',cardH:'Relearning the city',cardP:'We thought we knew the city’s rhythm from morning and evening traffic. Once commerce went digital and movement was handed to couriers, we had to let go of that and learn the city again.',
@@ -181,7 +213,7 @@ const T={
   aria:'Relearning the city: four research strands and their topics',
   ulh:'Unlearning cards',ullead:'Beliefs we had to let go of before we could learn the city again. The front of each card holds what we thought we knew; the back holds what our data says. Tap a card.',
   bir:'UNLEARN',ogren:'RELEARN',hint:'Tap to turn over',rel:'On the map: ',flip:'Turn all over',unflip:'Turn all back',title:'Mind map 2: Relearning the city',
-  tabMap:'Mind map',tabVideo:'Video',tabs:'Page sections',home:'Start page',uclead:'The front of each card holds the belief to drop (Unlearn); the back holds what replaces it (Relearn). Tap a card to turn it over.',ucs1:'Labor · Time · Space · Method · 20 cards',ucs2:'Relearning the city · 16 cards',vh:'Video coming soon',vp:'You will be able to watch it here once it is ready.'}
+  tabMap:'Mind map',tabVideo:'Video',tabs:'Page sections',home:'Start page',uclead:'The front of each card holds the belief to drop (Unlearn); the back holds what replaces it (Relearn). Tap a card to turn it over.',ucRep:'Replace with',ucProp:'Proposal',ucMap:'On the map',ucDrop:'Dropped: ',ucs1:'Labor · Time · Space · Method · 20 cards',ucs2:'Relearning the city · 16 cards',vh:'Video coming soon',vp:'You will be able to watch it here once it is ready.'}
 };
 // research strands (lanes)
 const L=[
@@ -347,62 +379,117 @@ function cards(){
 }
 function syncFA(){const all=[...grid.children].every(b=>b.getAttribute('aria-pressed')==='true');fa.textContent=all?T[lang].unflip:T[lang].flip}
 fa.onclick=()=>{const all=[...grid.children].every(b=>b.getAttribute('aria-pressed')==='true');for(const b of grid.children){if((b.getAttribute('aria-pressed')==='true')===all)b.click()}};
-// unlearning cards tab: [belief to drop (front), what replaces it (back)]; the images come from the print PDFs
-const CD=[
- ['Shopping is a journey the customer makes to the store.','The courier now travels the road. Movement did not disappear; it changed hands. On the map: Digitalization of commerce · Proxy mobility.'],
- ['A store is a place with a window that you walk into.','A dark store has no window: a depot in the middle of the neighborhood, open only to the courier. On the map: Dark store.'],
- ['Proximity is measured by distance.','With shelves placed in the neighborhood, the order approaches before you place it. Distance does not vanish; the courier carries it. On the map: Tunneling · Dark store.'],
- ['Residential streets are quiet.','Most orders go to residential streets; meters do not see this movement. 72% · 34%: orders · vehicle traffic, share on residential streets. On the map: Invisible movement.'],
- ['The city\'s peak hour is morning and evening traffic.','The courier lives the city five hours late. 5 hours: vehicles peak at 13:14, people at 16:40, the courier at 18:34. On the map: Reverse clock · Rhythm analysis.'],
- ['An hour is an hour for everyone.','An hour is sixty minutes for everyone, but it is not equally full for vehicles, people and couriers. On the map: Relativity of time · Rhythm analysis.'],
- ['Courier means speed in traffic.','For the courier there is no stopping: only two minutes between jobs. Under 5 min: no gap exceeds five minutes. On the map: Time prism · Time geography.'],
- ['Istanbul never sleeps.','True for vehicles, not for people: the city sleeps, movement continues with the courier. 11% · 40%: trips and orders between 20:00 and 02:00. On the map: Does Istanbul sleep? · When does the city sleep?'],
- ['Stopping is a right everyone holds equally.','One person\'s rest often depends on another being on the road at the same hour. The right to stop is not equally shared. On the map: Who keeps the city\'s rhythm? · Proxy mobility.'],
- ['Nature and habit set the city\'s clock.','Platforms and demand algorithms increasingly set the clock. Public and neighborhood may want a say too. On the map: Who sets the city\'s clock? · Tunneling.'],
- ['Night safety is about street lighting.','The night question is a time question: who is on the street, and when? 61% of riding happens in the dark (December). On the map: Night safety · Time geography.'],
- ['Neighbors share the same day.','Selin and Can live on the same street; their paths meet only once, at the door. 19:47: the single meeting of their day. On the map: Time geography · Time prism.'],
- ['A street is its daily average.','Read the hours, not the average: every street keeps its own clock. 13.3 · 11.8 km: all day · evening only. On the map: Rhythm analysis · Relativity of time.'],
- ['The city wakes up all at once.','Vehicles, people and couriers wake up at different hours. 10:52: the courier wakes up; vehicles at 05:53, people at 06:13. On the map: When does the city sleep? · Reverse clock.'],
- ['Staying home means not moving.','Staying home is not standing still: someone else makes the trip, for a fee. 3.7 km of courier riding per order. On the map: Proxy mobility · Digitalization of commerce.'],
- ['A street means the same to everyone.','At the depot door, one street is a workplace, a bedroom and a closed shop. 164 courier passes a day at the depot door. On the map: Relativity of time · Who keeps the city\'s rhythm?']
-];
+// unlearning cards tab. Texts follow the print PDF (English); the Turkish is a translation that uses the map's own terms.
+// pastel set: [group, source, {en|tr:[belief to drop, what replaces it, figure, figure label, proposal]}]
+const UK={L:{tr:'Emek',en:'Labor'},T:{tr:'Zaman',en:'Time'},S:{tr:'Mekân',en:'Space'},M:{tr:'Yöntem',en:'Method'}};
+const USRC={r:{tr:'Ritim analizi',en:'Rhythmanalysis'},m:{tr:'Mekân-zaman modeli',en:'Space-time model'},i:{tr:'İBB trafik verisi',en:'IBB traffic data'},q:{tr:'Araştırma soruları',en:'Research questions'},p:{tr:'Poster',en:'Poster'},d:{tr:'Proje taslağı',en:'Project draft'},o:{tr:'Model',en:'Model'},n:{tr:'Plan',en:'Plan'}};
 const CL=[
- ['Idle time is rest.','Rest needs time, place and control. 70% of the shift is outside tours; 149 of 215 gaps are under 5 min. Proposal: An unbroken 20-minute break before the evening peak; shade, water, toilet and seating at waiting points.'],
- ['The algorithm is neutral.','Even a small tie-break rule decides who gets to rest. 22 · 8 tours in the same shift, two couriers. Proposal: Dispatch orders in rotation; report tours, climbs and breaks per courier.'],
- ['Delivery is one-way.','The ride back is labor too. 51% of riding is the unloaded return. Proposal: Count the return trip as work time; consider slope when siting depots.'],
- ['There is one clock.','The neighborhood and the courier run on different clocks. 61% of riding happens in the dark. Proposal: Night quiet from 23:00 to 07:00; a longer delivery promise and visibility measures in the dark.'],
- ['Proximity is as the crow flies.','Proximity is measured by street network and slope. 2.2 → 7.0 min: median arrival, crow-flies vs real network. Proposal: Draw 15-minute-city maps by network and slope; use this instead of the 450 m rule.'],
- ['The unit of planning is the district.','A dark store serves a catchment, not a district. 69% of buildings fall outside the district. Proposal: Base permits and inspection on the service catchment; districts coordinate.'],
- ['Following the rule breaks the service.','Respecting institutions\' hours improves the service. −8.6% riding under the closed-hour rule. Proposal: A clock agreement between municipality and platform: no orders to institutions during closed hours.'],
- ['The peak hour is the same for everyone.','The evening and night the city sees as empty are the courier\'s work hours. −0.46 correlation: orders vs inner-street traffic. Proposal: Add evenings, nights and motorcycle couriers to safety plans; a longer promise at 17:00–19:00.'],
- ['The weekend is a holiday for everyone.','The city\'s calendar and the courier\'s calendar differ. 31% of motorcycle couriers work 7 days a week. Proposal: Platforms share anonymous order counts by day and address type; couriers get one mandatory rest day a week.'],
- ['Fast commerce saves everyone time.','One person\'s saved time is another\'s movement. 3.7 km of courier riding per order. Proposal: Measure the courier\'s stopping time too; put rest points in residential streets with dense orders.'],
- ['Topics are studied separately.','Night, housing estate, depot and food platform met in one question. 4 → 1: four research questions met in one. Proposal: Build studies around one shared question, not a topic heading.'],
- ['The digital is placeless.','Invisible new places appear, like dark stores and waiting points. 3 depots: new invisible places in Besiktas. Proposal: Define dark stores and courier waiting points as a distinct type of place in plans.'],
- ['Commerce is read from speed.','The real question: who has the right to stop? 16 min: longest gap of the busiest courier at the evening peak. Proposal: Next to speed, also record the courier\'s stopping time and unbroken rest time.'],
- ['Stopping is finding time.','Couriers stop a lot, but it does not become rest. 149 / 215 gaps shorter than 5 minutes. Proposal: Measure breaks by unbroken duration and a place to sit, not by waiting time.'],
- ['Demand comes from the address list.','Hour and land use set demand, not the address. 72% of orders go to inner-street homes. Proposal: Calibrate order generation with field counts; read address type and hour together.'],
- ['The order curve is the same every day.','Sunset moves with the season; the order curve does not. 61% · 35% riding in the dark: December and June. Proposal: Generate the curve by season and day type; add a rule for winter darkness.'],
- ['Courier speed is constant.','Speed changes with slope, traffic and hour. 12,782 m total climb in a single day. Proposal: Compute durations with slope and hourly traffic; set the promise by the district\'s slope.'],
- ['Weekend roads equal weekday roads.','Sunday roads are lighter. 6.1% → 1.3% late orders on Sunday roads. Proposal: Model weekdays and weekends separately; report by day type, not the average day.'],
- ['The plan only organizes space.','Hour, duration and promise are plan decisions too. 4 rules: Delivery Time Plan. Proposal: Write the four rules into the plan notes: night quiet, promise in the dark, right to a break, school surroundings.'],
- ['Night quiet means lost service.','It has a cost, but a measurable one: delivery 7.9 → 9.6 min. +22% average delivery time: 7.9 → 9.6 min. Proposal: Discuss the cost openly; publish a before-and-after table for every rule.']
+ ['L','r',{en:['Idle time is rest.','Rest needs time, place and control.','70%','of the shift is outside tours; 149 of 215 gaps are under 5 min','An unbroken 20-minute break before the evening peak; shade, water, toilet and seating at waiting points.'],
+  tr:['Boş geçen süre dinlenmedir.','Dinlenmek zaman, yer ve denetim ister.','%70','vardiyanın turlar dışında geçen payı; 215 aranın 149’u 5 dakikadan kısa','Akşam yoğunluğundan önce kesintisiz 20 dakikalık mola; bekleme noktalarında gölge, su, tuvalet ve oturma yeri.']}],
+ ['L','r',{en:['The algorithm is neutral.','Even a small tie-break rule decides who gets to rest.','22 · 8','tours in the same shift, two couriers','Dispatch orders in rotation; report tours, climbs and breaks per courier.'],
+  tr:['Algoritma tarafsızdır.','Küçük bir eşitlik bozma kuralı bile kimin dinleneceğini belirler.','22 · 8','aynı vardiyada iki kuryenin tur sayısı','Siparişleri sırayla dağıtın; kurye başına tur, tırmanış ve molaları raporlayın.']}],
+ ['L','m',{en:['Delivery is one-way.','The ride back is labor too.','51%','of riding is the unloaded return','Count the return trip as work time; consider slope when siting depots.'],
+  tr:['Teslimat tek yönlüdür.','Dönüş yolu da emektir.','%51','sürüşün yüksüz dönüşte geçen payı','Dönüş yolunu çalışma süresi sayın; depo yeri seçerken eğimi hesaba katın.']}],
+ ['T','r',{en:['There is one clock.','The neighborhood and the courier run on different clocks.','61%','of riding happens in the dark','Night quiet from 23:00 to 07:00; a longer delivery promise and visibility measures in the dark.'],
+  tr:['Tek bir saat vardır.','Mahalle ile kurye farklı saatlerle işliyor.','%61','sürüşün karanlıkta geçen payı','23.00–07.00 arası gece sessizliği; karanlıkta daha uzun teslimat sözü ve görünürlük önlemleri.']}],
+ ['S','m',{en:['Proximity is as the crow flies.','Proximity is measured by street network and slope.','2.2 → 7.0','min: median arrival, crow-flies vs real network','Draw 15-minute-city maps by network and slope; use this instead of the 450 m rule.'],
+  tr:['Yakınlık kuş uçuşu ölçülür.','Yakınlık, sokak ağı ve eğimle ölçülür.','2,2 → 7,0','dk: ortanca varış, kuş uçuşu ve gerçek ağ','15 dakikalık kent haritalarını ağa ve eğime göre çizin; 450 m kuralı yerine bunu kullanın.']}],
+ ['S','m',{en:['The unit of planning is the district.','A dark store serves a catchment, not a district.','69%','of buildings fall outside the district','Base permits and inspection on the service catchment; districts coordinate.'],
+  tr:['Planlamanın birimi ilçedir.','Karanlık mağaza bir ilçeye değil, bir hizmet alanına bakar.','%69','binaların ilçe dışında kalan payı','İzin ve denetimi hizmet alanına göre yapın; ilçeler eşgüdümü sağlasın.']}],
+ ['S','r',{en:['Following the rule breaks the service.','Respecting institutions’ hours improves the service.','−8.6%','riding under the closed-hour rule','A clock agreement between municipality and platform: no orders to institutions during closed hours.'],
+  tr:['Kurala uymak hizmeti aksatır.','Kurumların saatlerine uymak hizmeti iyileştirir.','−%8,6','kapalı saat kuralıyla sürüş','Belediye ile platform arasında saat anlaşması: kapalı saatlerde kurumlara sipariş yok.']}],
+ ['T','i',{en:['The peak hour is the same for everyone.','The evening and night the city sees as empty are the courier’s work hours.','−0.46','correlation: orders vs inner-street traffic','Add evenings, nights and motorcycle couriers to safety plans; a longer promise at 17:00–19:00.'],
+  tr:['Yoğun saat herkes için aynıdır.','Kentin boş gördüğü akşam ve gece, kuryenin çalışma saatleridir.','−0,46','korelasyon: siparişler ile ara sokak trafiği','Güvenlik planlarına akşamı, geceyi ve motokuryeleri ekleyin; 17.00–19.00 arasında daha uzun teslimat sözü.']}],
+ ['T','i',{en:['The weekend is a holiday for everyone.','The city’s calendar and the courier’s calendar differ.','31%','of motorcycle couriers work 7 days a week','Platforms share anonymous order counts by day and address type; couriers get one mandatory rest day a week.'],
+  tr:['Hafta sonu herkes için tatildir.','Kentin takvimi ile kuryenin takvimi farklıdır.','%31','motokuryelerin haftada 7 gün çalışan payı','Platformlar gün ve adres türüne göre anonim sipariş sayılarını paylaşsın; kuryelere haftada bir zorunlu dinlenme günü.']}],
+ ['L','i',{en:['Fast commerce saves everyone time.','One person’s saved time is another’s movement.','3.7 km','of courier riding per order','Measure the courier’s stopping time too; put rest points in residential streets with dense orders.'],
+  tr:['Hızlı ticaret herkese zaman kazandırır.','Birinin kazandığı zaman, bir başkasının hareketidir.','3,7 km','sipariş başına kurye sürüşü','Kuryenin durma süresini de ölçün; siparişin yoğun olduğu konut sokaklarına dinlenme noktaları koyun.']}],
+ ['M','q',{en:['Topics are studied separately.','Night, housing estate, depot and food platform met in one question.','4 → 1','four research questions met in one','Build studies around one shared question, not a topic heading.'],
+  tr:['Konular ayrı ayrı çalışılır.','Gece, site, depo ve yemek platformu tek bir soruda buluştu.','4 → 1','dört araştırma sorusu tek soruda buluştu','Çalışmaları konu başlığı etrafında değil, ortak bir soru etrafında kurun.']}],
+ ['S','p',{en:['The digital is placeless.','Invisible new places appear, like dark stores and waiting points.','3 depots','new invisible places in Besiktas','Define dark stores and courier waiting points as a distinct type of place in plans.'],
+  tr:['Dijitalin yeri yoktur.','Karanlık mağazalar ve bekleme noktaları gibi görünmeyen yeni yerler ortaya çıkıyor.','3 depo','Beşiktaş’ta görünmeyen yeni yerler','Karanlık mağazaları ve kurye bekleme noktalarını planlarda ayrı bir yer türü olarak tanımlayın.']}],
+ ['M','d',{en:['Commerce is read from speed.','The real question: who has the right to stop?','16 min','longest gap of the busiest courier at the evening peak','Next to speed, also record the courier’s stopping time and unbroken rest time.'],
+  tr:['Ticaret hızdan okunur.','Asıl soru: durma hakkı kimde?','16 dk','akşam yoğunluğunda en yoğun kuryenin en uzun arası','Hızın yanında kuryenin durma süresini ve kesintisiz dinlenme süresini de kaydedin.']}],
+ ['L','r',{en:['Stopping is finding time.','Couriers stop a lot, but it does not become rest.','149 / 215','gaps shorter than 5 minutes','Measure breaks by unbroken duration and a place to sit, not by waiting time.'],
+  tr:['Durmak, zaman bulmaktır.','Kuryeler çok duruyor, ama bu dinlenmeye dönüşmüyor.','149 / 215','5 dakikadan kısa aralar','Molaları bekleme süresiyle değil, kesintisiz süre ve oturacak yerle ölçün.']}],
+ ['M','o',{en:['Demand comes from the address list.','Hour and land use set demand, not the address.','72%','of orders go to inner-street homes','Calibrate order generation with field counts; read address type and hour together.'],
+  tr:['Talep adres listesinden gelir.','Talebi adres değil, saat ve arazi kullanımı belirler.','%72','siparişlerin ara sokaklardaki konutlara giden payı','Sipariş üretimini saha sayımlarıyla kalibre edin; adres türünü ve saati birlikte okuyun.']}],
+ ['T','r',{en:['The order curve is the same every day.','Sunset moves with the season; the order curve does not.','61% · 35%','riding in the dark: December and June','Generate the curve by season and day type; add a rule for winter darkness.'],
+  tr:['Sipariş eğrisi her gün aynıdır.','Gün batımı mevsimle kayar; sipariş eğrisi kaymaz.','%61 · %35','karanlıkta sürüş: Aralık ve Haziran','Eğriyi mevsime ve gün türüne göre üretin; kış karanlığı için bir kural ekleyin.']}],
+ ['M','o',{en:['Courier speed is constant.','Speed changes with slope, traffic and hour.','12,782 m','total climb in a single day','Compute durations with slope and hourly traffic; set the promise by the district’s slope.'],
+  tr:['Kurye hızı sabittir.','Hız; eğime, trafiğe ve saate göre değişir.','12.782 m','tek günde toplam tırmanış','Süreleri eğim ve saatlik trafikle hesaplayın; teslimat sözünü ilçenin eğimine göre belirleyin.']}],
+ ['T','i',{en:['Weekend roads equal weekday roads.','Sunday roads are lighter.','6.1% → 1.3%','late orders on Sunday roads','Model weekdays and weekends separately; report by day type, not the average day.'],
+  tr:['Hafta sonu yolları hafta içiyle aynıdır.','Pazar yolları daha boştur.','%6,1 → %1,3','pazar yollarında geciken siparişler','Hafta içini ve hafta sonunu ayrı modelleyin; ortalama güne göre değil, gün türüne göre raporlayın.']}],
+ ['T','n',{en:['The plan only organizes space.','Hour, duration and promise are plan decisions too.','4 rules','Delivery Time Plan','Write the four rules into the plan notes: night quiet, promise in the dark, right to a break, school surroundings.'],
+  tr:['Plan yalnızca mekânı düzenler.','Saat, süre ve teslimat sözü de plan kararıdır.','4 kural','Teslimat Süresi Planı','Dört kuralı plan notlarına yazın: gece sessizliği, karanlıkta teslimat sözü, mola hakkı, okul çevresi.']}],
+ ['T','n',{en:['Night quiet means lost service.','It has a cost, but a measurable one: delivery 7.9 → 9.6 min.','+22%','average delivery time: 7.9 → 9.6 min','Discuss the cost openly; publish a before-and-after table for every rule.'],
+  tr:['Gece sessizliği hizmet kaybıdır.','Bir bedeli var, ama ölçülebilir: teslimat 7,9 → 9,6 dk.','+%22','ortalama teslimat süresi: 7,9 → 9,6 dk','Bedeli açıkça tartışın; her kural için önce-sonra tablosu yayımlayın.']}]
 ];
-const pcs=[],ucf=$('ucflip');
+// dark set: [map strand, related map topics, {en|tr:[belief to drop, what replaces it, figure, figure label]}]
+const UM={dig:{tr:'Ticaretin dijitalleşmesi',en:'Digitalization of commerce'},vek:{tr:'Vekil hareketlilik',en:'Proxy mobility'},dark:{tr:'Karanlık mağaza',en:'Dark store'},tun:{tr:'Tünelleme',en:'Tunneling'},gor:{tr:'Görünmeyen hareket',en:'Invisible movement'},ters:{tr:'Ters saat',en:'Reverse clock'},rit:{tr:'Ritim analizi',en:'Rhythm analysis'},gol:{tr:'Zamanın göreliliği',en:'Relativity of time'},pri:{tr:'Zaman prizması',en:'Time prism'},cog:{tr:'Zaman coğrafyası',en:'Time geography'},uyz:{tr:'İstanbul uyumaz mı?',en:'Does Istanbul sleep?'},uyr:{tr:'Kent ne zaman uyur?',en:'When does the city sleep?'},dur:{tr:'Kentin ritmini kim tutar?',en:'Who keeps the city’s rhythm?'},saat:{tr:'Kentin saatini kim belirler?',en:'Who sets the city’s clock?'},gece:{tr:'Gece güvenliği',en:'Night safety'}};
+const CD=[
+ ['A',['dig','vek'],{en:['Shopping is a journey the customer makes to the store.','The courier now travels the road. Movement did not disappear; it changed hands.'],
+  tr:['Alışveriş, müşterinin mağazaya gittiği bir yolculuktur.','Yolu artık kurye katediyor. Hareket ortadan kalkmadı, el değiştirdi.']}],
+ ['A',['dark'],{en:['A store is a place with a window that you walk into.','A dark store has no window: a depot in the middle of the neighborhood, open only to the courier.'],
+  tr:['Mağaza, vitrini olan ve içine girilen bir yerdir.','Karanlık mağazanın vitrini yok: mahallenin ortasında, yalnızca kuryeye açık bir depo.']}],
+ ['A',['tun','dark'],{en:['Proximity is measured by distance.','With shelves placed in the neighborhood, the order approaches before you place it. Distance does not vanish; the courier carries it.'],
+  tr:['Yakınlık, mesafeyle ölçülür.','Raflar mahalleye dizilince sipariş, siz vermeden yaklaşıyor. Mesafe kaybolmuyor; onu kurye taşıyor.']}],
+ ['A',['gor'],{en:['Residential streets are quiet.','Most orders go to residential streets; meters do not see this movement.','72% · 34%','orders · vehicle traffic, share on residential streets'],
+  tr:['Konut sokakları sakindir.','Siparişlerin çoğu konut sokaklarına gidiyor; sayaçlar bu hareketi görmüyor.','%72 · %34','siparişler · araç trafiği, konut sokaklarındaki pay']}],
+ ['B',['ters','rit'],{en:['The city’s peak hour is morning and evening traffic.','The courier lives the city five hours late.','5 hours','vehicles peak at 13:14, people at 16:40, the courier at 18:34'],
+  tr:['Kentin yoğun saati, sabah ve akşam trafiğidir.','Kurye kenti beş saat geç yaşıyor.','5 saat','araçlar 13.14’te, insanlar 16.40’ta, kurye 18.34’te yoğunlaşıyor']}],
+ ['C',['gol','rit'],{en:['An hour is an hour for everyone.','An hour is sixty minutes for everyone, but it is not equally full for vehicles, people and couriers.'],
+  tr:['Bir saat, herkes için bir saattir.','Saat herkes için altmış dakika, ama araçlar, insanlar ve kurye için aynı dolulukta değil.']}],
+ ['B',['pri','cog'],{en:['Courier means speed in traffic.','For the courier there is no stopping: only two minutes between jobs.','< 5 min','no gap exceeds five minutes'],
+  tr:['Kurye, trafikte hız demektir.','Kurye için durmak yok: işler arasında yalnızca iki dakika var.','< 5 dk','hiçbir ara beş dakikayı geçmiyor']}],
+ ['C',['uyz','uyr'],{en:['Istanbul never sleeps.','True for vehicles, not for people: the city sleeps, movement continues with the courier.','11% · 40%','trips and orders between 20:00 and 02:00'],
+  tr:['İstanbul uyumaz.','Araçlar için doğru, insanlar için değil: kent uyuyor, hareket kuryede sürüyor.','%11 · %40','20.00–02.00 arasındaki yolculuklar ve siparişler']}],
+ ['D',['dur','vek'],{en:['Stopping is a right everyone holds equally.','One person’s rest often depends on another being on the road at the same hour. The right to stop is not equally shared.'],
+  tr:['Durmak, herkesin eşit sahip olduğu bir haktır.','Birinin dinlenebilmesi çoğu zaman başka birinin aynı saatte yolda olmasına bağlı. Durma hakkı eşit dağılmıyor.']}],
+ ['D',['saat','tun'],{en:['Nature and habit set the city’s clock.','Platforms and demand algorithms increasingly set the clock. Public and neighborhood may want a say too.'],
+  tr:['Kentin saatini doğa ve alışkanlıklar belirler.','Saati giderek platformlar ve talep algoritmaları belirliyor. Kamu ve mahalle de söz hakkı isteyebilir.']}],
+ ['B',['gece','cog'],{en:['Night safety is about street lighting.','The night question is a time question: who is on the street, and when?','61%','of riding happens in the dark (December)'],
+  tr:['Gece güvenliği, sokak aydınlatması meselesidir.','Gece sorusu bir zaman sorusudur: sokakta kim var, ne zaman?','%61','sürüşün karanlıkta geçen payı (Aralık)']}],
+ ['B',['cog','pri'],{en:['Neighbors share the same day.','Selin and Can live on the same street; their paths meet only once, at the door.','19:47','the single meeting of their day'],
+  tr:['Komşular aynı günü paylaşır.','Selin ile Can aynı sokakta yaşıyor; yolları yalnızca bir kez, kapıda kesişiyor.','19.47','günlerindeki tek karşılaşma']}],
+ ['C',['rit','gol'],{en:['A street is its daily average.','Read the hours, not the average: every street keeps its own clock.','13.3 · 11.8','km: all day · evening only'],
+  tr:['Bir sokak, günlük ortalamasından ibarettir.','Ortalamayı değil saatleri okuyun: her sokağın kendi saati var.','13,3 · 11,8','km: tüm gün · yalnızca akşam']}],
+ ['C',['uyr','ters'],{en:['The city wakes up all at once.','Vehicles, people and couriers wake up at different hours.','10:52','the courier wakes up; vehicles at 05:53, people at 06:13'],
+  tr:['Kent hep birlikte uyanır.','Araçlar, insanlar ve kuryeler farklı saatlerde uyanıyor.','10.52','kurye uyanıyor; araçlar 05.53’te, insanlar 06.13’te']}],
+ ['D',['vek','dig'],{en:['Staying home means not moving.','Staying home is not standing still: someone else makes the trip, for a fee.','3.7 km','of courier riding per order'],
+  tr:['Evde kalmak, hareket etmemek demektir.','Evde kalmak durmak değil: yolu, ücreti karşılığında başka biri gidiyor.','3,7 km','sipariş başına kurye sürüşü']}],
+ ['D',['gol','dur'],{en:['A street means the same to everyone.','At the depot door, one street is a workplace, a bedroom and a closed shop.','164','courier passes a day at the depot door'],
+  tr:['Bir sokak herkes için aynı anlama gelir.','Depo kapısında aynı sokak bir işyeri, bir yatak odası ve kapalı bir dükkândır.','164','depo kapısından günlük kurye geçişi']}]
+];
+const pcs=[],ucf=$('ucflip'),esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const ucAll=()=>pcs.length>0&&pcs.every(b=>b.getAttribute('aria-pressed')==='true');
 function syncUC(){ucf.textContent=ucAll()?T[lang].unflip:T[lang].flip}
-[['pg1','l',CL],['pg2','d',CD]].forEach(([gid,pre,arr])=>arr.forEach((c,i)=>{
-  const n=String(i+1).padStart(2,'0'),b=document.createElement('button');b.className='pc';b.lang='en';b.setAttribute('aria-pressed','false');
-  b.innerHTML='<span class="pi"><img alt="" loading="lazy" decoding="async" width="719" height="1027"><img alt="" loading="lazy" decoding="async" width="719" height="1027"></span>';
-  const im=b.querySelectorAll('img');im[0].src='cards/'+pre+'-'+n+'-front.jpg?v=2';im[1].src='cards/'+pre+'-'+n+'-back.jpg?v=2';
-  const lab=on=>b.setAttribute('aria-label',(on?'Relearn ':'Unlearn ')+(i+1)+': '+c[on?1:0]);lab(false);
-  b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);lab(on);syncUC()};
-  $(gid).appendChild(b);pcs.push(b)}));
+function ucCard(c,i,tot){
+  const t=T[lang],x=c[2][lang],dark=Array.isArray(c[1]),cat=esc(dark?L.find(l=>l.id===c[0]).n[lang]:UK[c[0]][lang]),no=String(i+1).padStart(2,'0')+'/'+tot,n=i+1;
+  return '<span class="pi"><span class="f"><span class="fr"></span><span class="ov"></span><span class="ct">'+cat+'</span><span class="nm">'+n+'</span>'+
+    '<span class="md"><span class="pp">UNLEARN</span><span class="be">'+esc(x[0])+'</span><span class="br"></span></span><span class="nm b">'+n+'</span><span class="ct b">'+cat+'</span></span>'+
+    '<span class="f fb"><span class="fr"></span><span class="ct">RELEARN</span><span class="pn"><span class="pb"><span class="pp">'+t.ucRep+'</span><span class="hl">'+esc(x[1])+'</span>'+
+    (x[2]?'<span class="st"><b>'+esc(x[2])+'</b><i>'+esc(x[3])+'</i></span>':'')+
+    '<span class="pr"><span class="pk">'+(dark?t.ucMap:t.ucProp)+'</span><span class="px">'+esc(dark?c[1].map(k=>UM[k][lang]).join(' · '):x[4])+'</span></span>'+
+    '<span class="dr">'+t.ucDrop+esc(x[0])+'</span></span><span class="ft"><span>'+(dark?cat:esc(USRC[c[1]][lang]))+'</span><span>'+(dark?no:cat+' · '+no)+'</span></span></span><span class="ct b">'+cat+'</span></span></span>';
+}
+// (re)draws both sets in the current language; cards that were turned over stay turned over
+function buildUC(){
+  const keep=pcs.map(b=>b.getAttribute('aria-pressed')==='true');pcs.length=0;let k=0;
+  for(const [gid,arr] of [['pg1',CL],['pg2',CD]]){
+    const g=$(gid);g.textContent='';
+    arr.forEach((c,i)=>{
+      const b=document.createElement('button'),x=c[2][lang],on0=!!keep[k++];b.className='pc k'+c[0];b.lang=lang;b.setAttribute('aria-pressed',on0);b.innerHTML=ucCard(c,i,arr.length);
+      const lab=on=>b.setAttribute('aria-label',(on?'Relearn ':'Unlearn ')+(i+1)+': '+x[on?1:0]+(on&&x[2]?' '+x[2]+': '+x[3]:''));lab(on0);
+      b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);lab(on);syncUC()};
+      g.appendChild(b);pcs.push(b)})}
+  syncUC();
+}
 ucf.onclick=()=>{const all=ucAll();for(const b of pcs)if((b.getAttribute('aria-pressed')==='true')===all)b.click()};
 function applyLang(){
   const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
   $('h1').textContent=t.h1;$('intro').textContent=t.intro;$('ulh').textContent=t.ulh;$('ullead').textContent=t.ullead;
-  $('tab-map').textContent=t.tabMap;$('tab-video').textContent=t.tabVideo;$('tablist').setAttribute('aria-label',t.tabs);$('uclead').textContent=t.uclead;$('ucs1').textContent=t.ucs1;$('ucs2').textContent=t.ucs2;syncUC();$('home').setAttribute('aria-label',t.home);$('gohome').setAttribute('aria-label',t.home);$('gohome').title=t.home;$('vplayer').setAttribute('aria-label',t.tabVideo);
+  $('tab-map').textContent=t.tabMap;$('tab-video').textContent=t.tabVideo;$('tablist').setAttribute('aria-label',t.tabs);$('uclead').textContent=t.uclead;$('ucs1').textContent=t.ucs1;$('ucs2').textContent=t.ucs2;buildUC();$('home').setAttribute('aria-label',t.home);$('gohome').setAttribute('aria-label',t.home);$('gohome').title=t.home;$('vplayer').setAttribute('aria-label',t.tabVideo);
   $('key').innerHTML='<span><i style="border-top:3px dotted var(--blue)"></i></span><span><i style="border-top:1.5px solid var(--ink);opacity:.5"></i></span><span></span>';
   const ks=$('key').children;ks[0].append(t.k1);ks[1].append(t.k2);ks[2].textContent=t.k3;
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===lang);

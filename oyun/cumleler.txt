@@ -8,8 +8,7 @@ L7|L5,L2,M13|Kuryelerin bekleme süresi kent verisi sayılmalı ve plan kararlar
 L8|S1,T0|Erişim planı düz mesafeyi değil, topografik birimleri ve mevsimleri de dahil ederek harcanan emeği ölçmeli.|Access plans should measure the effort spent, including terrain and seasons, not the straight-line distance.
 L9|T8,L1|Platformlar kuryelerin çalışma ve dinlenme sürelerini ilgili kurum ve kuruluşlara bildirmek zorunda olmalı.|Platforms should have to report couriers’ working and resting hours to the relevant institutions and organisations.
 L13|S4,T8,M4|Teslimat motorları için farkındalık çalışmaları yapılarak kentin kullanıcılarının çeşitliliğine dikkat çekilmeli.|Awareness work on delivery motorbikes should draw attention to the diversity of the city’s users.
-T0|S4,T3,T6,M9,T14|Gece yarısından sonra konut sokakları motorlu teslimata kapanmalı, ana caddeler açık kalmalı.|After midnight, motorbike deliveries should use only main roads, not residential streets.
-T1|M9,T4,T3|Belediye otobüs saatlerini yalnızca sabah ve akşama göre değil, gece çalışana göre de ayarlamalı.|The city should plan bus hours for night workers too, not only for the morning and evening.
+T1|M9,T4,T3|Toplu taşıma saatleri yalnızca sabah ve akşama göre değil, gece çalışana göre de ayarlanmalı.|Public transport hours should be set for night workers too, not only for the morning and evening.
 T1|T12,M9,T3|Akşam yoğun saatte yolun bir şeridi yalnızca otobüs ve teslimat araçlarına ayrılmalı.|At the evening peak, one lane should be kept for buses and delivery vehicles only.
 T3|L8,L5,T11|Gece vardiyasına gidenler için bütün gece otobüs çalışmalı, yolcusu az olsa bile.|Buses should run all night for people on night shifts, even with few passengers.
 T4|M9,M1|Bir sokağın gündüz ve gece kuralları farklı olmalı: gündüz trafik, gece sessizlik.|A street should have different rules by day and by night: traffic by day, quiet by night.

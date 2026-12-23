@@ -1,50 +1,50 @@
-L0|L7,L1,M11|Kuryeye sipariş beklediği dakikalar için de ücret ödenmeli.|Couriers should also be paid for the minutes they spend waiting for an order.
-L1|T1,L0,L5|Akşam en yoğun saatte bile kurye mola verebilmeli, siparişler gecikse de.|Couriers should be able to take a break even at the evening peak, even if orders arrive late.
-L2|S5,S0,S10|Uygulama, siparişi getiren kuryenin o gün kaç saat çalıştığını müşteriye göstermeli.|The app should show customers how many hours their courier has worked that day.
-L3|S1,M1,L2|Kuryenin paketsiz dönüş yolu da ücretli olmalı, sipariş pahalansa bile.|The courier’s empty ride back should be paid too, even if orders cost more.
-L5|T3,L8|Aynı vardiyadaki kuryelere eşit sayıda sipariş verilmeli, hızlı olana fazlası değil.|Couriers on the same shift should get an equal number of orders, not more for the faster ones.
-L7|S3,L0,L1,M11|Depo önünde bekleyen kurye, gelen siparişi ceza almadan reddedebilmeli.|A courier waiting at the depot should be able to refuse an order without a penalty.
-L7|L5,L2,M13|Hangi kuryenin yola çıkacağına uygulama değil, kuryeler kendi aralarında karar vermeli.|Couriers should decide among themselves who takes the next order, not the app.
-L8|S1,T0|Yokuşta, gece ve yağmurda yapılan teslimat için kuryeye daha çok ödenmeli.|Couriers should be paid more for deliveries on hills, at night and in the rain.
+L0|L7,L1,M11|Kuryeler için gölgeli ve tuvaletli dinlenme alanları imar planında zorunlu olmalı.|Shaded resting areas with toilets for couriers should be compulsory in the zoning plan.
+L1|T1,L0,L5|Her meydanda kuryelere ayrılmış bir mola noktası olmalı, park yeri azalsa bile.|Every square should have a rest stop for couriers, even if parking spaces are lost.
+L2|S5,S0,S10|Kent planı kurye ve temizlik işçisi gibi sokakta çalışanları da hesaba katmalı.|City plans should also count people who work on the street, such as couriers and cleaners.
+L3|S1,M1,L2|Ulaşım planı kuryenin boş dönüş yolunu da hesaba katmalı, yalnızca teslimatı değil.|The transport plan should count the courier’s empty ride back, not only the delivery.
+L5|T3,L8|Belediye yatırımı önce en az hizmet alan mahalleye yapmalı, merkez beklese bile.|The city should invest first in the least served neighbourhood, even if the centre has to wait.
+L7|S3,L0,L1,M11|Depolar kurye bekleme alanını kaldırımda değil, kendi binasının içinde ayırmalı.|Depots should provide the couriers’ waiting area inside their own building, not on the pavement.
+L7|L5,L2,M13|Yol kenarında kuryeler için bekleme cebi yapılmalı, araba parkı bunun için azaltılmalı.|Waiting bays for couriers should be built at the roadside, and car parking reduced to make room.
+L8|S1,T0|Dik yokuşlara dinlenme sahanlığı ve bank yapılmalı, araba yolu daralsa bile.|Steep streets should have landings and benches, even if the roadway gets narrower.
 L9|T8,L1|Her mahallede kuryelerin oturup dinleneceği bir yer olmalı, masrafını platformlar ödemeli.|Every neighbourhood should have a place where couriers can sit and rest, paid for by the platforms.
-L13|L1,S1,S6|Dakikayla verilen teslimat sözü yasaklanmalı, çünkü kuryeyi trafikte aceleye zorluyor.|Delivery promises in minutes should be banned, because they push couriers to rush in traffic.
-T0|S4,T3,T6,M9,T14|Gece yarısından sonra motorlu teslimat yapılmamalı, mahallelinin uykusu önce gelir.|There should be no motorbike deliveries after midnight; the neighbours’ sleep comes first.
+L13|L1,S1,S6|Teslimat motorları için ayrı şerit açılmalı, arabalara kalan yol daralsa bile.|Delivery motorbikes should have their own lane, even if there is less road for cars.
+T0|S4,T3,T6,M9,T14|Gece yarısından sonra konut sokakları motorlu teslimata kapanmalı, ana caddeler açık kalmalı.|After midnight, motorbike deliveries should use only main roads, not residential streets.
 T1|M9,T4,T3|Belediye otobüs saatlerini yalnızca sabah ve akşama göre değil, gece çalışana göre de ayarlamalı.|The city should plan bus hours for night workers too, not only for the morning and evening.
-T1|T12,M9,T3|Akşam yemeği saatinde sipariş daha pahalı olmalı, aradaki fark kuryeye gitmeli.|Orders should cost more at dinner time, and the extra should go to the courier.
-T3|L8,L5,T11|Kurye vardiyası sekiz saati geçmemeli, kurye daha çok çalışmak istese bile.|A courier’s shift should not exceed eight hours, even if the courier wants to work longer.
+T1|T12,M9,T3|Akşam yoğun saatte yolun bir şeridi yalnızca otobüs ve teslimat araçlarına ayrılmalı.|At the evening peak, one lane should be kept for buses and delivery vehicles only.
+T3|L8,L5,T11|Gece vardiyasına gidenler için bütün gece otobüs çalışmalı, yolcusu az olsa bile.|Buses should run all night for people on night shifts, even with few passengers.
 T4|M9,M1|Bir sokağın gündüz ve gece kuralları farklı olmalı: gündüz trafik, gece sessizlik.|A street should have different rules by day and by night: traffic by day, quiet by night.
-T5|S4,L0,L5|Pazar günleri market siparişi alınmamalı, kurye de hafta sonu tatili yapmalı.|There should be no grocery orders on Sundays; couriers should have a weekend too.
-T6|T0,L2,S13|Gece sessiz sokak istiyorsak gece sipariş vermekten de vazgeçmeliyiz.|If we want quiet streets at night, we should also give up ordering at night.
-T8|S5,S4,M9|Mahalleli ile kuryeler, sokağın sorunlarını konuşmak için düzenli olarak buluşmalı.|Residents and couriers should meet regularly to talk about the problems of the street.
-T9|L8,T0|Kışın teslimat süresi uzatılmalı, çünkü kurye karanlıkta ve ıslak yolda çalışıyor.|Delivery times should be longer in winter, because couriers ride in the dark on wet roads.
-T11|T3,L5|Akşam ve gece çalışana, gündüz çalışandan daha yüksek saat ücreti ödenmeli.|People who work evenings and nights should earn more per hour than those who work by day.
-T12|S12,T0|Mahalle dükkânları kapanınca uygulamadan satış da durmalı.|When the neighbourhood shops close, sales through the app should stop too.
-T14|T0,T6,L2|İstanbul’un gece de hizmet vermesi iyi bir şeydir, çalışacak birileri hep bulunur.|It is good that Istanbul runs at night too; there will always be people to do the work.
-S0|M3,S1,S6|Dik yokuşta oturanlar siparişlerini daha geç almayı kabul etmeli.|People who live up steep hills should accept getting their orders later.
-S0|S3,L3,L2|Bakkal yürüyerek beş dakikaysa uygulamadan sipariş vermemeliyiz.|If the corner shop is a five-minute walk away, we should not order through an app.
-S1|M3,L8|Kurye çok dik bir sokağa çıkmayı reddedebilmeli, müşteri siparişini aşağıda almalı.|Couriers should be able to refuse a very steep street; the customer should collect the order below.
+T5|S4,L0,L5|Mahallenin ana sokağı pazar günleri trafiğe kapatılıp yayalara bırakılmalı.|The neighbourhood’s main street should be closed to traffic on Sundays and left to pedestrians.
+T6|T0,L2,S13|Konut bölgelerinde gece gürültü sınırı olmalı, sınırı aşan depo başka yere taşınmalı.|Residential areas should have a night noise limit, and depots that exceed it should move.
+T8|S5,S4,M9|Mahallelinin, esnafın ve kuryelerin buluşacağı bir meydan otoparktan daha önemlidir.|A square where residents, shopkeepers and couriers can meet matters more than a car park.
+T9|L8,T0|Sokaklar güneşli güne göre değil, kışın karanlık ve yağmurlu gününe göre tasarlanmalı.|Streets should be designed for a dark, rainy winter day, not for a sunny one.
+T11|T3,L5|Park, kütüphane ve spor alanları akşam çalışanlar için gece geç saatte de açık olmalı.|Parks, libraries and sports areas should stay open late for people who work evenings.
+T12|S12,T0|Dükkânlar kapandıktan sonra sokağın canlı kalması için gece açık yerlere izin verilmeli.|Places that open at night should be allowed, so the street stays alive after the shops close.
+T14|T0,T6,L2|Gece hareketli bölgeler planda ayrılmalı, konut bölgeleri gece sakin kalmalı.|The plan should set aside areas for night activity and keep residential areas quiet at night.
+S0|M3,S1,S6|Market, park ve sağlık ocağı her eve yürüme mesafesinde olmalı, bina yoğunluğu artsa bile.|Shops, parks and clinics should be within walking distance of every home, even if density rises.
+S0|S3,L3,L2|Mahalle içindeki küçük depolar, kent dışındaki büyük depodan iyidir, çünkü yolu kısaltır.|Small depots in the neighbourhood are better than a big one outside the city: trips are shorter.
+S1|M3,L8|Dik sokaklarda yolu genişletmek yerine merdiven, rampa ve asansör yapılmalı.|On steep streets, stairs, ramps and lifts should be built instead of widening the road.
 S2|S8,M1,S9,S13|Belediye önce ana caddeleri değil, kuryelerin ve çocukların kullandığı iç sokakları onarmalı.|The city should repair the inner streets used by couriers and children before the main roads.
 S3|S4,S9,S6,L2,S12|İçine girilemeyen depo mağazalar konut sokaklarında açılmamalı.|Dark stores that nobody can enter should not be allowed on residential streets.
 S4|L2,T8|Mahalleyle ilgili kararlarda her gün oradan geçen kuryelerin de oyu olmalı.|Couriers who pass through every day should also have a vote in neighbourhood decisions.
 S4|T0,M9,T3|Bir sokakta orada oturanların rahatı, orada çalışanların işinden önce gelir.|On a street, the comfort of those who live there comes before the work of those who work there.
-S5|L3,T8,L2|Kurye kapıya kadar çıkmamalı, müşteri siparişini binanın girişinden almalı.|Couriers should not come up to the door; customers should collect orders at the building entrance.
-S6|S0,S3,L5|Uzak mahallede oturan da merkezdekiyle aynı sürede ve aynı fiyata hizmet almalı.|People in distant neighbourhoods should get the same service, in the same time and at the same price.
+S5|L3,T8,L2|Her sokakta ortak bir teslimat noktası olmalı, kuryeler kapı kapı dolaşmamalı.|Every street should have a shared delivery point, so couriers do not go door to door.
+S6|S0,S3,L5|Uzak mahalleye toplu taşıma götürmek, merkezdeki yolları yenilemekten önce gelmeli.|Bringing public transport to distant neighbourhoods should come before renewing roads in the centre.
 S8|S2,S9,M2|Motosikletli kuryeler yalnızca ana yolu kullanmalı, iç sokaklara yürüyerek girmeli.|Motorbike couriers should use only the main road and enter the inner streets on foot.
 S9|L7,M3,S3|Kuryelerin beklediği köşeler kent planında resmî bekleme yeri olarak gösterilmeli.|The corners where couriers wait should be marked on the city plan as official waiting places.
-S10|L2,L5|Kapıya teslim bir ihtiyaç değil lükstür, fiyatı da buna göre olmalı.|Delivery to the door is a luxury, not a need, and should be priced that way.
-S10|L2,L5,S5|Yağmurlu günde sipariş vermek bencilliktir, çünkü bizim yerimize kurye ıslanır.|Ordering on a rainy day is selfish, because the courier gets wet in our place.
-S12|S3,S4,S9,L2|Depo mağazalar mahalle bakkalını bitiriyor, belediye bakkalı korumalı.|Dark stores are killing the corner shop, and the city should protect it.
-S13|S2,M1,T6|Sokağımız sakin kalsın istiyorsak günlük sipariş sayısına sınır koymalıyız.|If we want our street to stay quiet, we should limit the number of orders per day.
+S10|L2,L5|Yeni konut projelerinde otopark yerine bakkal ve ortak alan zorunlu tutulmalı.|New housing projects should be required to include a corner shop and shared space instead of parking.
+S10|L2,L5,S5|Plan, kapıya teslimatı değil yürüyerek alışverişi kolaylaştırmalı.|The plan should make it easier to shop on foot, not to get deliveries at the door.
+S12|S3,S4,S9,L2|Plan, zemin katlarda depoya değil bakkala ve küçük dükkâna yer ayırmalı.|The plan should reserve ground floors for corner shops and small stores, not for depots.
+S13|S2,M1,T6|Sokak sakin kalsın diye iç sokaklara günlük motor girişi sınırlanmalı.|To keep inner streets quiet, the number of motorbikes entering each day should be limited.
 M1|L2,S9|Belediye trafik sayımında yalnızca arabaları değil, kuryeleri de saymalı.|The city’s traffic counts should include couriers, not only cars.
-M1|L7,L3,L2|Kuryenin her dakikası kaydedilmemeli, bu onu korumaz, yalnızca denetler.|A courier’s every minute should not be recorded; it does not protect them, it only controls them.
+M1|L7,L3,L2|Sokak sayımları gece ve hafta sonu da yapılmalı, daha pahalıya gelse bile.|Street counts should also be done at night and at weekends, even if they cost more.
 M2|L8,L7|Platformlar teslimat verilerini belediyeyle ve kuryelerle paylaşmak zorunda olmalı.|Platforms should have to share their delivery data with the city and the couriers.
 M3|T0,T4,S9|Belediye, gece çalışanlar için ayrı bir kent haritası hazırlamalı.|The city should make a separate map for people who work at night.
-M4|L8,L1|Kuryelerle ilgili kararlar bilgisayar modeline değil, kuryelerin anlattıklarına dayanmalı.|Decisions about couriers should rest on what couriers say, not on a computer model.
+M4|L8,L1|Ulaşım kararı yalnızca bilgisayar modeline değil, sokağı kullananların sözüne de dayanmalı.|Transport decisions should rest on what street users say, not only on a computer model.
 M4|M5,M6,T4|Kent planı ortalama insana göre değil, en zor durumda olana göre yapılmalı.|Cities should be planned for the people who have it hardest, not for the average person.
 M5|M4,T4,M6|Bir sokağın kuralını değiştirmeden önce orayı en az bir yıl izlemeliyiz.|We should watch a street for at least a year before changing its rules.
-M6|L7,T3|Kurye sipariş başına değil, sabit maaşla çalışmalı ki ay sonunda ne kazanacağını bilsin.|Couriers should get a fixed salary, not pay per order, so they know what they will earn.
+M6|L7,T3|Kent planı kesin olmamalı, mahalle değiştikçe birkaç yılda bir yenilenmeli.|A city plan should not be fixed; it should be renewed every few years as the area changes.
 M9|T4,T1|Sokaklar günün bazı saatlerinde arabalara kapatılıp yayalara ve kuryelere bırakılmalı.|Streets should be closed to cars at certain hours and left to pedestrians and couriers.
-M11|L7,L0,M2|Kurye sipariş beklerken telefonunu kapatıp istediğini yapabilmeli.|While waiting for orders, couriers should be able to switch off the phone and do as they like.
+M11|L7,L0,M2|Boş arsalar yapılaşmaya açılmadan önce geçici park ve dinlenme alanı olmalı.|Before empty plots are built on, they should serve as temporary parks and resting areas.
 M12|M13,T0,T3|Kreş, sağlık ocağı ve toplu taşıma gece çalışanlar için de açık olmalı.|Nurseries, clinics and public transport should be open for night workers too.
 M13|T4,T0,M12,M14|Teslimatın hangi saatlerde yapılacağına platformlar değil, belediye karar vermeli.|The city, not the platforms, should decide the hours when deliveries are made.
 M14|M13,L9,S4|Mahallenin teslimat saatlerini kuryeler, esnaf ve mahalleli birlikte oylamalı.|Couriers, shopkeepers and residents should vote together on the neighbourhood’s delivery hours.

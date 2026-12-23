@@ -26,7 +26,7 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heig
 #old{font-size:19px;color:var(--mut);max-width:62ch;min-height:3em}
 .hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:14px 0 18px}
 @media(max-width:860px){.hand{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-.slot select{width:100%;min-height:44px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--up);color:var(--ink);padding:0 8px;font-size:16px}
+.none{display:grid;place-content:center;gap:8px;text-align:center;width:100%;border:2px dashed var(--line);border-radius:20px;background:none;color:var(--mut);font-weight:500;padding:12px}.none b{color:var(--c)}.hand .none{aspect-ratio:63/88}#mini .none{border-radius:14px;min-height:128px;font-size:13.5px}
 .card{transition:transform .25s}.hand .card:hover{transform:translateY(-4px)}.card{display:block;width:100%;aspect-ratio:63/88;min-height:0;padding:0;background:none;border-radius:20px;perspective:1100px;text-align:center}
 .card>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1)}.card[aria-pressed=true]>span{transform:rotateY(180deg)}
 .f,.b{position:absolute;inset:0;border-radius:20px;background:var(--c);color:var(--d);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 2px 6px #0000000f,0 12px 28px #0000001a}
@@ -89,6 +89,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 <section id="hands" class="band cm" data-tab="hands" hidden><div class="in"><h2 data-t="hh">Oynanan eller</h2><p id="hsub"></p><div id="hl"></div><div class="acts"><button id="copy" data-t="copy">Elleri metin olarak kopyala</button></div><details id="cd"><summary id="cds"></summary><p id="cdp"></p><textarea id="code" spellcheck="false"></textarea><div class="acts"><button id="cadd"></button></div><p id="cmsg" role="status"></p></details></div></section>
 
 <style>
+#tray{position:sticky;top:62px;z-index:4;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--up);border-radius:18px;padding:10px 14px;margin:14px 0}#tray>*{border-radius:12px;padding:6px 12px;font-size:14px;min-height:40px;display:flex;align-items:center;gap:8px}#tray .in1{background:var(--c);color:var(--d);font-weight:700}#tray .in1 i{font-weight:900}#tray .out1{border:1px dashed var(--mut);color:var(--mut)}#tray .play1{background:var(--blue);color:var(--on);margin-left:auto;border-radius:22px;padding:0 18px}#dl .slot .go[aria-pressed=true]{background:none;color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}#dl .slot.held{box-shadow:0 0 0 3px var(--c)}@media(max-width:760px){#tray{position:static}}
 .fil{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.fil button{background:var(--up);color:var(--ink)}.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #wall{margin:0 0 22px}#wall button{background:var(--blue);color:var(--on)}#dl h3{grid-column:1/-1;font-size:26px;font-weight:700;letter-spacing:-.02em;margin:18px 0 0}#dl .slot .t{font-size:14px;color:var(--mut);margin:12px 0 6px;line-height:1.35}#dl .slot .t b{color:var(--ink)}#dl .slot .go{background:var(--d);color:#fff}#dl .f,#dl .b{box-shadow:none}#dl .b{box-shadow:inset 0 0 0 9px var(--c)}#dl .slot{background:var(--soft);border-radius:18px;padding:10px 10px 14px}
 @media(max-width:480px){#dl{gap:10px!important}#dl .slot{padding:6px 6px 12px}#dl .go{padding:0 12px}}
@@ -97,7 +98,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 .dc s{font-size:15px;color:#3c4050}.dc strong{font-size:17px;line-height:1.25;font-weight:900}.dc .st{font-size:14px;line-height:1.35}.dc .st i{font-weight:900;font-size:20px;color:var(--d);margin-right:6px}.dc footer{margin-top:auto;border-top:1.5px solid #14161f30;padding-top:8px;font-size:14px;line-height:1.35}
 .dc button{background:var(--d);color:#fff;align-self:flex-start}
 @media(max-width:560px){#dl .card,.hand .card{aspect-ratio:63/104}#dl{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
-<section id="deck" class="band" data-tab="deck" hidden><div class="in"><h2 data-t="dh">Deste: 60 kart, her başlıktan 15</h2><div class="fil" id="fil"></div><div class="acts" id="wall"><button id="allf"></button></div><p class="key" data-t="abc">A: 20 kartlık renkli deste · B: 16 kartlık koyu deste · C: oyun için yazılan yeni kartlar</p><div id="dl"></div></div></section>
+<section id="deck" class="band" data-tab="deck" hidden><div class="in"><h2 data-t="dh">Deste: 60 kart, her başlıktan 15</h2><p data-t="dsub">Ele kart ekleyin ya da çıkarın. Her başlıktan bir kart tutulur; yenisini ekleyince eskisi çıkar.</p><div id="tray"></div><div class="fil" id="fil"></div><div class="acts" id="wall"><button id="allf"></button></div><p class="key" data-t="abc">A: 20 kartlık renkli deste · B: 16 kartlık koyu deste · C: oyun için yazılan yeni kartlar</p><div id="dl"></div></div></section>
 
 <style>#rules{background:var(--soft)}#rules .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}@media(max-width:760px){#rules .g{grid-template-columns:minmax(0,1fr)}}#rules li{margin-bottom:8px}#rules ol,#rules ul{padding-left:22px;margin:0}</style>
 <style>
@@ -116,7 +117,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const TX={
-title:["Ters saat oyunu","Reverse Hours game"],n0:["Oyun","Game"],n2:["Eller","Hands"],n3:["Tüm kartlar","All cards"],n4:["Kurallar","Rules"],n5:["Karşılaştırma","Compare"],cmh:["Grupları karşılaştır","Compare groups"],grp:["Grubun adı","Group name"],who:["Oyuncunun adı","Player name"],
+title:["Ters saat oyunu","Reverse Hours game"],n0:["Oyun","Game"],n2:["Eller","Hands"],n3:["Tüm kartlar","All cards"],n4:["Kurallar","Rules"],n5:["Karşılaştırma","Compare"],dsub:["Ele kart ekleyin ya da çıkarın. Her başlıktan bir kart tutulur; yenisini ekleyince eskisi çıkar.","Add cards to your hand or remove them. The hand holds one card per heading; adding a new one replaces the old."],cmh:["Grupları karşılaştır","Compare groups"],grp:["Grubun adı","Group name"],who:["Oyuncunun adı","Player name"],
 big:["Kenti kimin gözünden okuyorsun?","Through whose eyes do you read the city?"],
 lead:["Aktör sonucu değiştirmez, bakışı değiştirir: önce kenti onun gözünden oku, sonra kartları aç ve aslında ne olduğunu gör.","The actor does not change the result, only the view: first read the city through their eyes, then open the cards and see what is really there."],
 deal:["Yeni el dağıt","Deal a new hand"],play:["Kentin bir gününü izle","Watch a day in the city"],save:["Bu eli kaydet","Save this hand"],hh:["Oynanan eller","Hands played"],copy:["Elleri metin olarak kopyala","Copy hands as text"],
@@ -140,13 +141,14 @@ const med=a=>{let t=sum(a)/2,h=0;while(t>a[h])t-=a[h++];return 8+h+t/a[h]};
 const move=(d,o)=>d.ld.map((v,h)=>v+(o.has('ride')?d.em[h]:0));
 const rest=(d,o)=>(o.has('rest')?sum(d.g[2]):sum(d.g.map(sum)))/sum(d.on);
 const face=(c,at,f)=>{const h=c.h,q=CONDS[c.k];return `<button class="card" ${at} aria-pressed="${!!f}" aria-label="${esc(HEADS[h][1-lg])} ${c.n}: ${esc(f?c.r[lg]:c.u[lg])}"><span><span class="f"><i>${c.n}</i><em>${HEADS[h][1-lg]}</em><b><small>Unlearn</small><s>${esc(c.u[lg])}</s></b><u>${c.n}</u></span><span class="b"><small>Relearn</small><strong>${esc(c.r[lg])}</strong>${c.s?`<span class="st"><i>${esc(c.s)}</i>${esc(c.sl[lg])}</span>`:''}<span class="cd">${esc(q[4+lg])}</span></span></span></button>`};
-const slot=h=>{const c=CARDS[S.c[h]];return `<div class="slot ${h}">${face(c,`data-h="${h}"`,S.f[h])}
- <select id="sel${h}" data-s="${h}" aria-label="${L(['Kart seç','Choose card'])}">${CARDS.filter(x=>x.h===h).map(x=>`<option value="${x.i}"${x.i===c.i?' selected':''}>${x.n}. ${esc(x.u[lg])}</option>`).join('')}</select></div>`};
-const mini=h=>{const c=CARDS[S.c[h]],t=HEADS[h][1-lg];return `<button class="mc ${h}" data-h="${h}" aria-pressed="${!!S.f[h]}" aria-label="${mlab(h)}"><span><span class="mf"><em><span>${t}</span><span>${c.n}</span></em><s>${esc(c.u[lg])}</s></span><span class="mb"><em><span>Relearn</span><span>${c.n}</span></em>${esc(c.r[lg])}${c.s?`<small><b>${esc(c.s)}</b> ${esc(c.sl[lg])}</small>`:''}</span></span></button>`};
+const has=h=>S.c[h]!=null,held=()=>['L','T','S','M'].filter(has);
+const slot=h=>has(h)?`<div class="slot ${h}">${face(CARDS[S.c[h]],`data-h="${h}"`,S.f[h])}</div>`:`<div class="slot ${h}"><button class="none" data-pick="${h}"><b>${HEADS[h][1-lg]}</b>${L(['Kart yok. Tüm kartlardan seç','No card. Pick from all cards'])}</button></div>`;
+
+const mini=h=>{if(!has(h))return `<span class="none ${h}"><b>${HEADS[h][1-lg]}</b>${L(['Kart yok','No card'])}</span>`;const c=CARDS[S.c[h]],t=HEADS[h][1-lg];return `<button class="mc ${h}" data-h="${h}" aria-pressed="${!!S.f[h]}" aria-label="${mlab(h)}"><span><span class="mf"><em><span>${t}</span><span>${c.n}</span></em><s>${esc(c.u[lg])}</s></span><span class="mb"><em><span>Relearn</span><span>${c.n}</span></em>${esc(c.r[lg])}${c.s?`<small><b>${esc(c.s)}</b> ${esc(c.sl[lg])}</small>`:''}</span></span></button>`};
 const mlab=h=>{const c=CARDS[S.c[h]];return esc(`${HEADS[h][1-lg]} ${c.n}: ${S.f[h]?c.r[lg]:c.u[lg]}`)};
 function drawHand(){$('hand').innerHTML=['L','T','S','M'].map(slot).join('');$('mini').innerHTML=['L','T','S','M'].map(mini).join('');label()}
 
-function label(){const n=sum(Object.values(S.f).map(Number));$('flip').textContent=n<4?L(['Kartları aç','Open the cards']):L(['Kartları kapat','Close the cards'])}
+function label(){const n=sum(Object.values(S.f).map(Number));$('flip').disabled=!held().length;$('flip').textContent=n<held().length||!n?L(['Kartları aç','Open the cards']):L(['Kartları kapat','Close the cards'])}
 function setCard(h){const b=document.querySelector(`.card[data-h=${h}]`);b.setAttribute('aria-pressed',!!S.f[h]);const m=document.querySelector(`.mc[data-h=${h}]`);m.setAttribute('aria-pressed',!!S.f[h]);m.setAttribute('aria-label',mlab(h).replace(/&quot;/g,'"').replace(/&amp;/g,'&'));label()}
 function find(k,d,b,o){const kt=move(d,o),x=L;switch(k){
 case'curve':return x([`Siparişlerin ortası kaydı: ${hm(med(b.ord))} → ${hm(med(d.ord))}.`,`The midpoint of orders moved from ${hm(med(b.ord))} to ${hm(med(d.ord))}.`]);
@@ -176,7 +178,7 @@ function rows(){ended=false;const o=on(),d=D[mask(o)],b=D[0],n=o.size;
  const A=ACTORS[S.a];$('read').innerHTML=['L','T','S','M'].filter(h=>S.f[h]).map(h=>{const c=CARDS[S.c[h]];return `<article class="rd ${h}"><p>${L(['Önce sanıyordum:','I used to think:'])} <s>${esc(c.u[lg])}</s></p><p>${L(['Şimdi görüyorum:','Now I see:'])} <q>${esc(c.r[lg])}</q></p><p>${find(c.k,d,b,o)}</p><p class="ask">${esc(A.q[c.k][lg])}</p></article>`}).join('');
  $('nl').textContent=L([A.n[0]+' artık neye farklı bakıyor?','What does the '+A.n[1].toLowerCase()+' see differently now?']);chart(o,d,b);map()}
 // one scale for all 16 open/closed states of the hand, so the old line stays put when a card is flipped
-const TOP=()=>{const k=Object.values(S.c).map(i=>CARDS[i].k);let m=0;for(let q=0;q<16;q++){const o=new Set(k.filter((_,i)=>q>>i&1)),d=D[mask(o)];m=Math.max(m,...move(d,o),...(o.has('days')?d.days.flat():[]))}return m};
+const TOP=()=>{const k=held().map(h=>CARDS[S.c[h]].k);let m=0;for(let q=0;q<1<<k.length;q++){const o=new Set(k.filter((_,i)=>q>>i&1)),d=D[mask(o)];m=Math.max(m,...move(d,o),...(o.has('days')?d.days.flat():[]))}return m};
 function chart(o,d,b){const s=$('chart'),W=s.clientWidth||600,l=0,r=W,X=h=>l+(h-8)/18*(r-l);let g='';
  const y1=[32,92],y2=[126,256],y3=[290,366];
  if(o.has('dark'))g+=`<rect x="${X(G.setD)}" y="20" width="${r-X(G.setD)}" height="351" fill="var(--ink)" opacity=".09"/><rect x="${X(G.setJ)}" y="20" width="${r-X(G.setJ)}" height="351" fill="var(--ink)" opacity=".12"/>`;
@@ -251,7 +253,11 @@ function map(){if(!D)return;now();const c=$('map'),W=c.clientWidth,dp=Math.min(2
 function drawActors(){$('actors').innerHTML=Object.entries(ACTORS).map(([k,a])=>`<button data-a="${k}" aria-pressed="${k===S.a}">${a.n[lg]}</button>`).join('');$('old').textContent='“'+ACTORS[S.a].old[lg]+'”'}
 function drawDeck(){const o=['','L','T','S','M'];$('fil').innerHTML=o.map(h=>`<button data-f="${h}" aria-pressed="${fil===h}">${h?HEADS[h][1-lg]:L(['Tümü','All'])} ${h?CARDS.filter(c=>c.h===h).length:CARDS.length}</button>`).join('');
  $('allf').textContent=wf.size<60?L(['Hepsini Relearn yüzüne çevir','Turn all to Relearn']):L(['Hepsini Unlearn yüzüne çevir','Turn all to Unlearn']);
- $('dl').innerHTML=(fil?[fil]:['L','T','S','M']).map(h=>`<h3>${HEADS[h][1-lg]}</h3>`+CARDS.filter(c=>c.h===h).map(c=>{const q=CONDS[c.k];return `<div class="slot ${h}">${face(c,`data-w="${c.i}"`,wf.has(c.i))}<p class="t"><b>${esc(q[lg])}</b> · ${c.src[0]}-${c.src.slice(1)}</p><button class="go" data-u="${c.i}">${L(['Ele al','Take into hand'])}</button></div>`}).join('')).join('')}
+ $('dl').innerHTML=(fil?[fil]:['L','T','S','M']).map(h=>`<h3>${HEADS[h][1-lg]}</h3>`+CARDS.filter(c=>c.h===h).map(c=>{const q=CONDS[c.k];return `<div class="slot ${h}">${face(c,`data-w="${c.i}"`,wf.has(c.i))}<p class="t"><b>${esc(q[lg])}</b> · ${c.src[0]}-${c.src.slice(1)}</p><button class="go" data-u="${c.i}"></button></div>`}).join('')).join('');marks()}
+// marks which cards are in the hand, without redrawing the deck, so the page stays where it is
+function marks(){document.querySelectorAll('#dl [data-u]').forEach(b=>{const c=CARDS[+b.dataset.u],q=S.c[c.h]===c.i;b.textContent=q?L(['Elden çıkar','Remove from hand']):L(['Ele ekle','Add to hand']);b.setAttribute('aria-pressed',q);b.parentNode.classList.toggle('held',q)});
+ $('tray').innerHTML=`<b>${L(['Elin','Your hand'])} ${held().length}/4</b>`+['L','T','S','M'].map(h=>has(h)?`<button class="in1 ${h}" data-rm="${h}" aria-label="${esc(L(['Elden çıkar: ','Remove from hand: '])+CARDS[S.c[h]].u[lg])}">${HEADS[h][1-lg]} <i>${CARDS[S.c[h]].n}</i> ×</button>`:`<span class="out1">${HEADS[h][1-lg]}</span>`).join('')+`<button class="play1">${L(['Oyuna dön','Back to the game'])}</button>`}
+
 function drawHands(){drawList();drawCmp()}
 // a group is the set of hands that carry the same group name g; hands without g are still loose
 let cur='';const off=new WeakSet(),groups=()=>[...new Set(hands.map(h=>h.g).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'tr',{numeric:true})),loose=()=>hands.filter(h=>!h.g),picked=()=>loose().filter(h=>!off.has(h));
@@ -283,14 +289,15 @@ function text(){document.documentElement.lang=L(['tr','en']);document.querySelec
 function full(){text();drawActors();drawHand();drawDeck();drawHands();if(D)rows()}
 $('actors').onclick=e=>{const k=e.target.dataset.a;if(!k)return;S.a=k;drawActors();if(D)rows()};
 let last=null;
-const turn=q=>e=>{const b=e.target.closest(q);if(!b)return;const h=b.dataset.h;S.f[h]=S.f[h]?0:1;last=S.f[h]?h:null;setCard(h);if(D)rows()};
-$('hand').onclick=turn('.card');$('mini').onclick=turn('.mc');
-$('hand').onchange=e=>{const h=e.target.dataset.s;if(!h)return;S.c[h]=+e.target.value;S.f[h]=0;drawHand();$('sel'+h).focus();if(D)rows()};
-$('flip').onclick=()=>{const n=sum(Object.values(S.f).map(Number))<4?1:0;for(const h in S.f){S.f[h]=n;setCard(h)}last=null;if(D)rows()};
-$('deal').onclick=()=>{let ks;do{for(const h in S.c){const a=CARDS.filter(c=>c.h===h&&c.i!==S.c[h]);S.c[h]=a[Math.floor(Math.random()*a.length)].i;S.f[h]=0}ks=new Set(Object.values(S.c).map(i=>CARDS[i].k))}while(ks.size<4);$('note').value='';drawHand();if(D)rows()};
+var turn=q=>e=>{const b=e.target.closest(q);if(!b)return;const h=b.dataset.h;S.f[h]=S.f[h]?0:1;last=S.f[h]?h:null;setCard(h);if(D)rows()};
+$('hand').onclick=e=>{const p=e.target.closest('[data-pick]');if(p){fil=p.dataset.pick;drawDeck();return go('deck')}turn('.card')(e)};$('mini').onclick=turn('.mc');
+$('flip').onclick=()=>{const n=sum(Object.values(S.f).map(Number))<held().length?1:0;for(const h of held()){S.f[h]=n;setCard(h)}last=null;if(D)rows()};
+$('deal').onclick=()=>{let ks;do{for(const h in S.c){const a=CARDS.filter(c=>c.h===h&&c.i!==S.c[h]);S.c[h]=a[Math.floor(Math.random()*a.length)].i;S.f[h]=0}ks=new Set(Object.values(S.c).map(i=>CARDS[i].k))}while(ks.size<4);$('note').value='';drawHand();marks();if(D)rows()};
 $('fil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fil=b.dataset.f;drawDeck()}};
 $('allf').onclick=()=>{const all=wf.size<60;wf=new Set(all?CARDS.map(c=>c.i):[]);drawDeck()};
-$('dl').onclick=e=>{const w=e.target.closest('[data-w]');if(w){const i=+w.dataset.w;wf.has(i)?wf.delete(i):wf.add(i);w.setAttribute('aria-pressed',wf.has(i));$('allf').textContent=wf.size<60?L(['Hepsini Relearn yüzüne çevir','Turn all to Relearn']):L(['Hepsini Unlearn yüzüne çevir','Turn all to Unlearn']);return}const u=e.target.dataset.u;if(u===undefined)return;const c=CARDS[+u];S.c[c.h]=c.i;S.f[c.h]=0;drawHand();if(D)rows();go('game')};
+$('dl').onclick=e=>{const w=e.target.closest('[data-w]');if(w){const i=+w.dataset.w;wf.has(i)?wf.delete(i):wf.add(i);w.setAttribute('aria-pressed',wf.has(i));$('allf').textContent=wf.size<60?L(['Hepsini Relearn yüzüne çevir','Turn all to Relearn']):L(['Hepsini Unlearn yüzüne çevir','Turn all to Unlearn']);return}const u=e.target.dataset.u;if(u===undefined)return;const c=CARDS[+u];hold(c.h,S.c[c.h]===c.i?null:c.i)};
+const hold=(h,i)=>{S.c[h]=i;S.f[h]=0;if(last===h)last=null;drawHand();marks();if(D)rows()};
+$('tray').onclick=e=>{const b=e.target.closest('button');if(!b)return;b.dataset.rm?hold(b.dataset.rm,null):go('game')};
 $('save').onclick=()=>{hands.unshift({a:S.a,c:['L','T','S','M'].filter(h=>S.f[h]).map(h=>S.c[h]),t:$('note').value.trim(),p:$('who').value.trim(),...($('grp').value.trim()?{g:$('grp').value.trim()}:{})});keep();$('note').value=$('who').value='';drawHands();go('hands')};
 $('cg').onclick=e=>{const g=e.target.dataset.g;if(g){cur=g;drawCmp()}};
 $('hl').onclick=e=>{const t=e.target.closest('button');if(!t)return;const{x,out,do:k,g}=t.dataset;

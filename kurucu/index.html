@@ -15,7 +15,7 @@ button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px sol
 <script>
 const H={L:'Emek',T:'Zaman',S:'Mekân',M:'Yöntem'},W={L:['Dinlenme','Mola hakkı','Görünmeyen emek','Dönüş yolu','Algoritma','Adalet','Hız baskısı','Beklemek','Yorgunluk','Dayanışma'],T:['Gece','Zirve saat','Gün batımı','Vardiya','Ritim','Hafta sonu','Sessizlik','Acele','Karşılaşma','Mevsim'],S:['Yakınlık','Yokuş','İç sokak','Karanlık mağaza','Mahalle','Kapı önü','Erişim','Ortak sokak','Ana yol','Görünmez yerler'],M:['Ortalama','Sayım','Veri','Harita','Model','Tekrar','Belirsizlik','Yağmur','Ölçülmeyen','Farklı nabızlar']};
 const $=i=>document.getElementById(i),nm=id=>W[id[0]][id[1]],esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),hex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
-let R=[],sel='';
+const EM=new URLSearchParams(location.search).has('embed');let R=[],sel='';
 const chip=(id,n)=>`<button class="w ${id[0]}" data-w="${id}" aria-pressed="${sel===id}">${nm(id)}${n==null?'':`<i>${n}</i>`}</button>`,hit=id=>R.filter(r=>r.id===id||r.to.includes(id));
 function draw(){
  $('fil').innerHTML=Object.keys(H).map(h=>`<div class="${h}"><h3>${H[h]}</h3><div>${W[h].map((_,i)=>chip(h+i,hit(h+i).length)).join('')}</div></div>`).join('');
@@ -27,6 +27,6 @@ async function open_(){const k=location.hash.slice(1);R=[];sel='';$('app').hidde
  let raw;try{const q=await fetch('veri.txt?v='+Date.now());if(!q.ok)throw 0;raw=(await q.text()).trim().split('.')}catch{return $('msg').textContent='Cümleler yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'}
  try{const key=await crypto.subtle.importKey('raw',hex(k),'AES-CBC',false,['decrypt']),b=Uint8Array.from(atob(raw[1]),c=>c.charCodeAt());
  const t=new TextDecoder('utf-8',{fatal:true}).decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:hex(raw[0])},key,b));
- R=t.trim().split('\n').map(l=>{const [id,to,s]=l.trim().split('|');return{id,to:to.split(','),t:s}});draw();$('msg').hidden=true;$('app').hidden=false}catch{$('msg').textContent='Link eksik ya da yanlış. Kurucu linkini baştan sona kopyaladığından emin ol.'}}
+ R=t.trim().split('\n').map(l=>{const [id,to,s]=l.trim().split('|');return{id,to:to.split(','),t:s}});localStorage.setItem('to-founder',k);if(!EM){sessionStorage.setItem('to-open','1');return location.replace('../#game')}draw();$('msg').hidden=true;$('app').hidden=false}catch{if(localStorage.getItem('to-founder')===k)localStorage.removeItem('to-founder');$('msg').textContent='Link eksik ya da yanlış. Kurucu linkini baştan sona kopyaladığından emin ol.'}}
 addEventListener('hashchange',open_);open_();
 </script></body></html>

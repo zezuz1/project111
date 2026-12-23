@@ -44,7 +44,7 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heig
 @media(max-width:480px){.b .cd{display:none}.b .st{font-size:13px}}
 .acts{display:flex;gap:10px;flex-wrap:wrap}.acts button{background:var(--up);color:var(--ink)}.acts .main{background:var(--blue);color:var(--on)}
 </style>
-<header id="bar"><div class="in top"><h1 data-t="title">Ters saat oyunu</h1><button id="lang">English</button><nav id="tabs"><a href="#game" data-t="n0">Oyun</a><a href="#deck" data-t="n3">Tüm kartlar</a><a href="#hands" data-t="n2">Eller</a><a href="#compare" data-t="n5">Karşılaştırma</a><a href="#rules" data-t="n4">Kurallar</a></nav></div></header>
+<header id="bar"><div class="in top"><h1 data-t="title">Ters saat oyunu</h1><button id="lang">English</button><nav id="tabs"><a href="#game" data-t="n0">Oyun</a><a href="#deck" data-t="n3">Tüm kartlar</a><a href="#hands" data-t="n2">Eller</a><a href="#compare" data-t="n5">Karşılaştırma</a><a href="#coalition" data-t="n6">Koalisyon</a><a href="#rules" data-t="n4">Kurallar</a></nav></div></header>
 <section id="game" class="band" data-tab="game"><div class="in">
  <p class="big" data-t="big">Kenti kimin gözünden okuyorsun?</p><p data-t="lead">Aktör sonucu değiştirmez, bakışı değiştirir: önce kenti onun gözünden oku, sonra kartları aç ve aslında ne olduğunu gör.</p>
  <div class="actors" id="actors"></div><p id="old"></p>
@@ -116,6 +116,8 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 </style>
 <section id="compare" class="band cm" data-tab="compare" hidden><div class="in"><h2 data-t="cmh">Elleri karşılaştır</h2><p id="cms"></p><div class="acts" id="cg"></div><div id="cv"></div></div></section>
 
+<section id="coalition" class="band cm" data-tab="coalition" hidden><div class="in"><h2 data-t="n6">Koalisyon</h2><p data-t="soon">Yakında.</p></div></section>
+
 <section id="rules" class="band" data-tab="rules" hidden><div class="in g"><div><h2 data-t="ruh">Nasıl oynanır?</h2><ol id="r1"></ol></div><div><h2 data-t="rdh">Veri ve sınırlar</h2><ul id="r2"></ul></div></div></section>
 
 <script src="cards.js?v=3"></script>
@@ -123,7 +125,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const TX={
-title:["Ters saat oyunu","Reverse Hours game"],n0:["Oyun","Game"],n2:["Eller","Hands"],n3:["Tüm kartlar","All cards"],n4:["Kurallar","Rules"],n5:["Karşılaştırma","Compare"],dsub:["Ele kart ekleyin ya da çıkarın. Her başlıktan bir kart tutulur; yenisini ekleyince eskisi çıkar.","Add cards to your hand or remove them. The hand holds one card per heading; adding a new one replaces the old."],kwt:["Sana yakın gelen kelimeleri işaretle.","Tick the words that feel close to you."],pub:["Kaydettiğiniz el, yazdığınız ad ve yorumla birlikte sitede herkese görünür. Takma ad kullanabilirsiniz.","The hand you save is visible to everyone on the site, with the name and comment you write. You can use a nickname."],cmh:["Elleri karşılaştır","Compare hands"],grp:["Grubun adı","Group name"],who:["Oyuncunun adı","Player name"],
+title:["Ters saat oyunu","Reverse Hours game"],n0:["Oyun","Game"],n2:["Eller","Hands"],n3:["Tüm kartlar","All cards"],n4:["Kurallar","Rules"],n6:["Koalisyon","Coalition"],soon:["Yakında.","Coming soon."],n5:["Karşılaştırma","Compare"],dsub:["Ele kart ekleyin ya da çıkarın. Her başlıktan bir kart tutulur; yenisini ekleyince eskisi çıkar.","Add cards to your hand or remove them. The hand holds one card per heading; adding a new one replaces the old."],kwt:["Sana yakın gelen kelimeleri işaretle.","Tick the words that feel close to you."],pub:["Kaydettiğiniz el, yazdığınız ad ve yorumla birlikte sitede herkese görünür. Takma ad kullanabilirsiniz.","The hand you save is visible to everyone on the site, with the name and comment you write. You can use a nickname."],cmh:["Elleri karşılaştır","Compare hands"],grp:["Grubun adı","Group name"],who:["Oyuncunun adı","Player name"],
 big:["Kenti kimin gözünden okuyorsun?","Through whose eyes do you read the city?"],
 lead:["Aktör sonucu değiştirmez, bakışı değiştirir: önce kenti onun gözünden oku, sonra kartları aç ve aslında ne olduğunu gör.","The actor does not change the result, only the view: first read the city through their eyes, then open the cards and see what is really there."],
 deal:["Yeni el dağıt","Deal a new hand"],play:["Kentin bir gününü izle","Watch a day in the city"],save:["Bu eli kaydet","Save this hand"],hh:["Oynanan eller","Hands played"],copy:["Elleri metin olarak kopyala","Copy hands as text"],
@@ -351,7 +353,7 @@ $('cadd').onclick=()=>{let a=[];try{a=unpack($('code').value)}catch(e){}const ha
  $('cmsg').textContent=n.length||up?L([`${n.length+up} el eklendi.`,`${n.length+up} hand(s) added.`]):a.length?L(['Bu eller zaten burada.','These hands are already here.']):L(['Kod okunamadı. Kodun tamamını yapıştırın.','Could not read the code. Paste all of it.'])};
 $('copy').onclick=async()=>{const t=hands.map(h=>(h.p?h.p+' · ':'')+ACTORS[h.a].n[lg]+'\n'+h.c.map(k=>`  ${HEADS[CARDS[k].h][1-lg]} ${CARDS[k].n}: ${CARDS[k].u[lg]} → ${CARDS[k].r[lg]}`).join('\n')+(okw(h.w).length?'\n  '+okw(h.w).map(w=>word(w)[lg]).join(', '):'')+'\n  '+h.t).join('\n\n');try{await navigator.clipboard.writeText(t);$('copy').textContent=L(['Kopyalandı','Copied'])}catch(e){$('copy').textContent=L(['Kopyalanamadı','Could not copy'])}setTimeout(()=>$('copy').textContent=L(TX.copy),1800)};
 $('lang').onclick=()=>{lg=1-lg;put('to-lang',lg);full()};
-const show=()=>{const t=['deck','hands','compare','rules'].find(x=>'#'+x===location.hash)||'game';document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!==t);document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(t==='compare')pull()};
+const show=()=>{const t=['deck','hands','compare','coalition','rules'].find(x=>'#'+x===location.hash)||'game';document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!==t);document.querySelectorAll('#tabs a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(t==='compare')pull()};
 const go=t=>{if(location.hash==='#'+t)show();else location.hash=t};addEventListener('hashchange',show);show();
 if(SHEET){$('pub').hidden=false;sync();pull();addEventListener('online',()=>{sync();pull()});setInterval(()=>{if(!document.hidden&&location.hash==='#compare'){sync();pull()}},20000)}
 const stop=()=>{clearInterval(timer);timer=null;$('play').textContent=L(TX.play)};

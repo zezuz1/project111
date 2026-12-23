@@ -45,7 +45,7 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heig
  <p class="big" data-t="big">Kenti kimin gözünden okuyorsun?</p><p data-t="lead">Aktörünü seç, dört kartı çevir; ritim analizi senin seçtiğin koşullarla yeniden çizilsin.</p>
  <div class="actors" id="actors"></div><p id="old"></p>
  <div class="hand" id="hand"></div>
- <div class="acts"><button class="main" id="flip"></button><button id="deal" data-t="deal">Yeni el dağıt</button><button id="reset" data-t="reset">Kartları kapat</button></div>
+ <div class="acts"><button class="main" id="flip"></button><button id="deal" data-t="deal">Yeni el dağıt</button></div>
 </div></section>
 
 <style>
@@ -100,7 +100,7 @@ const TX={
 title:["Ters saat oyunu","Reverse Hours game"],n0:["Oyun","Game"],n2:["Eller","Hands"],n3:["Tüm kartlar","All cards"],n4:["Kurallar","Rules"],
 big:["Kenti kimin gözünden okuyorsun?","Through whose eyes do you read the city?"],
 lead:["Aktörünü seç, dört kartı çevir; ritim analizi senin seçtiğin koşullarla yeniden çizilsin.","Pick an actor and flip the four cards; the rhythm analysis is redrawn under the conditions you chose."],
-deal:["Yeni el dağıt","Deal a new hand"],reset:["Kartları kapat","Turn cards back"],play:["Günü oynat","Play the day"],save:["Bu eli kaydet","Save this hand"],hh:["Oynanan eller","Hands played"],copy:["Elleri metin olarak kopyala","Copy hands as text"],
+deal:["Yeni el dağıt","Deal a new hand"],play:["Günü oynat","Play the day"],save:["Bu eli kaydet","Save this hand"],hh:["Oynanan eller","Hands played"],copy:["Elleri metin olarak kopyala","Copy hands as text"],
 abc:["A: 20 kartlık renkli deste · B: 16 kartlık koyu deste · C: oyun için yazılan yeni kartlar","A: 20-card colour deck · B: 16-card dark deck · C: new cards written for the game"],dh:["Deste: 60 kart, her başlıktan 15","The deck: 60 cards, 15 per heading"],
 ruh:["Nasıl oynanır?","How to play"],rdh:["Veri ve sınırlar","Data and limits"]};
 const R1=[["Dokuz aktörden birini seçin ve eski okumasını yüksek sesle okuyun.","Pick one of nine actors and read their old reading aloud."],["Her başlıktan bir kart çekin: Emek, Zaman, Mekân, Yöntem. Kartlar Unlearn yüzüyle durur, grafik eski varsayımların kentini gösterir.","Draw one card per heading: Labor, Time, Space, Method. Cards show their Unlearn side and the chart shows the city of the old assumptions."],["Kartları birer birer çevirin. Her kart bir koşulu değiştirir; gri çizgi eski ritmi, renkli alan yeni ritmi gösterir.","Flip the cards one by one. Each changes one condition; the grey line is the old rhythm, the coloured area the new one."],["Aktörün ağzından “Önce… sanıyordum, şimdi… görüyorum” deyin ve kartın sorusunu tartışın.","Speak as the actor: “I used to think… now I see…”, then discuss the card's question."],["Cevabı yazıp eli kaydedin. Yeni kartlarla ya da başka bir aktörle yeniden oynayın ve elleri karşılaştırın.","Write the answer and save the hand. Play again with new cards or another actor, and compare hands."]];
@@ -123,7 +123,7 @@ const face=(c,at,f)=>{const h=c.h,q=CONDS[c.k];return `<button class="card" ${at
 const slot=h=>{const c=CARDS[S.c[h]];return `<div class="slot ${h}">${face(c,`data-h="${h}"`,S.f[h])}
  <select id="sel${h}" data-s="${h}" aria-label="${L(['Kart seç','Choose card'])}">${CARDS.filter(x=>x.h===h).map(x=>`<option value="${x.i}"${x.i===c.i?' selected':''}>${x.n}. ${esc(x.u[lg])}</option>`).join('')}</select></div>`};
 function drawHand(){$('hand').innerHTML=['L','T','S','M'].map(slot).join('');label()}
-function label(){const n=sum(Object.values(S.f).map(Number));$('flip').textContent=n<4?L(['Kalan kartları çevir','Flip the remaining cards']):L(['Önceki kente bak','See the city before'])}
+function label(){const n=sum(Object.values(S.f).map(Number));$('flip').textContent=n<4?L(['Kartları aç','Open the cards']):L(['Kartları kapat','Close the cards'])}
 function setCard(h){const b=document.querySelector(`.card[data-h=${h}]`);b.setAttribute('aria-pressed',!!S.f[h]);label()}
 function find(k,d,b,o){const kt=move(d,o),x=L;switch(k){
 case'curve':return x([`Siparişlerin ortası kaydı: ${hm(med(b.ord))} → ${hm(med(d.ord))}.`,`The midpoint of orders moved from ${hm(med(b.ord))} to ${hm(med(d.ord))}.`]);
@@ -207,7 +207,6 @@ $('actors').onclick=e=>{const k=e.target.dataset.a;if(!k)return;S.a=k;drawActors
 $('hand').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const h=b.dataset.h;S.f[h]=S.f[h]?0:1;setCard(h);if(D)rows()};
 $('hand').onchange=e=>{const h=e.target.dataset.s;if(!h)return;S.c[h]=+e.target.value;S.f[h]=0;drawHand();$('sel'+h).focus();if(D)rows()};
 $('flip').onclick=()=>{const n=sum(Object.values(S.f).map(Number))<4?1:0;for(const h in S.f){S.f[h]=n;setCard(h)}if(D)rows()};
-$('reset').onclick=()=>{for(const h in S.f){S.f[h]=0;setCard(h)}if(D)rows()};
 $('deal').onclick=()=>{let ks;do{for(const h in S.c){const a=CARDS.filter(c=>c.h===h&&c.i!==S.c[h]);S.c[h]=a[Math.floor(Math.random()*a.length)].i;S.f[h]=0}ks=new Set(Object.values(S.c).map(i=>CARDS[i].k))}while(ks.size<4);$('note').value='';drawHand();if(D)rows()};
 $('fil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fil=b.dataset.f;drawDeck()}};
 $('allf').onclick=()=>{const all=wf.size<60;wf=new Set(all?CARDS.map(c=>c.i):[]);drawDeck()};

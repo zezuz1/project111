@@ -1,50 +1,50 @@
-L0|L7,L1,M11|Boşta geçen her dakika dinlenme değildir; sıradaki siparişi bekleyen kurye hâlâ işin içindedir.|Not every idle minute is rest; a courier waiting for the next order is still at work.
-L1|T1,L0,L5|Akşam zirvesinde herkes sofraya otururken kuryenin mola hakkı kısalır.|At the evening peak, while everyone sits down to dinner, the courier’s right to pause shrinks.
-L2|S5,S0,S10|Sipariş kapımızın önüne kadar gelir, arkasındaki emek ise kapının dışında kalır.|The order comes right up to our door; the labor behind it stays outside.
-L3|S1,M1,L2|Paket teslim edilince iş bitmez; kurye aynı yokuşu bu kez paketsiz, kimse saymadan geri döner.|The job does not end when the parcel is handed over; the courier rides the same hill back, unloaded and uncounted.
-L5|T3,L8|Aynı vardiyada bir kurye diğerinden üç kat fazla yola çıkıyorsa iş eşit dağılmış sayılmaz.|If one courier rides out three times as often as another in the same shift, the work is not shared fairly.
-L7|S3,L0,L1,M11|Depo kapısında beklemek dışarıdan boş zaman gibi görünür; oysa kurye her an çağrılabilir.|Waiting at the depot door looks like free time from outside; yet the courier can be called at any moment.
-L7|L5,L2,M13|Kimin yola çıkıp kimin bekleyeceğine çoğu zaman kimsenin göremediği bir kural karar verir.|Who rides out and who waits is often decided by a rule nobody can see.
-L8|S1,T0|Yorgunluk kilometreyle ölçülmez; aynı yol yokuşta, gecede ve yağmurda bedene başka gelir.|Tiredness is not measured in kilometres; the same road feels different on a hill, at night and in the rain.
-L9|T8,L1|Aynı sokaktan her gün geçen kuryeler durup tanışacak bir yer bulursa dayanışma başlar.|Solidarity begins when couriers who pass on the same street every day find a place to stop and meet.
-L13|L1,S1,S6|Yokuş, trafik ve teslim sözü birleşince kuryenin zamanı sıkışır, durabileceği an azalır.|When hills, traffic and the delivery promise come together, the courier’s time is squeezed and there are fewer moments to stop.
-T0|S4,T3,T6,M9,T14|Mahalle uyurken sokak boşalmaz; gece, birilerinin mesai saatidir.|The street does not empty when the neighbourhood sleeps; night is someone’s working hours.
-T1|M9,T4,T3|Kentin yoğun saati geride kalırken kuryenin yoğun saati başlar.|As the city’s busy hour passes, the courier’s busy hour begins.
-T1|T12,M9,T3|Kent eve dönerken kurye yola çıkar; onun saati bizimkinin tersine işler.|As the city heads home, the courier sets out; their clock runs opposite to ours.
-T3|L8,L5,T11|Vardiya herkes için aynı saatte başlar ve biter; içindeki yorgunluk ise kişiden kişiye değişir.|A shift starts and ends at the same hour for everyone; the tiredness inside it differs from person to person.
-T4|M9,M1|Bir sokağın ritmini anlamak için ortalamasına değil, saatlerine bakmak gerekir.|To understand a street’s rhythm, look at its hours, not its average.
-T5|S4,L0,L5|Hafta sonu mahalle dinlenir; bu dinlenme çoğu zaman bir başkasının çalışmasına dayanır.|At the weekend the neighbourhood rests; that rest often depends on someone else working.
-T6|T0,L2,S13|Sokağın gece sessiz olması kimsenin çalışmadığını göstermez, yalnızca bizim duymadığımızı gösterir.|A quiet street at night does not mean nobody is working, only that we do not hear them.
-T8|S5,S4,M9|Aynı mahallede yaşayan iki kişi bütün gün yalnızca kapı önünde, birkaç saniye karşılaşabilir.|Two people living in the same neighbourhood may meet only at the doorstep, for a few seconds in a whole day.
-T9|L8,T0|Aynı sipariş kışın karanlıkta ve yağmurda, yazın gün ışığında taşınır; mevsim işi değiştirir.|The same order is carried in darkness and rain in winter, in daylight in summer; the season changes the work.
-T11|T3,L5|Aynı saat birine akşam yemeği, birine mesaidir; saatler herkese eşit düşmez.|The same hour is dinner for one person and work for another; hours do not fall equally on everyone.
-T12|S12,T0|Dükkân kepengi indirince günün bittiğini sanırız; oysa sokak başka birinin gününe açılır.|When the shop shutter comes down we think the day is over; yet the street opens onto someone else’s day.
-T14|T0,T6,L2|İstanbul uyumaz deriz; oysa kentin çoğu uyur, hareketi gece çalışanlar sürdürür.|We say Istanbul never sleeps; yet most of the city does, and night workers keep it moving.
-S0|M3,S1,S6|Haritada yakın görünen bir adres, yokuşlar ve tek yönlü sokaklar yüzünden uzak olabilir.|An address that looks near on the map can be far because of hills and one-way streets.
-S0|S3,L3,L2|Raflar mahalleye yaklaşınca mesafe yok olmaz; kalan yolu kurye taşır.|When shelves move closer to the neighbourhood, distance does not vanish; the courier carries what is left.
-S1|M3,L8|Harita yokuşu göstermez; onu her gün tırmanan bilir.|The map does not show the hill; those who climb it every day know it.
-S2|S8,M1,S9,S13|Siparişlerin çoğu iç sokakta biter, sayaçlar ise ana yola bakar.|Most orders end on inner streets, while the counters look at the main road.
-S3|S4,S9,S6,L2,S12|Karanlık mağaza mahallenin ortasındadır ama vitrini yoktur, mahalleli içeri giremez.|The dark store is in the middle of the neighbourhood, but it has no window and residents cannot go in.
-S4|L2,T8|Mahalle yalnızca orada oturanların değildir; her gün oradan geçenlerin de iş yeridir.|A neighbourhood does not belong only to those who live there; it is also the workplace of those who pass through every day.
-S4|T0,M9,T3|Aynı sokak birine yatak odası, birine iş yeri, birine kapalı dükkândır.|The same street is a bedroom for one person, a workplace for another and a closed shop for a third.
-S5|L3,T8,L2|Kapı önü bizim için siparişin bittiği, kurye için dönüş yolunun başladığı yerdir.|The doorstep is where the order ends for us and where the ride back begins for the courier.
-S6|S0,S3,L5|Herkese aynı sürede ulaşma sözü, depoya yakın oturanla uzak oturan için aynı anlama gelmez.|A promise to reach everyone in the same time does not mean the same for those near the depot and those far from it.
-S8|S2,S9,M2|Kenti yalnızca ana yoldan okursak hareketin geçtiği yeri görürüz, vardığı yeri görmeyiz.|If we read the city only from the main road, we see where movement passes, not where it arrives.
-S9|L7,M3,S3|Kuryenin beklediği köşe her gün kullanılır ama haritada bir adı yoktur.|The corner where the courier waits is used every day, but it has no name on the map.
-S10|L2,L5|Bizim için kolaylık olan şey, bir başkası için fazladan yoldur.|What is convenience for us is an extra trip for someone else.
-S10|L2,L5,S5|Yağmurda evde kalmak kolaydır, çünkü bizim yerimize bir başkası ıslanır.|Staying home in the rain is easy, because someone else gets wet in our place.
-S12|S3,S4,S9,L2|Vitrin kaybolunca mağaza mahalleden gitmez, yalnızca mahalleliye görünmez olur.|When the shop window disappears, the store does not leave the neighbourhood; it only becomes invisible to residents.
-S13|S2,M1,T6|Bir sokağı sakin sanmamızın nedeni, çoğu zaman oradan geçeni saymamamızdır.|We often think a street is quiet because we do not count who passes through it.
-M1|L2,S9|Neyi saydığımız, kimi gördüğümüzü belirler.|What we count decides whom we see.
-M1|L7,L3,L2|Kimsenin ölçmediği dakikalar da çalışmadır: beklemek, adres aramak, geri dönmek.|Minutes nobody measures are work too: waiting, looking for an address, riding back.
-M2|L8,L7|Veri siparişin kaç dakikada geldiğini söyler, o dakikaların kurye için nasıl geçtiğini söylemez.|Data tells us how many minutes an order took, not how those minutes felt to the courier.
-M3|T0,T4,S9|Öğlen çizilen harita, gecenin kentini anlatmaz.|A map drawn at noon does not describe the city at night.
-M4|L8,L1|Model kuryeyi bir noktaya çevirir; nokta yorulmaz, üşümez, mola istemez.|The model turns the courier into a dot; a dot does not get tired, feel cold or ask for a break.
-M4|M5,M6,T4|Ortalama bir gün çizebiliriz ama o günü kimse yaşamamıştır.|We can draw an average day, but nobody has lived it.
-M5|M4,T4,M6|Modeli bir kez çalıştırmak yetmez: günler birbirinden farklıdır, tekrar eden şey ritimdir.|Running the model once is not enough: days differ, and what repeats is the rhythm.
-M6|L7,T3|Kurye vardiyasının saatini bilir ama sıradaki siparişin ne zaman geleceğini bilmez.|The courier knows the hours of the shift but not when the next order will come.
-M9|T4,T1|Araçlar, insanlar ve kuryeler aynı sokakları kullanır ama günün aynı saatini yaşamaz.|Vehicles, people and couriers use the same streets but do not live the same hour of the day.
-M11|L7,L0,M2|Ekran “boşta” diyor diye zaman boş değildir; o dakikanın ne olduğu kimin baktığına göre değişir.|Time is not free just because the screen says “idle”; what that minute is depends on who is looking.
-M12|M13,T0,T3|Düzen dediğimiz şey çoğu zaman gündüze göre kurulur; gece çalışan ona sonradan uymaya çalışır.|What we call order is mostly built around the daytime; those who work at night have to fit in afterwards.
-M13|T4,T0,M12,M14|Kentin saatini yalnızca gün ışığı değil, uygulamaların kuralları da kurar.|The city’s clock is set not only by daylight but also by the rules of apps.
-M14|M13,L9,S4|Kentin saati bir karardır; öyleyse onu kuryeyle, esnafla ve mahalleyle birlikte konuşabiliriz.|The city’s clock is a decision; so we can discuss it together with couriers, shopkeepers and the neighbourhood.
+L0|L7,L1,M11|Beklemek kimine göre mola, kimine göre iştir.|Waiting is a break to some and work to others.
+L1|T1,L0,L5|Mola hakkı herkesindir, ama herkes aynı anda duramaz.|Everyone has the right to pause, but not everyone can stop at once.
+L2|S5,S0,S10|Bazı emekleri ancak aksadığında fark ederiz.|Some labor we notice only when it fails.
+L3|S1,M1,L2|Bir yolculuğun nerede bittiği, kime sorduğuna bağlıdır.|Where a trip ends depends on whom you ask.
+L5|T3,L8|Herkese aynı işi vermek adil görünür, ama herkes aynı yerden başlamaz.|Giving everyone the same work looks fair, but not everyone starts from the same place.
+L7|S3,L0,L1,M11|Birinin beklemesi, bir başkasının hiç beklememesini sağlar.|One person waits so that another never has to.
+L7|L5,L2,M13|Kimin bekleyeceğine karar veren, zamanın da sahibidir.|Whoever decides who waits also owns the time.
+L8|S1,T0|Yorgunluk görünmez; belki de bu yüzden kimse sormaz.|Tiredness is invisible; maybe that is why nobody asks.
+L9|T8,L1|Aynı yoldan geçmek, aynı tarafta olmak demek değildir.|Passing on the same road does not mean being on the same side.
+L13|L1,S1,S6|Birinin kazandığı dakika, bir başkasının sıkışan dakikasıdır.|A minute one person gains is a minute squeezed out of another.
+T0|S4,T3,T6,M9,T14|Gece kimine göre günün sonu, kimine göre başlangıcıdır.|Night is the end of the day for some and the beginning for others.
+T1|M9,T4,T3|Kentin en yoğun saati, kimin kentinden söz ettiğimize göre değişir.|The city’s busiest hour depends on whose city we mean.
+T1|T12,M9,T3|Biri eve dönebilsin diye bir başkası yola çıkar.|Someone sets out so that someone else can go home.
+T3|L8,L5,T11|Vardiya biter, ama iş her zaman onunla bitmez.|The shift ends, but the work does not always end with it.
+T4|M9,M1|Her sokağın bir ritmi vardır; duyduğumuz, çoğu zaman kendi ritmimizdir.|Every street has a rhythm; what we hear is often our own.
+T5|S4,L0,L5|Hafta sonu bir takvim işi değil, bir ayrıcalıktır.|The weekend is not a matter of calendars but a privilege.
+T6|T0,L2,S13|Sessizlik huzur da olabilir, kimsenin duymadığı bir şey de.|Silence can be peace, or something nobody hears.
+T8|S5,S4,M9|Bir kapıda geçen birkaç saniye de bir karşılaşmadır.|A few seconds at a door is an encounter too.
+T9|L8,T0|Mevsim herkese gelir, ama herkese aynı gelmez.|The season comes to everyone, but not in the same way.
+T11|T3,L5|Akşam sekiz herkesin saatinde aynı yazar, ama aynı şey demek değildir.|Eight in the evening looks the same on every clock, but it does not mean the same thing.
+T12|S12,T0|Bir gün kapanırken bir başkası açılır; arada kalanı kimse sahiplenmez.|As one day closes another opens; nobody claims what lies between.
+T14|T0,T6,L2|Uyumayan bir kentte birileri hep uykusuzdur.|In a city that never sleeps, someone is always short of sleep.
+S0|M3,S1,S6|Yakın, haritanın değil, giden kişinin bildiği bir şeydir.|Near is something the traveller knows, not the map.
+S0|S3,L3,L2|Bir şey bize yaklaşırken bir başkasından uzaklaşıyor olabilir.|What comes closer to us may be moving away from someone else.
+S1|M3,L8|Yokuşu manzara diye seven de var, yük diye taşıyan da.|Some love the hill for its view; others carry it as a load.
+S2|S8,M1,S9,S13|Kentin asıl hayatı, kimsenin bakmadığı sokakta geçiyor olabilir.|The real life of the city may be on the street nobody looks at.
+S3|S4,S9,S6,L2,S12|İçeri giremediğimiz bir yer de mahallenin parçasıdır.|A place we cannot enter is still part of the neighbourhood.
+S4|L2,T8|Mahalle orada oturanların mıdır, oradan geçenlerin mi?|Does a neighbourhood belong to those who live there or to those who pass through?
+S4|T0,M9,T3|Aynı sokakta yaşamak, aynı kentte yaşamak demek değildir.|Living on the same street does not mean living in the same city.
+S5|L3,T8,L2|Kapı eşiği iki hayatı hem buluşturur hem ayırır.|A doorstep both joins two lives and keeps them apart.
+S6|S0,S3,L5|Her yere ulaşılabilen bir kentte bile bazıları hep uzakta kalır.|Even in a city where everything is within reach, some people stay far away.
+S8|S2,S9,M2|Herkesin bildiği yol, herkesin yolu olmayabilir.|The road everyone knows may not be everyone’s road.
+S9|L7,M3,S3|Bir yerin adı yoksa onu kaybettiğimizi de fark etmeyiz.|If a place has no name, we do not notice when we lose it.
+S10|L2,L5|Kolaylık yok olmaz, yalnızca zorluğun yerini değiştirir.|Convenience does not remove difficulty; it only moves it.
+S10|L2,L5,S5|Evde kalabilmek bir tercih olduğu kadar bir ayrıcalıktır.|Being able to stay home is a privilege as much as a choice.
+S12|S3,S4,S9,L2|Göremediğimiz bir dükkân komşumuz sayılır mı?|Does a shop we cannot see count as a neighbour?
+S13|S2,M1,T6|Sakin dediğimiz sokak, belki de yalnızca bakmadığımız sokaktır.|The street we call quiet may only be the one we are not watching.
+M1|L2,S9|Saydıklarımız önemsediklerimizi, saymadıklarımız da bizi anlatır.|What we count shows what we care about; what we leave out shows who we are.
+M1|L7,L3,L2|Ölçülen şey değerlenir; ölçülmeyen ya unutulur ya özgür kalır.|What is measured gains value; what is not is either forgotten or left free.
+M2|L8,L7|Veri ne olduğunu söyler, nasıl hissettirdiğini söylemez.|Data tells us what happened, not how it felt.
+M3|T0,T4,S9|Her harita bir şeyi gösterirken başka bir şeyi saklar.|Every map hides one thing while it shows another.
+M4|L8,L1|Birini anlamak için onu basitleştiririz; bazen de tam o anda kaybederiz.|We simplify someone in order to understand them, and sometimes that is where we lose them.
+M4|M5,M6,T4|Herkese uyan bir kent, belki de kimseye tam uymaz.|A city that fits everyone may not quite fit anyone.
+M5|M4,T4,M6|Her gün aynı şeyi yapanlar kenti ayakta mı tutar, yerinde mi?|Do those who do the same thing every day hold the city up or hold it still?
+M6|L7,T3|Belirsizlik kimine özgürlük, kimine yüktür.|Uncertainty is freedom to some and a burden to others.
+M9|T4,T1|Aynı kentte yaşarız, ama aynı hızda yaşamayız.|We live in the same city, but not at the same speed.
+M11|L7,L0,M2|Boş zaman, kimin boş dediğine göre değişir.|Free time depends on who calls it free.
+M12|M13,T0,T3|Birinin düzeni, bir başkasının uymak zorunda kaldığı şeydir.|One person’s order is what another has to fit into.
+M13|T4,T0,M12,M14|Kentin saatini kimin kurduğunu, ancak geç kalınca sorarız.|We ask who set the city’s clock only when we are late.
+M14|M13,L9,S4|Ortak bir saat için herkes kendi saatinden biraz vazgeçmelidir.|For a shared clock, everyone must give up a little of their own.

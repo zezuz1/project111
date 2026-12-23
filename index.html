@@ -53,8 +53,8 @@ svg{display:block;width:100%;min-width:980px;height:auto;user-select:none}
 .root{font:800 30px "Inter Tight",sans-serif;fill:var(--ink)}
 .spine{stroke:var(--ink);stroke-width:2;fill:none}
 .lanehit{cursor:pointer;outline:none}
-/* game tab: fills the window under the top bar */
-body.ingame{height:100vh;height:100dvh;margin:0;display:flex;flex-direction:column;overflow:hidden}body.ingame .top{flex:none;width:100%}
+/* game tab: fills the window beside the sidebar */
+body.ingame{height:100vh;height:100dvh;margin:0;display:flex;flex-direction:column;overflow:hidden}
 .game{flex:1;min-height:0;padding:0;margin:0;max-width:none;width:100%}.game iframe{display:block;width:100%;height:100%;border:0;background:#eceee9}
 /* unlearning cards */
 .ulh{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:24px}
@@ -63,21 +63,38 @@ header>div:first-child{flex:1 1 300px}
 /* tabs */
 [hidden]{display:none!important}
 .top{max-width:1600px;margin:0 auto;padding:14px 20px 0;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--faint)}
-.home{min-height:100vh;min-height:100dvh;display:grid;place-content:center;background:#3b3c40}
-.home div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:20px}
-.home button{min-height:44px;min-width:140px;padding:0 22px;border-radius:22px;font-size:15px;font-weight:600;letter-spacing:.01em;color:var(--ink);
- background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.02) 48%,rgba(255,255,255,0) 52%),rgba(8,8,10,.74);
- border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.5),0 8px 22px rgba(0,0,0,.3);
- -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);transition:background-color .2s,border-color .2s,transform .2s}
-.home button:hover{background-color:rgba(8,8,10,.6);border-color:rgba(255,255,255,.34)}
-.home button:active{transform:translateY(1px)}
-.home button:focus-visible{outline-color:var(--ink)}
-.tl{display:flex;align-items:flex-end;gap:10px}
-.homeb{min-height:40px;min-width:40px;padding:0;margin-bottom:6px;border-radius:20px;background:none;border-color:var(--faint);color:var(--ink);font-size:18px}
-.tabs{display:flex;gap:4px}
-.tabs button{min-height:48px;padding:0 20px;border:0;border-bottom:3px solid transparent;border-radius:0;margin-bottom:-1px;background:none;color:var(--soft);font-size:17px;font-weight:700}
-.tabs button:hover{color:var(--ink)}
-.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blue)}
+/* sidebar: every view; a bottom bar on phones */
+body{padding-left:216px}
+.side{position:fixed;z-index:6;left:0;top:0;bottom:0;width:216px;padding:20px 12px;display:flex;flex-direction:column;justify-content:space-between;background:#17181b;border-right:1px solid var(--faint)}
+.tabs{display:flex;flex-direction:column;gap:4px}
+.tabs button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--soft);font-size:16px;font-weight:600;text-align:left}
+.tabs button:hover{color:var(--ink);background:rgba(236,231,219,.06)}
+.tabs button[aria-selected=true]{color:var(--ink);background:rgba(236,231,219,.12)}
+.tabs svg,#hplay svg{width:22px;min-width:0;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.side .lang{align-self:flex-start}
+/* start page: the living map with its text, day slider and four small moving pictures */
+.home{position:relative;height:100vh;height:100dvh;min-height:620px;overflow:hidden;background:#141518;display:flex;flex-direction:column;justify-content:space-between}
+.home[hidden]{display:none}
+#hmap{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
+.hx,.hf{position:relative;pointer-events:none}.hx{padding:clamp(20px,4vh,44px) 32px 90px;background:linear-gradient(#141518e6,#14151800);}
+.hx h1{font-size:clamp(34px,4.4vw,60px);margin-bottom:10px;max-width:12em}.hx p{margin:0;max-width:44ch;font-size:17px;color:var(--ink)}
+.hc{display:flex;align-items:center;gap:16px;margin-top:20px}.hc strong{font:800 clamp(44px,5vw,68px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:#f0833f;min-width:2.6em}.hc>span>span{display:block;font-size:15px;line-height:1.4;font-weight:700;font-variant-numeric:tabular-nums}
+.hf{padding:40px 32px 14px;background:linear-gradient(#14151800,#141518f2 34%)}.hf button,.hf input{pointer-events:auto}
+.hs{display:flex;align-items:center;gap:14px;margin-bottom:14px}#hr{flex:1;accent-color:#f0833f;height:44px;margin:0;cursor:pointer}
+#hplay{width:44px;padding:0;display:grid;place-items:center;flex:none;background:#f0833f;border:0;color:#17120e}#hplay svg{fill:currentColor;stroke:none}
+.ht{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ht button{display:flex;align-items:center;gap:14px;text-align:left;min-height:112px;padding:12px;border-radius:18px;border:1px solid var(--faint);background:rgba(27,28,31,.88);color:var(--ink);transition:transform .2s,border-color .2s}
+.ht button:hover{transform:translateY(-4px);border-color:var(--soft)}
+.ht b{display:block;font-size:17px;line-height:1.2}.ht small{display:block;margin-top:3px;font-size:14px;line-height:1.3;font-weight:500;color:var(--soft)}
+.hv{display:block;flex:none;width:88px;height:88px;position:relative}
+#v2{perspective:600px;width:66px;margin:0 11px}#v2 i{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s}#v2.on i{transform:rotateY(180deg)}
+#v2 u{position:absolute;inset:0;display:grid;place-items:center;padding:5px;border-radius:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font:700 9.5px/1.2 "Inter Tight",sans-serif;text-align:center;text-decoration:line-through;background:#8db4f0;color:#10203f}#v2 u+u{transform:rotateY(180deg);text-decoration:none;background:var(--ink);color:#17120e}
+#v3 i{position:absolute;left:24px;top:14px;width:42px;height:60px;border-radius:7px;color:#17120e;font:800 9.5px/1 "Inter Tight",sans-serif;padding:6px 5px;transform-origin:50% 120%;box-shadow:0 2px 6px #0006;transform:rotate(calc((var(--k) - 1.5)*17deg));animation:fan 5s ease-in-out infinite alternate}
+@keyframes fan{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(calc((var(--k) - 1.5)*17deg))}}
+.hsrc{margin:10px 0 0;font-size:13px;color:var(--soft)}
+.hmsg{position:absolute;right:32px;top:24px;margin:0;padding:12px 18px;border-radius:22px;background:var(--blue);color:#0d1020;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}.hmsg.on{opacity:1}
+@media(max-width:1080px){.ht{grid-template-columns:repeat(2,minmax(0,1fr))}.ht button{min-height:84px;padding:8px 12px}.ht .hv{zoom:.75}.home{min-height:720px}}
+@media(prefers-reduced-motion:reduce){#v3 i{animation:none}#v2 i,.ht button{transition:none}}
 .top .lang{margin-bottom:10px}
 /* unlearning cards tab: card faces are drawn in HTML after the print PDFs, so they follow the language switch.
    Sizes inside a card are in cqw (1cqw = 1% of the card's width), so a card looks the same at every size. */
@@ -132,31 +149,41 @@ header>div:first-child{flex:1 1 300px}
 .vbox p{margin:0;color:var(--soft);font-size:17px}
 .vbox iframe,.vbox video{width:100%;height:100%;border:0;border-radius:16px}
 @media(max-width:700px){
- .top{padding:10px 16px 0}.tabs button{padding:0 11px;font-size:15px;white-space:nowrap}
- .tl{flex:1 1 100%;min-width:0;order:2}.top .lang{margin:0 0 0 auto}
- .tabs{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
- .tabs button{flex:none;margin-bottom:0}
+ body{padding:52px 0 calc(66px + env(safe-area-inset-bottom))}
+ .side{top:auto;width:auto;right:0;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--faint)}
+ .side::before{content:"";position:fixed;left:0;right:0;top:0;height:52px;background:#17181b}
+ .side .lang{position:fixed;top:3px;right:10px}
+ .tabs{flex-direction:row;gap:0}.tabs button{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:0 2px;font-size:11px;line-height:1.1;text-align:center}
+ .home{height:auto;min-height:calc(100dvh - 118px);display:block}#hmap{position:absolute;inset:0 0 auto;height:min(74vh,600px)}
+ .hx{padding:16px 16px 0;min-height:min(74vh,600px);background:linear-gradient(#141518e6,#14151800 60%)}.hx p{font-size:16px}.hc{margin-top:12px}
+ .hf{padding:0 16px 16px;margin-top:-52px}.ht{gap:10px}.ht button{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.ht .hv{zoom:1}
+ .hmsg{top:auto;right:16px;left:16px;top:min(58vh,470px);text-align:center}
  .uc{padding:24px 16px 48px}.pgrid{gap:18px}
  .vid{padding:24px 16px 48px}
  header{padding:22px 16px 0}header p{font-size:16px}
  .scroll{overflow:visible;padding:0}
  svg{min-width:0}
  .card{margin-top:12px!important}
- .card.pin{position:sticky;bottom:0;z-index:2;text-align:left;min-height:0;margin:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(17,18,20,.96);border-top:1px solid var(--faint);backdrop-filter:blur(6px)}
+ .card.pin{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:2;text-align:left;min-height:0;margin:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(17,18,20,.96);border-top:1px solid var(--faint);backdrop-filter:blur(6px)}
  .card h2{font-size:20px}.card p{font-size:15px;max-height:32vh;overflow:auto}
  .key{justify-content:flex-start;padding:16px}.key span:nth-child(2){display:none}
  .card.pin{cursor:pointer}.card.pin small::after{content:"\00d7";float:right;margin:-4px 0 0 12px;font-size:22px;line-height:1;color:var(--soft)}
- .ul{padding:32px 16px 48px}
- .grid{grid-template-columns:1fr}
 }
 </style>
 </head>
 <body>
-<section class="home" id="home"><div><button id="go-map" lang="en">Mind map</button><button id="go-video" lang="en">Video</button><button id="go-cards" lang="en">Unlearning Cards</button><button id="go-game" lang="en">Game</button></div></section>
-<nav class="top" id="top" hidden>
- <div class="tl"><button class="homeb" id="gohome">←</button><div class="tabs" role="tablist" id="tablist"><button role="tab" id="tab-map" aria-controls="p-map" aria-selected="false" tabindex="-1"></button><button role="tab" id="tab-video" aria-controls="p-video" aria-selected="false" tabindex="-1"></button><button role="tab" id="tab-cards" aria-controls="p-cards" aria-selected="false" tabindex="-1" lang="en">Unlearning Cards</button><button role="tab" id="tab-game" aria-controls="p-game" aria-selected="false" tabindex="-1"></button></div></div>
+<nav class="side" id="top">
+ <div class="tabs" role="tablist" id="tablist" aria-orientation="vertical"><button role="tab" id="tab-home" aria-controls="home" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><span></span></button><button role="tab" id="tab-map" aria-controls="p-map" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="6" r="2.2"/><circle cx="18" cy="8" r="2.2"/><circle cx="9" cy="18" r="2.2"/><path d="M7 6.5l9 1.2M17 10l-6.5 6.6M5.6 8l2.6 8"/></svg><span></span></button><button role="tab" id="tab-video" aria-controls="p-video" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg><span></span></button><button role="tab" id="tab-cards" aria-controls="p-cards" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="10" height="14" rx="2"/><path d="M9 4h8a2 2 0 012 2v11"/></svg><span lang="en">Unlearning Cards</span></button><button role="tab" id="tab-game" aria-controls="p-game" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3"/><circle cx="15.5" cy="15.5" r="1.3"/><circle cx="12" cy="12" r="1.3"/></svg><span></span></button></div>
  <div class="lang" role="group" aria-label="Dil / Language"><button data-l="tr" aria-pressed="true">TR</button><button data-l="en" aria-pressed="false">EN</button></div>
 </nav>
+<section class="home" id="home" role="tabpanel" aria-labelledby="tab-home" hidden>
+ <canvas id="hmap" role="img"></canvas>
+ <div class="hx"><h1 id="hh"></h1><p id="hp"></p><div class="hc"><strong id="hclock">18:50</strong><span><span id="hon"></span><span id="hkm"></span></span></div></div>
+ <p class="hmsg" id="hmsg" role="status"></p>
+ <div class="hf"><div class="hs"><button id="hplay"></button><input id="hr" type="range" min="0" max="64800" step="60" value="39000"></div>
+ <div class="ht"><button id="t0" data-go="map"><canvas id="v0" class="hv"></canvas><span><b></b><small></small></span></button><button id="t1" data-go="video"><canvas id="v1" class="hv"></canvas><span><b></b><small></small></span></button><button id="t2" data-go="cards"><span class="hv" id="v2"><i><u id="v2f"></u><u id="v2b"></u></i></span><span><b></b><small></small></span></button><button id="t3" data-go="game"><span class="hv" id="v3"></span><span><b></b><small></small></span></button></div>
+ <p class="hsrc" id="hsrc"></p></div>
+</section>
 <main id="p-map" role="tabpanel" aria-labelledby="tab-map" hidden>
 <header>
 <div><h1 id="h1"></h1><p id="intro"></p></div>
@@ -179,6 +206,7 @@ header>div:first-child{flex:1 1 300px}
 <section class="game" id="p-game" role="tabpanel" aria-labelledby="tab-game" hidden>
  <iframe id="gframe" title="Ters saat oyunu"></iframe>
 </section>
+<script src="home/home.js"></script>
 <script>
 {
 const T={
@@ -189,7 +217,7 @@ const T={
   aria:'Kenti yeniden öğrenmek: dört araştırma kolu ve konuları',
   
   bir:'UNLEARN',ogren:'RELEARN',hint:'Çevirmek için dokunun',rel:'Haritada: ',flip:'Hepsini çevir',unflip:'Hepsini geri çevir',title:'Zihin haritası 2: Kenti yeniden öğrenmek',
-  tabMap:'Zihin haritası',tabVideo:'Video',tabGame:'Oyun',gameT:'Ters saat oyunu',tabs:'Sayfa bölümleri',home:'Açılış sayfası',uclead:'Her kartın önünde bırakılacak inanış (Unlearn), arkasında yerine konacak olan (Relearn) var. Çevirmek için karta dokunun.',ucRep:'Yerine',ucProp:'Öneri',ucMap:'Haritada',ucDrop:'Bırakılan: ',ucs1:'Emek · Zaman · Mekân · Yöntem · 20 kart',ucs2:'Kenti yeniden öğrenmek · 16 kart',vh:'Video yakında',vp:'Hazır olduğunda burada izleyebileceksiniz.'},
+  tabMap:'Zihin haritası',tabVideo:'Video',tabGame:'Oyun',gameT:'Ters saat oyunu',tabs:'Sayfa bölümleri',home:'Ana sayfa',uclead:'Her kartın önünde bırakılacak inanış (Unlearn), arkasında yerine konacak olan (Relearn) var. Çevirmek için karta dokunun.',ucRep:'Yerine',ucProp:'Öneri',ucMap:'Haritada',ucDrop:'Bırakılan: ',ucs1:'Emek · Zaman · Mekân · Yöntem · 20 kart',ucs2:'Kenti yeniden öğrenmek · 16 kart',vh:'Video yakında',vp:'Hazır olduğunda burada izleyebileceksiniz.'},
  en:{h1:'Relearning the city',intro:'We began with commerce going digital; from dark stores to couriers, then to the city’s clock and one question: who keeps the city’s rhythm? Under the main theme run four research strands; tap a topic or a strand.',
   play:'Play the journey',stop:'Stop',theme:'MAIN THEME',root:'Relearning the city',kol:'STRAND',Kol:'Strand',
   cardS:'Main theme',cardH:'Relearning the city',cardP:'We thought we knew the city’s rhythm from morning and evening traffic. Once commerce went digital and movement was handed to couriers, we had to let go of that and learn the city again.',
@@ -197,7 +225,7 @@ const T={
   aria:'Relearning the city: four research strands and their topics',
   
   bir:'UNLEARN',ogren:'RELEARN',hint:'Tap to turn over',rel:'On the map: ',flip:'Turn all over',unflip:'Turn all back',title:'Mind map 2: Relearning the city',
-  tabMap:'Mind map',tabVideo:'Video',tabGame:'Game',gameT:'Reverse Hours game',tabs:'Page sections',home:'Start page',uclead:'The front of each card holds the belief to drop (Unlearn); the back holds what replaces it (Relearn). Tap a card to turn it over.',ucRep:'Replace with',ucProp:'Proposal',ucMap:'On the map',ucDrop:'Dropped: ',ucs1:'Labor · Time · Space · Method · 20 cards',ucs2:'Relearning the city · 16 cards',vh:'Video coming soon',vp:'You will be able to watch it here once it is ready.'}
+  tabMap:'Mind map',tabVideo:'Video',tabGame:'Game',gameT:'Reverse Hours game',tabs:'Page sections',home:'Home',uclead:'The front of each card holds the belief to drop (Unlearn); the back holds what replaces it (Relearn). Tap a card to turn it over.',ucRep:'Replace with',ucProp:'Proposal',ucMap:'On the map',ucDrop:'Dropped: ',ucs1:'Labor · Time · Space · Method · 20 cards',ucs2:'Relearning the city · 16 cards',vh:'Video coming soon',vp:'You will be able to watch it here once it is ready.'}
 };
 // research strands (lanes)
 const L=[
@@ -440,7 +468,7 @@ ucf.onclick=()=>{const all=ucAll();for(const b of pcs)if((b.getAttribute('aria-p
 function applyLang(){
   const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
   $('h1').textContent=t.h1;$('intro').textContent=t.intro;
-  $('tab-map').textContent=t.tabMap;$('tab-video').textContent=t.tabVideo;$('tab-game').textContent=t.tabGame;$('gframe').title=t.gameT;if($('gframe').src)$('gframe').contentWindow.postMessage({lang},location.origin);$('tablist').setAttribute('aria-label',t.tabs);$('uclead').textContent=t.uclead;$('ucs1').textContent=t.ucs1;$('ucs2').textContent=t.ucs2;buildUC();$('home').setAttribute('aria-label',t.home);$('gohome').setAttribute('aria-label',t.home);$('gohome').title=t.home;$('vplayer').setAttribute('aria-label',t.tabVideo);
+  const tl=(id,x)=>{$(id).querySelector('span').textContent=x};tl('tab-home',t.home);tl('tab-map',t.tabMap);tl('tab-video',t.tabVideo);tl('tab-game',t.tabGame);homeView.lang(lang);$('gframe').title=t.gameT;if($('gframe').src)$('gframe').contentWindow.postMessage({lang},location.origin);$('tablist').setAttribute('aria-label',t.tabs);$('uclead').textContent=t.uclead;$('ucs1').textContent=t.ucs1;$('ucs2').textContent=t.ucs2;buildUC();$('vplayer').setAttribute('aria-label',t.tabVideo);
   $('key').innerHTML='<span><i style="border-top:3px dotted var(--blue)"></i></span><span><i style="border-top:1.5px solid var(--ink);opacity:.5"></i></span><span></span>';
   const ks=$('key').children;ks[0].append(t.k1);ks[1].append(t.k2);ks[2].textContent=t.k3;
   for(const b of document.querySelectorAll('.lang button'))b.setAttribute('aria-pressed',b.dataset.l===lang);
@@ -448,30 +476,26 @@ function applyLang(){
 }
 for(const b of document.querySelectorAll('.lang button'))b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem('zh2lang',lang)}catch(e){}applyLang()};
 applyLang();
-// views: plain start page (home), then two tabs: mind map / video
+// views: the living start page and four sections, all reached from the sidebar
 const tabEls=[...document.querySelectorAll('[role=tab]')];
 let view=null;
 function setView(id){
   if(id===view)return;view=id;
-  const home=id==='home';$('home').hidden=!home;$('top').hidden=home;
+  homeView.show(id==='home');
   for(const b of tabEls){const on=b.id==='tab-'+id;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;$(b.getAttribute('aria-controls')).hidden=!on}
   if(id!=='map'&&timer){stop();clear();defCard()}
   if(id!=='video')try{$('vplayer').pause()}catch(e){}
   // the game is its own page in oyun/; it loads the first time its tab opens
   if(id==='game'&&!$('gframe').src)$('gframe').src='oyun/?embed&lang='+lang;
   document.body.classList.toggle('ingame',id==='game');
-  scrollTo(0,0);if(!home){const b=$('tab-'+id),r=$('tablist');r.scrollLeft=b.offsetLeft-r.offsetLeft-(r.clientWidth-b.offsetWidth)/2}
+  scrollTo(0,0);
 }
 const route=()=>{const h=location.hash.slice(1);setView(['map','video','cards','game'].includes(h)?h:'home')};
 // the address keeps the view, so the browser's back button returns to the start page
 function go(id){if(id===view)return;try{history.pushState(null,'',id==='home'?location.pathname+location.search:'#'+id)}catch(e){}setView(id)}
 tabEls.forEach((b,i)=>{b.onclick=()=>go(b.id.slice(4));
-  b.addEventListener('keydown',ev=>{const d=ev.key==='ArrowRight'?1:ev.key==='ArrowLeft'?-1:0;if(!d)return;ev.preventDefault();const n=tabEls[(i+d+tabEls.length)%tabEls.length];n.focus();n.click()})});
-$('go-map').onclick=()=>{go('map');$('tab-map').focus({preventScroll:true})};
-$('go-video').onclick=()=>{go('video');$('tab-video').focus({preventScroll:true})};
-$('go-cards').onclick=()=>{go('cards');$('tab-cards').focus({preventScroll:true})};
-$('go-game').onclick=()=>{go('game');$('tab-game').focus({preventScroll:true})};
-$('gohome').onclick=()=>go('home');
+  b.addEventListener('keydown',ev=>{const d=ev.key==='ArrowRight'||ev.key==='ArrowDown'?1:ev.key==='ArrowLeft'||ev.key==='ArrowUp'?-1:0;if(!d)return;ev.preventDefault();const n=tabEls[(i+d+tabEls.length)%tabEls.length];n.focus();n.click()})});
+for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{go(b.dataset.go);$('tab-'+b.dataset.go).focus({preventScroll:true})};
 addEventListener('hashchange',route);addEventListener('popstate',route);route();
 }
 </script>

@@ -29,7 +29,7 @@ M1|L7,L3,L2|Sokak sayımları gece ve hafta sonu da yapılmalı, daha pahalıya 
 M2|L8,L7|Platformlar teslimat verilerini belediyeyle ve kuryelerle paylaşmak zorunda olmalı.|Platforms should have to share their delivery data with the city and the couriers.
 M3|T0,T4,S9|Belediye, gece çalışanlar için ayrı bir kent haritası hazırlamalı.|The city should make a separate map for people who work at night.
 M4|L8,L1|Ulaşım kararı yalnızca bilgisayar modeline değil, sokağı kullananların sözüne de dayanmalı.|Transport decisions should rest on what street users say, not only on a computer model.
-M4|M5,M6,T4|Kent planı ortalama insana göre değil, en zor durumda olana göre yapılmalı.|Cities should be planned for the people who have it hardest, not for the average person.
+M4|M5,M6,T4|Kent planı ortalama insana göre değil, topluluk bütünlüğünü gözeterek yapılmalı.|City plans should be made for the community as a whole, not for the average person.
 M5|M4,T4,M6|Bir sokağın kuralını değiştirmeden önce orayı en az bir yıl izlemeliyiz.|We should watch a street for at least a year before changing its rules.
 M6|L7,T3|Kent planı kesin olmamalı, mahalle değiştikçe birkaç yılda bir yenilenmeli.|A city plan should not be fixed; it should be renewed every few years as the area changes.
 M9|T4,T1|Sokaklar günün bazı saatlerinde arabalara kapatılıp yayalara ve kuryelere bırakılmalı.|Streets should be closed to cars at certain hours and left to pedestrians and couriers.

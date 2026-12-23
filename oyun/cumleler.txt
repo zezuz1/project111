@@ -17,7 +17,6 @@ T8|S5,S4,M9|Mahallelinin, esnafın ve kuryelerin buluşacağı bir meydan otopar
 T9|L8,T0|Sokaklar tüm mevsimlerin şartları gözetilerek tasarlanmalı.|Streets should be designed with the conditions of every season in mind.
 T11|T3,L5|Park, kütüphane ve spor alanları akşam çalışanlar için gece geç saatte de açık olmalı.|Parks, libraries and sports areas should stay open late for people who work evenings.
 T12|S12,T0|Dükkânlar kapandıktan sonra sokağın canlı kalması için gece açık yerlere izin verilmeli.|Places that open at night should be allowed, so the street stays alive after the shops close.
-T14|T0,T6,L2|Gece hareketli bölgeler planda ayrılmalı, konut bölgeleri gece sakin kalmalı.|The plan should set aside areas for night activity and keep residential areas quiet at night.
 S0|M3,S1,S6|Market, park ve sağlık ocağı her eve yürüme mesafesinde olmalı, bina yoğunluğu artsa bile.|Shops, parks and clinics should be within walking distance of every home, even if density rises.
 S0|S3,L3,L2|Mahalle içindeki küçük depolar, kent dışındaki büyük depodan iyidir, çünkü yolu kısaltır.|Small depots in the neighbourhood are better than a big one outside the city: trips are shorter.
 S1|M3,L8|Eğimli mahallelerde yatırım önceliği ayrı bir erişim ölçütüyle belirlenmeli.|In hilly neighbourhoods, investment priorities should follow a separate access standard.

@@ -213,3 +213,18 @@ family:["Pazar günü sokak sessiz olsun, çocuklar oynasın. Yemeği evde yapar
 planner:["Ayda bir pazar sokağı araçlara kapatıp deneyelim. Sonucu birlikte görürüz.","Let's close the street to vehicles one Sunday a month and see the result together."],
 night:["Pazar tatil olacaksa gece çalışana da olsun. Hastane, fırın, temizlik hiç durmuyor.","If Sunday is a holiday, it should be one for night workers too. Hospitals, bakeries and cleaning never stop."]}
 };
+// Who agrees and who disagrees in SAY, as pairs that hold both ways: SIDE[topic] = [same side, opposite views]
+// m mayor, c courier, r resident, g governor, p platform, s shopkeeper, f family, l planner, n night
+const LETTER={m:'mayor',c:'courier',r:'resident',g:'governor',p:'platform',s:'shopkeeper',f:'family',l:'planner',n:'night'};
+const SIDE={
+rest:['cn cf cg cl ms ml rf gp','cp mp sp fp rn'],
+ride:['cr cn gs gl sl ml pf','mp cp gp sp rp np gf lc'],
+night:['cn cp rf rs mn mg lp','cr nr cs ps pf ls'],
+clock:['cn cl lm rs rg rf sg','sp rp gp fp sn cs ls mn'],
+street:['cs cp ps rf gf ml ng','cr cf pf sf sr gp lr nr'],
+depot:['mg mr rg rf cp cn pn sl','sp lp gp rp lc ln lf sc sn'],
+near:['mr mn cp cg sf lf ls','rg rp rc sp fp mp mg nl'],
+promise:['mg ms cn cg rf ln gp','pc pn ps pm pl rc'],
+count:['mc mg cl rc rf sn fn','gp cp sp rl rg fl nm'],
+weekend:['mp mg cn rf rs fl fs','pf ps pc pr pl mf gs']};
+const sides=(t,a,i)=>SIDE[t][i].split(' ').map(x=>[LETTER[x[0]],LETTER[x[1]]]).filter(x=>x.includes(a)).map(x=>x[0]===a?x[1]:x[0]);

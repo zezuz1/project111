@@ -492,7 +492,7 @@ function setView(id){
   if(id!=='map'&&timer){stop();clear();defCard()}
   if(id!=='video')try{$('vplayer').pause()}catch(e){}
   // the game is its own page in oyun/; it loads the first time its tab opens
-  if(id==='game'&&!$('gframe').src)$('gframe').src='oyun/?embed&lang='+lang;
+  if(id==='game'&&!$('gframe').src)$('gframe').src='oyun/?embed&lang='+lang+'&v='+Date.now(); // v: always the latest game, never a cached copy
   document.body.classList.toggle('ingame',id==='game');
   scrollTo(0,0);
 }

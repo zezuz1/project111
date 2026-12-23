@@ -110,7 +110,7 @@ night:["Dost canlısı","Friendly","Pazar tarifesinde otobüs yarıya iniyor, be
 };
 // What each actor says at the coalition table: what it wants, accepts or refuses. SAY[topic][actor] = [TR, EN]
 // SEAT sends a few words to the topic that fits their sentence on the table better than TOPIC does
-const SEAT={L2:'count',L8:'near',L9:'rest',L5:'count',L13:'promise',S5:'ride',S9:'rest',S10:'near',T3:'night',T8:'street',T9:'promise',T11:'night',T12:'night',M6:'count',M11:'rest',M12:'night'};
+const SEAT={L2:'count',L8:'near',L9:'rest',L5:'count',L13:'promise',S5:'ride',S9:'rest',S10:'near',T3:'night',T8:'street',T9:'near',T11:'night',T12:'night',M6:'count',M11:'rest',M12:'night'};
 const SAY={
 rest:{
 mayor:["Bunu meclis kararlarına ölçüt olarak koyarım. Veriyi platformlarla birlikte toplamak isterim.","I will make this a criterion in council decisions. I want to gather the data together with the platforms."],
@@ -183,15 +183,15 @@ family:["Yürüyerek gidilen bir bakkal, on dakikada gelen paketten iyidir. Plan
 planner:["Yakınlığı mesafeyle değil, yürüme süresiyle ölçelim. O zaman herkes aynı haritaya bakar.","Let's measure closeness by walking time, not distance. Then we all look at the same map."],
 night:["Gece ulaşım yoksa yakın yer de uzaktır. Erişimi yalnız yürüme süresiyle değil, gece tarifesiyle de ölçün.","Without transport at night, even near is far. Measure access by the night timetable too, not only by walking time."]},
 promise:{
-mayor:["Motor şeridi açabilirim, ama yol dar. Ya park yeri ya araba şeridi gider.","I can open a motorbike lane, but the road is narrow. Either parking or a car lane has to go."],
-courier:["Ayrı bir şerit istiyorum. Arabaların arasından geçmek işimin en tehlikeli kısmı.","I want a separate lane. Riding between cars is the most dangerous part of my job."],
-resident:["Şerit için park yeri kalkarsa arabamı nereye koyacağım? Önce bunu çözün.","If parking goes for the lane, where do I put my car? Solve that first."],
-governor:["Şeritten önce hız ve kaza verisine bakalım. Karar, riskin en yüksek olduğu yollardan başlasın.","Before a lane, let's look at speed and accident data. Start with the roads where the risk is highest."],
-platform:["Şerit teslimatı hızlandırır, destekliyorum. Yapım masrafına da katılabilirim.","A lane speeds up delivery, so I support it. I can also share the building cost."],
-shopkeeper:["Önümdeki park yeri kalkarsa müşterim durmaz. Şeridi arka caddeden geçirin.","If the parking in front goes, my customers won't stop. Run the lane along the back road."],
-family:["Acele eden motor en çok çocuklu sokağı etkiliyor. Kararda okul yolları önce gelsin.","Rushing motorbikes affect streets with children most. School routes should come first in the decision."],
-planner:["Sokağı en kötü güne göre tasarlayalım: yağmur, karanlık, kaygan yokuş. O zaman her gün işler.","Let's design the street for its worst day: rain, darkness, a slippery hill. Then it works every day."],
-night:["Gece sürüşü gündüz sürüşüne benzemez. Bu karar gece verisiyle de sınansın.","Riding at night is not like riding by day. Test this decision with night data too."]},
+mayor:["Bu çalışmayı belediye yürütür. Platformlar ve kuryeler de hazırlığına katılsın.","The city will run this work. Platforms and couriers should help prepare it."],
+courier:["Sokakta bana engel gibi bakılıyor. Benim de bu kentin kullanıcısı olduğum anlatılsın.","On the street I am seen as an obstacle. Let people know that I am a user of this city too."],
+resident:["Önce motor kullananlar sokağı paylaştığı kişileri tanısın. Farkındalık yalnız benden beklenmesin.","First, riders should get to know the people they share the street with. Don't expect awareness only from me."],
+governor:["Farkındalık tek başına yetmez, kaza verisiyle birlikte yürüsün. Sonucunu da düzenli ölçelim.","Awareness alone is not enough; tie it to accident data. Let's also measure the results regularly."],
+platform:["Kuryelerime eğitim vermeye hazırım. Ama sonuçlardan yalnızca beni sorumlu tutmayın.","I am ready to train my couriers. But don't hold only me responsible for the results."],
+shopkeeper:["Dükkânıma yürüyerek gelen de bu kentin kullanıcısı. Çalışma önce yayayı anlatsın.","People who walk to my shop use this city too. The work should talk about pedestrians first."],
+family:["Çocuğun sokağı nasıl kullandığını platform da öğrensin. Süre sözü verirken bunu hesaba katsın.","Platforms should learn how a child uses the street, and count that in when they promise a time."],
+planner:["Kullanıcı çeşitliliğini önce plan okumalı. Kampanya biter, plana yazılan bilgi kalır.","The plan should read the diversity of users first. A campaign ends; what is written in the plan stays."],
+night:["Çeşitlilik derken gece çalışanı da sayın. Gündüz yapılan bir çalışmada bizi kimse görmüyor.","When you say diversity, count night workers too. In work done by day, nobody sees us."]},
 count:{
 mayor:["Kuryeleri de sayarım. Ama yalnızca sayıyla değil, onları dinleyerek karar veririm.","I will count couriers too. But I will decide by listening to them, not by numbers alone."],
 courier:["Nerede beklediğimi, hangi sokaktan döndüğümü bana sorun. Haritada olmayan yerleri ben biliyorum.","Ask me where I wait and which street I ride back on. I know the places that are not on the map."],

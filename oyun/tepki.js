@@ -115,7 +115,7 @@ const SAY={
 rest:{
 mayor:["Bunu meclis kararlarına ölçüt olarak koyarım. Veriyi platformlarla birlikte toplamak isterim.","I will make this a criterion in council decisions. I want to gather the data together with the platforms."],
 courier:["Beklediğim dakikaları kimse iş saymıyor. Karar verilirken o süre de masada olsun.","Nobody counts the minutes I wait as work. Put that time on the table when you decide."],
-resident:["Kurye mahallemde günde birkaç dakika kalıyor. Kararda burada yaşayanın sözü daha ağır gelmeli.","A courier spends a few minutes a day in my neighbourhood. Those who live here should weigh more in the decision."],
+resident:["Kurye mahallemde birkaç dakika kalıyor. Burada yaşayanın sözü daha ağır gelmeli.","A courier spends a few minutes in my neighbourhood. The word of those who live here should weigh more."],
 governor:["Nerede, ne kadar beklendiğini bilirsem riski önceden okurum. Bu bilgi plana girsin.","If I know where and how long people wait, I can read the risk early. Put this into the plan."],
 platform:["Bekleme süresi bizim işletme bilgimiz. Belediyeye toplu olarak veririm, tek tek kurye için açmam.","Waiting time is our business data. I will give the city totals, not figures for each courier."],
 shopkeeper:["Ben de bütün gün dükkânda bekliyorum, beni kim hesaba kattı? Yeni ölçüt önce esnafa sorulsun.","I wait in my shop all day too; who counted me? Ask the shopkeepers before you add a new criterion."],

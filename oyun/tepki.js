@@ -203,15 +203,15 @@ family:["Plan yapılırken çocuk adımıyla da ölçün. Ortalama insanın bebe
 planner:["Modelden vazgeçmem, ama sonucu sokağı kullananlara gösterip düzeltmelerini isterim.","I won't give up the model, but I want to show street users the result and have them correct it."],
 night:["Sayımı bir de gece yapın. Beni hâlâ kimse saymadı.","Do the count at night as well. Nobody has counted me yet."]},
 weekend:{
-mayor:["Pazar günü sokağı kapatırım, ama otobüs yolunu değiştirmem gerekir. Bir sokakla başlayalım.","I can close the street on Sundays, but I must reroute the bus. Let's start with one street."],
-courier:["Kapalı sokağın çevresinden dolaşırım. Yeter ki motoru bırakacak bir yer gösterin.","I will go around the closed street. Just show me where to leave the motorbike."],
-resident:["Pazar günü sokakta yürümek güzel olur. Arabamı başka yere bırakmaya razıyım.","Walking in the street on Sundays would be nice. I am willing to park elsewhere."],
-governor:["Kapalı sokakta da ambulans ve itfaiye için yol açık kalmalı.","Even on a closed street, there must be a way through for ambulances and fire engines."],
-platform:["Pazar en çok sipariş aldığım günlerden biri. Sokağı kapatırsanız teslimat aksar.","Sunday is one of my busiest days. If you close the street, deliveries suffer."],
-shopkeeper:["Yayalara açılan sokakta müşterim artar. Yalnız mal getiren araca sabah izin verin.","A pedestrian street brings me customers. Just let the supply van in early in the morning."],
-family:["Pazar günü sokak çocukların olsun. Oynayacak başka yer yok.","Let the street belong to children on Sundays. There is nowhere else to play."],
-planner:["Ayda bir pazar sokağı araçlara kapatıp deneyelim. Sonucu birlikte görürüz.","Let's close the street to vehicles one Sunday a month and see the result together."],
-night:["Pazar günü çalışan çok kişi var. Sokak kapanınca işe giden otobüs kaldırılmasın.","Many people work on Sundays. When the street closes, keep the bus that takes us to work."]}
+mayor:["Kararı aktörlerle birlikte alırım. Ama toplantılar mesai saatinde olur, herkesi bekleyemem.","I will decide together with the actors. But meetings are in office hours; I can't wait for everyone."],
+courier:["Ana sokaktan günde defalarca geçiyorum. Karar masasında bana da bir yer ayrılsın.","I ride down the main street many times a day. Keep a seat for me at the table."],
+resident:["O sokakta biz yaşıyoruz, karar bizsiz verilmesin. Uzaktaki bir şirket de bizim yerimize konuşmasın.","We live on that street, so don't decide without us. And no distant company should speak for us."],
+governor:["Karar ortak verilsin, ama gece ve hafta sonu güvenliği de konuşulsun.","Let the decision be shared, but talk about safety at night and at weekends too."],
+platform:["Karara katılırım. Ama her sokak için ayrı masa kurulursa teslimat düzeni kurulamaz.","I will take part. But with a separate table for every street, no delivery system can work."],
+shopkeeper:["Sokağın hafta içi ve hafta sonu hâlini en iyi esnaf bilir. Karar verilmeden dükkânlara da sorulsun.","Shopkeepers know the street best, on weekdays and weekends. Ask the shops before you decide."],
+family:["Bu sokakta çocukların da söz hakkı var. Toplantı hafta sonu olursa biz de gelebiliriz.","Children have a say on this street too. If the meeting is at the weekend, we can come."],
+planner:["Kararı aktörlerle birlikte yazalım. Masada kimin olmadığını da plana not edelim.","Let's write the decision together with the actors, and note in the plan who was missing from the table."],
+night:["Toplantılar hep ben uyurken yapılıyor. Kararı birlikte alacaksak saati de birlikte seçelim.","Meetings are always held while I sleep. If we decide together, let's choose the hour together too."]}
 };
 // Who agrees and who disagrees in SAY, as pairs that hold both ways: SIDE[topic] = [same side, opposite views]
 // m mayor, c courier, r resident, g governor, p platform, s shopkeeper, f family, l planner, n night

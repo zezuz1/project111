@@ -10,7 +10,6 @@ L9|T8,L1|Platformlar kuryelerin çalışma ve dinlenme sürelerini ilgili kurum 
 L13|S4,T8,M4|Teslimat motorları için farkındalık çalışmaları yapılarak kentin kullanıcılarının çeşitliliğine dikkat çekilmeli.|Awareness work on delivery motorbikes should draw attention to the diversity of the city’s users.
 T1|M9,T4,T3|Toplu taşıma saatleri yalnızca sabah ve akşama göre değil, gece çalışana göre de ayarlanmalı.|Public transport hours should be set for night workers too, not only for the morning and evening.
 T1|T12,M9,T3|Akşam yoğun saatlerde yolun şeritlerinde teslimat araçlarının güvenliği için farkındalık çalışmaları yapılmalı.|At the evening peak, there should be awareness work for the safety of delivery vehicles in the traffic lanes.
-T3|L8,L5,T11|Gece vardiyasına gidenler için bütün gece otobüs çalışmalı, yolcusu az olsa bile.|Buses should run all night for people on night shifts, even with few passengers.
 T4|M9,M1|Bir sokağın gündüz ve gece kuralları farklı olmalı: gündüz trafik, gece sessizlik.|A street should have different rules by day and by night: traffic by day, quiet by night.
 T5|S4,L0,L5|Mahallenin ana sokağı pazar günleri trafiğe kapatılıp yayalara bırakılmalı.|The neighbourhood’s main street should be closed to traffic on Sundays and left to pedestrians.
 T6|T0,L2,S13|Konut bölgelerinde gece gürültü sınırı olmalı, sınırı aşan depo başka yere taşınmalı.|Residential areas should have a night noise limit, and depots that exceed it should move.

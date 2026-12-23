@@ -32,15 +32,15 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heig
 #kw button[aria-pressed=true]{background:var(--c);color:var(--d);font-weight:700}#kw button[aria-pressed=true]::before{box-shadow:none;background:var(--d) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4.5 9.5l3 3 6-7' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
 .wd{display:inline-block;border-radius:14px;padding:3px 10px;margin:5px 5px 0 0;font-size:13.5px;font-weight:600;color:var(--c);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 50%,transparent)}.wd.both{background:var(--c);color:var(--d);box-shadow:none}
 .none{display:grid;place-content:center;gap:8px;text-align:center;width:100%;border:2px dashed var(--line);border-radius:20px;background:none;color:var(--mut);font-weight:500;padding:12px}.none b{color:var(--c)}.hand .none{aspect-ratio:63/88}#mini .none{border-radius:14px;min-height:128px;font-size:13.5px}
-.card{transition:transform .25s}.hand .card:hover{transform:translateY(-4px)}.card{display:block;width:100%;aspect-ratio:63/88;min-height:0;padding:0;background:none;border-radius:20px;perspective:1100px;text-align:center}
+.card{transition:transform .25s}.hand .card:hover{transform:translateY(-4px)}.card{display:block;width:100%;aspect-ratio:63/88;min-height:0;padding:0;background:none;border-radius:20px;perspective:1100px;text-align:center;container-type:inline-size}
 .card>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1)}.card[aria-pressed=true]>span{transform:rotateY(180deg)}
 .f,.b{position:absolute;inset:0;border-radius:20px;background:var(--c);color:var(--d);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 2px 6px #0000000f,0 12px 28px #0000001a}
 .f::before{content:"";position:absolute;left:4%;right:4%;top:8%;bottom:8%;background:#fff;border-radius:50%;transform:rotate(-24deg) scaleX(.86);box-shadow:0 0 0 3px color-mix(in srgb,var(--d) 35%,var(--c))}
-.f i,.f u{position:absolute;font-weight:900;font-size:clamp(22px,2.6vw,34px);line-height:1}.f i{left:7%;top:4%}.f u{right:7%;bottom:4%;transform:rotate(180deg);font-style:italic;text-decoration:none}
+.f i,.f u{position:absolute;font-weight:900;font-size:clamp(22px,12.8cqw,34px);line-height:1}.f i{left:7%;top:4%}.f u{right:7%;bottom:4%;transform:rotate(180deg);font-style:italic;text-decoration:none}
 .f em{position:absolute;top:3.6%;left:0;right:0;font-style:normal;font-weight:700;font-size:13px}
-.f b{position:absolute;inset:18% 13%;display:grid;place-content:center;gap:8px;font-weight:900;font-size:clamp(14px,1.55vw,20px);line-height:1.18}.f b s{text-decoration-thickness:2px}.f small,.b small{justify-self:center;background:var(--d);color:#fff;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
+.f b{position:absolute;inset:18% 13%;display:grid;place-content:center;gap:8px;font-weight:900;font-size:clamp(14px,7.4cqw,20px);line-height:1.18}.f b s{text-decoration-thickness:2px}.f small,.b small{justify-self:center;background:var(--d);color:#fff;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:700}
 .b{transform:rotateY(180deg);padding:9% 7% 7%;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px;background:#fff;box-shadow:inset 0 0 0 9px var(--c),0 2px 6px #0000000f,0 12px 28px #0000001a}
-.b strong{font-weight:900;font-size:clamp(14px,1.4vw,18px);line-height:1.2}.b .st{background:var(--c);border-radius:10px;padding:6px 10px;width:100%;font-weight:500;font-size:13px;line-height:1.25}.b .st i{display:block;font-weight:900;font-size:clamp(17px,1.9vw,25px);line-height:1.1}
+.b strong{font-weight:900;font-size:clamp(14px,6.6cqw,18px);line-height:1.2}.b .st{background:var(--c);border-radius:10px;padding:6px 10px;width:100%;font-weight:500;font-size:13px;line-height:1.25}.b .st i{display:block;font-weight:900;font-size:clamp(17px,9cqw,25px);line-height:1.1}
 .b .cd{margin-top:auto;font-size:13px;line-height:1.3;font-weight:500;color:#14161f}
 @media(max-width:480px){.b .cd{display:none}.b .st{font-size:13px}}
 .acts{display:flex;gap:10px;flex-wrap:wrap}.acts button{background:var(--up);color:var(--ink)}.acts .main{background:var(--blue);color:var(--on)}
@@ -101,11 +101,11 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 .fil{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.fil button{background:var(--up);color:var(--ink)}.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #wall{margin:0 0 22px}#wall button{background:var(--blue);color:var(--on)}#dl h3{grid-column:1/-1;font-size:26px;font-weight:700;letter-spacing:-.02em;margin:18px 0 0}#dl .slot .t{font-size:14px;color:var(--mut);margin:12px 0 6px;line-height:1.35}#dl .slot .t b{color:var(--ink)}#dl .slot .go{background:var(--d);color:#fff}#dl .f,#dl .b{box-shadow:none}#dl .b{box-shadow:inset 0 0 0 9px var(--c)}#dl .slot{background:var(--soft);border-radius:18px;padding:10px 10px 14px}
 @media(max-width:480px){#dl{gap:10px!important}#dl .slot{padding:6px 6px 12px}#dl .go{padding:0 12px}}
-#dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:18px}
+#dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .dc{background:var(--c);color:#14161f;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}.dc header{display:flex;justify-content:space-between;color:var(--d);font-weight:700;font-size:14px}.dc header i{font-weight:900;font-size:24px;line-height:1}
 .dc s{font-size:15px;color:#3c4050}.dc strong{font-size:17px;line-height:1.25;font-weight:900}.dc .st{font-size:14px;line-height:1.35}.dc .st i{font-weight:900;font-size:20px;color:var(--d);margin-right:6px}.dc footer{margin-top:auto;border-top:1.5px solid #14161f30;padding-top:8px;font-size:14px;line-height:1.35}
 .dc button{background:var(--d);color:#fff;align-self:flex-start}
-@media(max-width:560px){#dl .card,.hand .card{aspect-ratio:63/104}#dl{grid-template-columns:repeat(2,minmax(0,1fr))}}</style>
+@media(max-width:560px){#dl .card,.hand .card{aspect-ratio:63/118}#dl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(min-width:861px) and (max-width:1040px){.hand .card{aspect-ratio:63/116}}@media(max-width:430px){#dl .card,.hand .card{aspect-ratio:63/140}.b strong{font-size:13px}.b .st{font-size:12px;padding:5px 8px}}</style>
 <section id="deck" class="band" data-tab="deck" hidden><div class="in"><h2 data-t="dh">Deste: 60 kart, her başlıktan 15</h2><p data-t="dsub">Ele kart ekleyin ya da çıkarın. Her başlıktan bir kart tutulur; yenisini ekleyince eskisi çıkar.</p><div id="tray"></div><div class="fil" id="fil"></div><div class="acts" id="wall"><button id="allf"></button></div><p class="key" data-t="abc">A: 20 kartlık renkli deste · B: 16 kartlık koyu deste · C: oyun için yazılan yeni kartlar</p><div id="dl"></div></div></section>
 
 <style>#rules{background:var(--soft)}#rules .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}@media(max-width:760px){#rules .g{grid-template-columns:minmax(0,1fr)}}#rules li{margin-bottom:8px}#rules ol,#rules ul{padding-left:22px;margin:0}</style>
@@ -131,7 +131,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 
 <section id="rules" class="band" data-tab="rules" hidden><div class="in g"><div><h2 data-t="ruh">Nasıl oynanır?</h2><ol id="r1"></ol><div class="acts" id="rb"><button class="main" data-t="begin">Oyuna geç</button></div></div><div><h2 data-t="rdh">Veri ve sınırlar</h2><ul id="r2"></ul></div></div></section>
 
-<script src="cards.js?v=3"></script>
+<script src="cards.js?v=4"></script>
 <script src="tepki.js?v=5"></script>
 <script>
 {
@@ -160,7 +160,7 @@ const sum=a=>a.reduce((x,y)=>x+y,0);
 const med=a=>{let t=sum(a)/2,h=0;while(t>a[h])t-=a[h++];return 8+h+t/a[h]};
 const move=(d,o)=>d.ld.map((v,h)=>v+(o.has('ride')?d.em[h]:0));
 const rest=(d,o)=>(o.has('rest')?sum(d.g[2]):sum(d.g.map(sum)))/sum(d.on);
-const face=(c,at,f)=>{const h=c.h,q=CONDS[c.k];return `<button class="card" ${at} aria-pressed="${!!f}" aria-label="${esc(HEADS[h][1-lg])} ${c.n}: ${esc(f?c.r[lg]:c.u[lg])}"><span><span class="f"><i>${c.n}</i><em>${HEADS[h][1-lg]}</em><b><small>Unlearn</small><s>${esc(c.u[lg])}</s></b><u>${c.n}</u></span><span class="b"><small>Relearn</small><strong>${esc(c.r[lg])}</strong>${c.s?`<span class="st"><i>${esc(c.s)}</i>${esc(c.sl[lg])}</span>`:''}<span class="cd">${esc(q[4+lg])}</span></span></span></button>`};
+const face=(c,at,f)=>{const h=c.h,q=CONDS[c.k];return `<button class="card" ${at} aria-pressed="${!!f}" aria-label="${esc(HEADS[h][1-lg])} ${c.n}: ${esc(f?c.r[lg]:c.u[lg])}"><span><span class="f"><i>${c.n}</i><em>${HEADS[h][1-lg]}</em><b><small>Unlearn</small><s>${esc(c.u[lg])}</s></b><u>${c.n}</u></span><span class="b"><small>Relearn</small><strong>${esc(c.r[lg])}</strong>${c.s?`<span class="st"><i>${esc(c.st[lg])}</i>${esc(c.sl[lg])}</span>`:''}<span class="cd">${esc(q[4+lg])}</span></span></span></button>`};
 // ten words per heading, drawn from its cards; an id such as T0 is what gets saved, so only add at the end
 const WORDS={L:[['Dinlenme','Rest'],['Mola hakkı','Right to pause'],['Görünmeyen emek','Unseen labor'],['Dönüş yolu','Return trip'],['Algoritma','Algorithm'],['Adalet','Fairness'],['Hız baskısı','Pressure of speed'],['Beklemek','Waiting'],['Yorgunluk','Tiredness'],['Dayanışma','Solidarity'],['Sokak lambası','Street light'],['Adres','Address'],['Günün izi','Trace of a day'],['Sıkışan zaman','Squeezed time'],['Ters saat','Reverse clock']],
 T:[['Gece','Night'],['Zirve saat','Peak hour'],['Gün batımı','Sunset'],['Vardiya','Shift'],['Ritim','Rhythm'],['Hafta sonu','Weekend'],['Sessizlik','Silence'],['Acele','Hurry'],['Karşılaşma','Encounter'],['Mevsim','Season'],['Altmış dakika','Sixty minutes'],['Eşit olmayan saat','Unequal hour'],['Kapanan gün','The day closes'],['Başkasının sabahı','Someone else’s morning'],['Uyumayan kent','Sleepless city']],

@@ -47,12 +47,14 @@ svg{display:block;width:100%;min-width:980px;height:auto;user-select:none}
 @media(min-width:701px){
  #p-map:not([hidden]){display:flex;flex-direction:column;position:relative}#p-map>*{width:100%}
  #p-map .card{order:1;height:180px;min-height:0;max-width:1600px;margin:0 auto;padding:16px 20px 0;text-align:left}#p-map .card p{margin:0;max-width:72ch;font-size:15.5px;line-height:1.5}
- #p-map .scroll{order:2}#p-map .key{order:3}
+ #p-map .scroll{order:2}#p-map .key{order:1;justify-content:flex-start;padding:4px 20px 12px}
  #p-map .card.def h2{display:none}
 }
 @media(min-width:1540px){
  #p-map header{min-height:216px;align-items:start;padding-right:20px}
  #p-map .card{position:absolute;top:28px;right:calc(max(0px,(100% - 1600px)/2) + 190px);width:clamp(440px,calc(100% - 850px),640px);height:188px;padding:0 0 0 28px;border-left:1px solid var(--faint)}
+ #p-map .key{position:absolute;z-index:1;top:244px;right:max(0px,calc((100% - 1600px)/2));width:auto;max-width:calc(100% - 330px);padding:0 20px;justify-content:flex-end}
+ #p-map .scroll{padding-bottom:20px}
 }
 .key{max-width:1600px;margin:0 auto;padding:16px 20px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font:14px "Inter Tight",sans-serif;color:var(--soft);align-items:center}
 .key i{display:inline-block;width:30px;height:0;margin-right:8px;vertical-align:middle}
@@ -155,7 +157,8 @@ body{padding-left:216px}
  .card{margin-top:12px!important}
  .card.pin{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom));z-index:2;text-align:left;min-height:0;margin:0;padding:12px 16px calc(14px + env(safe-area-inset-bottom));background:rgba(17,18,20,.96);border-top:1px solid var(--faint);backdrop-filter:blur(6px)}
  .card h2{font-size:20px}.card p{font-size:15px;max-height:32vh;overflow:auto}
- .key{justify-content:flex-start;padding:16px}.key span:nth-child(2){display:none}
+ #p-map:not([hidden]){display:flex;flex-direction:column}#p-map>*{width:100%}#p-map .scroll,#p-map .card{order:1}
+ .key{justify-content:flex-start;padding:16px 16px 4px}.key span:nth-child(2){display:none}
  .card.pin{cursor:pointer}.card.pin small::after{content:"\00d7";float:right;margin:-4px 0 0 12px;font-size:22px;line-height:1;color:var(--soft)}
 }
 </style>

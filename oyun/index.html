@@ -220,23 +220,35 @@ function now(){const o=on(),d=D[mask(o)],b=D[0],h=+$('hr').value,cu=$('cur');
  const city=L({top:['araç trafiği en yoğun saatlerinde','car traffic is near its peak'],up:['araç trafiği artıyor','car traffic is rising'],down:['araç trafiği azalıyor','car traffic is easing'],low:['araç trafiği sakin','car traffic is calm'],flat:['araç trafiği sürüyor','car traffic is steady']}[c]);
  let cour=L({top:['kurye en yoğun saatlerinde','the courier is near peak load'],up:['kuryenin işi artıyor',"the courier's work is growing"],down:['kuryenin işi azalıyor',"the courier's work is easing"],low:['kurye az yolda','the courier is rarely on the road'],flat:['kurye yolda','the courier is on the road']}[k]);if(c===k)cour=lg?cour+' too':cour.replace(/^kuryenin işi|^kurye/,'$& de');
  $('now').innerHTML=`<b>${part}:</b> ${city}${calm&&busy?L([', ama ',', but ']):', '}${cour}. ${n?L([`Haritada bu saatin ${n} siparişi var.`,`The map shows this hour's ${n} order${n>1?'s':''}.`]):L(['Haritadaki günde bu saatte sipariş yok.','No orders in this hour on the day shown.'])}`}
+// base map: green areas, all streets, main roads. Drawn once per size, then copied under every frame
+let BM=null,bg=null;
+function ground(W,dp,px,py){const key=W+'|'+dp+!!BM;if(bg?.key===key)return bg;const c=document.createElement('canvas');c.key=key;c.width=c.height=W*dp;const x=c.getContext('2d'),s=W/500,E=G.E;x.scale(dp,dp);x.lineCap=x.lineJoin='round';
+ const path=P=>{x.moveTo(px(P[0]),py(P[1]));for(let i=2;i<P.length;i+=2)x.lineTo(px(P[i]),py(P[i+1]))};
+ if(BM){x.fillStyle='#1f3227';for(const P of BM.green){x.beginPath();path(P);x.fill()}}
+ x.strokeStyle='#4d525b';x.lineWidth=.9*s;x.beginPath();for(let i=0;i<E.length;i+=8){x.moveTo(px(E[i]),py(E[i+1]));x.lineTo(px(E[i+2]),py(E[i+3]))}x.stroke();
+ if(BM)[[1,'#6b717c',1.7],[0,'#8b919d',2.8]].forEach(([k,col,w])=>{x.strokeStyle=col;x.lineWidth=w*s;x.beginPath();BM.roads[k].forEach(path);x.stroke()});
+ return bg=c}
+function names(x,W,px,py){if(!BM)return;const s=Math.max(.8,Math.min(1.15,W/480)),put=(t,X,Y,a,f,col)=>{x.save();x.translate(X,Y);x.rotate(a);x.font=f;x.textAlign='center';x.textBaseline='middle';x.lineJoin='round';x.lineWidth=4.5;x.strokeStyle='#111214';x.strokeText(t,0,0);x.fillStyle=col;x.fillText(t,0,0);x.restore()};x.globalAlpha=1;
+ if(W>330)BM.streets.forEach(([t,a,b,r])=>put(t,px(a),py(b),-r,`500 ${11*s}px Inter,sans-serif`,'#c9ccd3'));
+ BM.metro.forEach(([a,b])=>{const X=px(a),Y=py(b),q=7*s;x.fillStyle='#ece7db';x.beginPath();x.roundRect(X-q,Y-q,2*q,2*q,3);x.fill();x.fillStyle='#111214';x.font=`800 ${10*s}px Inter,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText('M',X,Y+.5)});
+ BM.places.forEach(([t,a,b])=>put(t,px(a),py(b),0,`700 ${14*s}px Inter,sans-serif`,'#ffffff'));x.textAlign='start';x.textBaseline='alphabetic'}
 function map(){if(!D)return;now();const c=$('map'),W=c.clientWidth,dp=Math.min(2,devicePixelRatio||1);if(!W)return;c.width=c.height=W*dp;const x=c.getContext('2d');x.scale(dp,dp);x.lineCap='round';
  const o=on(),d=D[mask(o)],col=v=>getComputedStyle(document.documentElement).getPropertyValue(v),tmp=(v)=>{c.style.color=`var(${v})`;return getComputedStyle(c).color},ink=tmp('--ink'),kur=tmp('--kur'),lin=tmp('--mut'),grn=tmp('--ppl');
  const z=W/3700,px=v=>W*.5+(v+60)*z,py=v=>W*.5-(v+60)*z,E=G.E,n=E.length/8,h=+$('hr').value,st=streets(o);
  const seg=(i)=>{x.moveTo(px(E[i*8]),py(E[i*8+1]));x.lineTo(px(E[i*8+2]),py(E[i*8+3]))};
  if(o.has('area')){x.strokeStyle=grn;x.globalAlpha=.2;x.lineWidth=11*W/500;x.beginPath();for(let i=0;i<n;i++)if(E[i*8+5])seg(i);x.stroke()}
- x.strokeStyle=lin;x.globalAlpha=st?.28:.16;x.lineWidth=.7;x.beginPath();for(let i=0;i<n;i++)seg(i);x.stroke();
+ x.globalAlpha=1;x.drawImage(ground(W,dp,px,py),0,0,W,W);
  if(o.has('area')){x.strokeStyle=ink;x.globalAlpha=.75;x.lineWidth=1;x.beginPath();for(let i=0;i<n;i++)if(!E[i*8+6]&&E[i*8+5])seg(i);x.stroke()}
  if(st){const u=d._u||(d._u=b64(d.use)),t=d._t||(d._t=b64(d.ty)),cut=o.has('core')?coreCut(d):0,cs=d._c||(d._c=b64(d.cs)),ty=o.has('types'),inn=o.has('inner');
   for(let i=0;i<n;i++){if(!u[i])continue;const m=E[i*8+4];x.beginPath();x.globalAlpha=inn?(m?.18:.95):.85;x.lineWidth=(.8+Math.sqrt(u[i]/3)*.62)*(W/500)*(inn&&!m?1.5:1);x.strokeStyle=ty?(TC[t[i]]||lin):kur;if(ty&&!TC[t[i]]){x.globalAlpha=.35;x.lineWidth=1}if((o.has('core')&&u[i]<cut)||(o.has('share')&&cs[i]<20)){x.globalAlpha*=.3;x.lineWidth=1}seg(i);x.stroke()}}
  if(o.has('grade')){x.strokeStyle='#c9a27a';x.globalAlpha=.9;x.lineWidth=1.8;x.beginPath();for(let i=0;i<n;i++)if(E[i*8+7]>10)seg(i);x.stroke()}
- const P=d.pts,all=h>=18;x.fillStyle=x.strokeStyle=kur;
+ names(x,W,px,py);const P=d.pts,all=h>=18;x.fillStyle=x.strokeStyle=kur;
  for(let i=0;i<P.length;i+=4){const k=P[i+2];if(!all&&k!==h)continue;if(!st){x.globalAlpha=all?.4:.9;x.lineWidth=all?1:2;x.beginPath();x.moveTo(px(0),py(0));x.lineTo(px(P[i]),py(P[i+1]));x.stroke()}
   x.globalAlpha=1;x.fillStyle=all?kur:ink;x.beginPath();x.arc(px(P[i]),py(P[i+1]),(all?2.2:6)*(o.has('promise')&&P[i+3]>100?2.4:1),0,7);x.fill()}
- x.globalAlpha=1;if(o.has('area')){x.fillStyle=ink;x.fillRect(px(0)-9,py(0)-9,18,18);x.font='700 14px Inter,sans-serif';const w=x.measureText(L(['Depo','Depot'])).width;x.fillRect(px(0)+13,py(0)-12,w+12,24);x.fillStyle=tmp('--bg');x.fillText(L(['Depo','Depot']),px(0)+19,py(0)+5)}
+ x.globalAlpha=1;{x.fillStyle=ink;x.fillRect(px(0)-9,py(0)-9,18,18);x.font='700 14px Inter,sans-serif';const w=x.measureText(L(['Depo','Depot'])).width;x.fillRect(px(0)+13,py(0)-12,w+12,24);x.fillStyle=tmp('--bg');x.fillText(L(['Depo','Depot']),px(0)+19,py(0)+5)}
  c.style.color='';$('ho').textContent=all?L(['Gün','Day']):hm(8+h);c.setAttribute('aria-label',L(['Akat haritası: kurye yolları ve sipariş noktaları','Map of Akat: courier routes and order points']));
  let k=st?L(['Çizgi kalınlığı: günlük kurye geçişi. Noktalar: bir günün siparişleri.','Line width: courier passes a day. Dots: one day of orders.']):L(['Düz çizgiler: kuş uçuşu teslimat. Sokak ağı henüz hesapta değil.','Straight lines: deliveries as the crow flies. The street network is not counted yet.']);
- if(o.has('types'))k+=' '+L(['Mor her saat, sarı gündüz, turuncu akşam, mavi gece.','Purple all hours, yellow day, orange evening, blue night.']);if(o.has('grade'))k+=' '+L(["Kahverengi çizgi: %10'dan dik sokak.",'Brown line: street steeper than 10%.']);if(o.has('promise'))k+=' '+L(['Büyük nokta: 10 dakikayı aşan teslim.','Large dot: delivery over 10 minutes.']);$('mkey').textContent=k}
+ if(o.has('types'))k+=' '+L(['Mor her saat, sarı gündüz, turuncu akşam, mavi gece.','Purple all hours, yellow day, orange evening, blue night.']);if(o.has('grade'))k+=' '+L(["Kahverengi çizgi: %10'dan dik sokak.",'Brown line: street steeper than 10%.']);if(BM)k+=' '+L(['M: metro durağı. Yeşil: park, koru ve mezarlık. Altlık: © OpenStreetMap katkıda bulunanlar.','M: metro station. Green: parks, woods and cemeteries. Base map: © OpenStreetMap contributors.']);if(o.has('promise'))k+=' '+L(['Büyük nokta: 10 dakikayı aşan teslim.','Large dot: delivery over 10 minutes.']);$('mkey').textContent=k}
 function drawActors(){$('actors').innerHTML=Object.entries(ACTORS).map(([k,a])=>`<button data-a="${k}" aria-pressed="${k===S.a}">${a.n[lg]}</button>`).join('');$('old').textContent='“'+ACTORS[S.a].old[lg]+'”'}
 function drawDeck(){const o=['','L','T','S','M'];$('fil').innerHTML=o.map(h=>`<button data-f="${h}" aria-pressed="${fil===h}">${h?HEADS[h][1-lg]:L(['Tümü','All'])} ${h?CARDS.filter(c=>c.h===h).length:CARDS.length}</button>`).join('');
  $('allf').textContent=wf.size<60?L(['Hepsini Relearn yüzüne çevir','Turn all to Relearn']):L(['Hepsini Unlearn yüzüne çevir','Turn all to Unlearn']);
@@ -297,7 +309,7 @@ const mo=new MutationObserver(()=>map());mo.observe(document.documentElement,{at
 const Q=new URLSearchParams(location.search),emb=Q.has('embed');if(emb)document.documentElement.classList.add('emb');if(Q.has('lang'))lg=Q.get('lang')==='en'?1:0;
 addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!emb)return;const v=e.data?.lang;if(v==='tr'||v==='en'){lg=v==='en'?1:0;full()}});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:2,S,lg,n:$('note').value}));
-const start=d=>{if(d&&d.v===2&&d.S){S=d.S;lg=d.lg;$('note').value=d.n||''}full();fetch('data.json').then(r=>r.json()).then(j=>{G=j[0];D=j.slice(1);rows();drawHands()}).catch(()=>{$('rh').textContent=L(['Ritim verisi yüklenemedi. Sayfayı yenileyin.','The rhythm data did not load. Reload the page.'])})};
+const start=d=>{if(d&&d.v===2&&d.S){S=d.S;lg=d.lg;$('note').value=d.n||''}full();fetch('altlik.json').then(r=>r.json()).then(j=>{BM=j;map()}).catch(()=>{});fetch('data.json').then(r=>r.json()).then(j=>{G=j[0];D=j.slice(1);rows();drawHands()}).catch(()=>{$('rh').textContent=L(['Ritim verisi yüklenemedi. Sayfayı yenileyin.','The rhythm data did not load. Reload the page.'])})};
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script>

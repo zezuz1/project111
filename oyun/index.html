@@ -20,6 +20,7 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heig
 #bar{position:sticky;top:0;z-index:5;background:#f8f9f6d9;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:8px max(4vw,16px);border-bottom:1px solid #0000001a}.top{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
 #lang{background:none;color:var(--blue);margin-left:auto;padding:0 4px}#tabs{display:flex;background:#7878801f;border-radius:12px;padding:3px;overflow-x:auto}#tabs a{flex:1 0 auto;text-align:center;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:9px 16px;border-radius:9px}#tabs a[aria-current]{background:#fff;font-weight:600;box-shadow:0 3px 8px #0000001f,0 1px 1px #0000000a}
 @media(min-width:761px){#tabs{order:1;margin:0 auto}#lang{order:2;margin:0}}@media(max-width:760px){#tabs{width:100%}#tabs a{padding:9px 8px}}
+.emb h1,.emb #lang{display:none}
 [hidden]{display:none!important}
 .actors{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}.actors button{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px #00000014}.actors button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
 #old{font-size:19px;color:var(--mut);max-width:62ch;min-height:3em}
@@ -222,6 +223,8 @@ $('hr').oninput=()=>{stop();map()};
 $('play').onclick=()=>{if(timer)return stop();$('play').textContent=L(['Durdur','Stop']);let h=0;const step=()=>{$('hr').value=h;map();if(h++>=18)stop()};timer=setInterval(step,650);step()};
 const ro=new ResizeObserver(()=>{if(D)rows()});ro.observe($('chart'));
 const mo=new MutationObserver(()=>map());mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',map);
+const Q=new URLSearchParams(location.search),emb=Q.has('embed');if(emb)document.documentElement.classList.add('emb');if(Q.has('lang'))lg=Q.get('lang')==='en'?1:0;
+addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent||!emb)return;const v=e.data?.lang;if(v==='tr'||v==='en'){lg=v==='en'?1:0;full()}});
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({v:2,S,lg,n:$('note').value}));
 const start=d=>{if(d&&d.v===2&&d.S){S=d.S;lg=d.lg;$('note').value=d.n||''}full();fetch('data.json').then(r=>r.json()).then(j=>{G=j[0];D=j.slice(1);rows();drawHands()}).catch(()=>{$('rh').textContent=L(['Ritim verisi yüklenemedi. Sayfayı yenileyin.','The rhythm data did not load. Reload the page.'])})};
 hot?.ready?hot.ready(start):start(hot?.data);

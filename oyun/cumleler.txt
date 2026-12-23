@@ -24,7 +24,6 @@ S4|T0,M9,T3|Bir sokakta orada oturanların rahatı, orada çalışanların işin
 S5|L3,T8,L2|Teslimat tek tek kapılara göre değil, bütün mahalle düşünülerek planlanmalı.|Delivery should be planned for the whole neighbourhood, not door by door.
 S9|L7,M3,S3|Kuryelerin beklediği köşeler, plan analizinde farklı birer katman olarak okunmalı.|The corners where couriers wait should be read as separate layers in the planning analysis.
 S10|L2,L5|Yeni konut projelerinde otopark kadar bakkal ve ortak alan tasarımları da zorunlu tutulmalı.|In new housing projects, corner shops and shared spaces should be as compulsory as parking.
-S13|S2,M1,T6|Sokak sakin kalsın diye iç sokaklara günlük motor girişi sınırlanmalı.|To keep inner streets quiet, the number of motorbikes entering each day should be limited.
 M1|L2,S9|Belediye trafik sayımında yalnızca arabaları değil, kuryeleri de saymalı.|The city’s traffic counts should include couriers, not only cars.
 M1|L7,L3,L2|Sokak sayımları gece ve hafta sonu da yapılmalı, daha pahalıya gelse bile.|Street counts should also be done at night and at weekends, even if they cost more.
 M2|L8,L7|Platformlar teslimat verilerini belediyeyle ve kuryelerle paylaşmak zorunda olmalı.|Platforms should have to share their delivery data with the city and the couriers.

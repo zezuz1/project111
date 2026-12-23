@@ -19,7 +19,6 @@ T11|T3,L5|Park, kütüphane ve spor alanları akşam çalışanlar için gece ge
 T12|S12,T0|Dükkânlar kapandıktan sonra sokağın canlı kalması için gece açık yerlere izin verilmeli.|Places that open at night should be allowed, so the street stays alive after the shops close.
 S0|M3,S1,S6|Market, park ve sağlık ocağı her eve yürüme mesafesinde olmalı, bina yoğunluğu artsa bile.|Shops, parks and clinics should be within walking distance of every home, even if density rises.
 S1|M3,L8|Eğimli mahallelerde yatırım önceliği ayrı bir erişim ölçütüyle belirlenmeli.|In hilly neighbourhoods, investment priorities should follow a separate access standard.
-S3|S4,S9,S6,L2,S12|İçine girilemeyen depo mağazalar konut sokaklarında açılmamalı.|Dark stores that nobody can enter should not be allowed on residential streets.
 S4|L2,T8|Mahalleyle ilgili kararlarda her gün oradan geçen kuryelerin de oyu olmalı.|Couriers who pass through every day should also have a vote in neighbourhood decisions.
 S4|T0,M9,T3|Bir sokakta orada oturanların rahatı, orada çalışanların işinden önce gelir.|On a street, the comfort of those who live there comes before the work of those who work there.
 S5|L3,T8,L2|Teslimat tek tek kapılara göre değil, bütün mahalle düşünülerek planlanmalı.|Delivery should be planned for the whole neighbourhood, not door by door.

@@ -70,31 +70,13 @@ body{padding-left:216px}
 .tabs button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:12px;background:none;color:var(--soft);font-size:16px;font-weight:600;text-align:left}
 .tabs button:hover{color:var(--ink);background:rgba(236,231,219,.06)}
 .tabs button[aria-selected=true]{color:var(--ink);background:rgba(236,231,219,.12)}
-.tabs svg,#hplay svg{width:22px;min-width:0;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs svg{width:22px;min-width:0;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .side .lang{align-self:flex-start}
-/* start page: the living map with its text, day slider and four small moving pictures */
-.home{position:relative;height:100vh;height:100dvh;min-height:620px;overflow:hidden;background:#141518;display:flex;flex-direction:column;justify-content:space-between}
-.home[hidden]{display:none}
-#hmap{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
-.hx,.hf{position:relative;pointer-events:none}.hx{padding:clamp(20px,4vh,44px) 32px 90px;background:linear-gradient(#141518e6,#14151800);}
-.hx h1{font-size:clamp(34px,4.4vw,60px);margin-bottom:10px;max-width:12em}.hx p{margin:0;max-width:44ch;font-size:17px;color:var(--ink)}
-.hc{display:flex;align-items:center;gap:16px;margin-top:20px}.hc strong{font:800 clamp(44px,5vw,68px)/1 "Inter Tight",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.03em;color:#f0833f;min-width:2.6em}.hc>span>span{display:block;font-size:15px;line-height:1.4;font-weight:700;font-variant-numeric:tabular-nums}
-.hf{padding:40px 32px 14px;background:linear-gradient(#14151800,#141518f2 34%)}.hf button,.hf input{pointer-events:auto}
-.hs{display:flex;align-items:center;gap:14px;margin-bottom:14px}#hr{flex:1;accent-color:#f0833f;height:44px;margin:0;cursor:pointer}
-#hplay{width:44px;padding:0;display:grid;place-items:center;flex:none;background:#f0833f;border:0;color:#17120e}#hplay svg{fill:currentColor;stroke:none}
-.ht{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.ht button{display:flex;align-items:center;gap:14px;text-align:left;min-height:112px;padding:12px;border-radius:18px;border:1px solid var(--faint);background:rgba(27,28,31,.88);color:var(--ink);transition:transform .2s,border-color .2s}
-.ht button:hover{transform:translateY(-4px);border-color:var(--soft)}
-.ht b{display:block;font-size:17px;line-height:1.2}.ht small{display:block;margin-top:3px;font-size:14px;line-height:1.3;font-weight:500;color:var(--soft)}
-.hv{display:block;flex:none;width:88px;height:88px;position:relative}
-#v2{perspective:600px;width:66px;margin:0 11px}#v2 i{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s}#v2.on i{transform:rotateY(180deg)}
-#v2 u{position:absolute;inset:0;display:grid;place-items:center;padding:5px;border-radius:9px;backface-visibility:hidden;-webkit-backface-visibility:hidden;font:700 9.5px/1.2 "Inter Tight",sans-serif;text-align:center;text-decoration:line-through;background:#8db4f0;color:#10203f}#v2 u+u{transform:rotateY(180deg);text-decoration:none;background:var(--ink);color:#17120e}
-#v3 i{position:absolute;left:24px;top:14px;width:42px;height:60px;border-radius:7px;color:#17120e;font:800 9.5px/1 "Inter Tight",sans-serif;padding:6px 5px;transform-origin:50% 120%;box-shadow:0 2px 6px #0006;transform:rotate(calc((var(--k) - 1.5)*17deg));animation:fan 5s ease-in-out infinite alternate}
-@keyframes fan{0%,25%{transform:rotate(0)}65%,100%{transform:rotate(calc((var(--k) - 1.5)*17deg))}}
-.hsrc{margin:10px 0 0;font-size:13px;color:var(--soft)}
-.hmsg{position:absolute;right:32px;top:24px;margin:0;padding:12px 18px;border-radius:22px;background:var(--blue);color:#0d1020;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none}.hmsg.on{opacity:1}
-@media(max-width:1080px){.ht{grid-template-columns:repeat(2,minmax(0,1fr))}.ht button{min-height:84px;padding:8px 12px}.ht .hv{zoom:.75}.home{min-height:720px}}
-@media(prefers-reduced-motion:reduce){#v3 i{animation:none}#v2 i,.ht button{transition:none}}
+/* start page: a mosaic of self-playing abstract loops (home/home.js) */
+.home{height:100vh;height:100dvh;min-height:480px;display:grid;grid-template:"a a b c" 1fr "a a d e" 1fr "t g g f" 1fr / 1fr 1fr 1fr 1fr}
+.home[hidden]{display:none}.home canvas{display:block;width:100%;height:100%}
+.x-depot{grid-area:a;background:#f0833f}.x-dial{grid-area:b;background:#ece7db}.x-meet{grid-area:c;background:#17181b}.x-card{grid-area:d;background:#b9a5ee}.x-sleep{grid-area:e;background:#1f2c5c}.x-wave{grid-area:g;background:#0b6f75}.x-pause{grid-area:f;background:#f0c15c}
+.hx{grid-area:t;background:#111214;padding:clamp(16px,2vw,30px);display:flex;flex-direction:column;justify-content:flex-end}.hx h1{font-size:clamp(24px,2.7vw,46px);margin:0 0 8px}.hx p{margin:0;font-size:16px;color:var(--soft)}
 .top .lang{margin-bottom:10px}
 /* unlearning cards tab: card faces are drawn in HTML after the print PDFs, so they follow the language switch.
    Sizes inside a card are in cqw (1cqw = 1% of the card's width), so a card looks the same at every size. */
@@ -154,10 +136,7 @@ body{padding-left:216px}
  .side::before{content:"";position:fixed;left:0;right:0;top:0;height:52px;background:#17181b}
  .side .lang{position:fixed;top:3px;right:10px}
  .tabs{flex-direction:row;gap:0}.tabs button{flex:1 1 0;flex-direction:column;justify-content:center;gap:3px;min-height:52px;padding:0 2px;font-size:11px;line-height:1.1;text-align:center}
- .home{height:auto;min-height:calc(100dvh - 118px);display:block}#hmap{position:absolute;inset:0 0 auto;height:min(74vh,600px)}
- .hx{padding:16px 16px 0;min-height:min(74vh,600px);background:linear-gradient(#141518e6,#14151800 60%)}.hx p{font-size:16px}.hc{margin-top:12px}
- .hf{padding:0 16px 16px;margin-top:-52px}.ht{gap:10px}.ht button{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}.ht .hv{zoom:1}
- .hmsg{top:auto;right:16px;left:16px;top:min(58vh,470px);text-align:center}
+ .home{height:auto;min-height:0;grid-template:"a a" 92vw "t t" auto "b c" 46vw "d e" 46vw "g g" 46vw "f f" 30vw / 1fr 1fr}.hx{padding:22px 16px}.hx h1{font-size:32px}
  .uc{padding:24px 16px 48px}.pgrid{gap:18px}
  .vid{padding:24px 16px 48px}
  header{padding:22px 16px 0}header p{font-size:16px}
@@ -177,12 +156,14 @@ body{padding-left:216px}
  <div class="lang" role="group" aria-label="Dil / Language"><button data-l="tr" aria-pressed="true">TR</button><button data-l="en" aria-pressed="false">EN</button></div>
 </nav>
 <section class="home" id="home" role="tabpanel" aria-labelledby="tab-home" hidden>
- <canvas id="hmap" role="img"></canvas>
- <div class="hx"><h1 id="hh"></h1><p id="hp"></p><div class="hc"><strong id="hclock">18:50</strong><span><span id="hon"></span><span id="hkm"></span></span></div></div>
- <p class="hmsg" id="hmsg" role="status"></p>
- <div class="hf"><div class="hs"><button id="hplay"></button><input id="hr" type="range" min="0" max="64800" step="60" value="39000"></div>
- <div class="ht"><button id="t0" data-go="map"><canvas id="v0" class="hv"></canvas><span><b></b><small></small></span></button><button id="t1" data-go="video"><canvas id="v1" class="hv"></canvas><span><b></b><small></small></span></button><button id="t2" data-go="cards"><span class="hv" id="v2"><i><u id="v2f"></u><u id="v2b"></u></i></span><span><b></b><small></small></span></button><button id="t3" data-go="game"><span class="hv" id="v3"></span><span><b></b><small></small></span></button></div>
- <p class="hsrc" id="hsrc"></p></div>
+ <canvas class="x-depot" data-v="depot" aria-hidden="true"></canvas>
+ <canvas class="x-dial" data-v="dial" aria-hidden="true"></canvas>
+ <canvas class="x-meet" data-v="meet" aria-hidden="true"></canvas>
+ <canvas class="x-card" data-v="card" aria-hidden="true"></canvas>
+ <canvas class="x-sleep" data-v="sleep" aria-hidden="true"></canvas>
+ <canvas class="x-wave" data-v="wave" aria-hidden="true"></canvas>
+ <canvas class="x-pause" data-v="pause" aria-hidden="true"></canvas>
+ <div class="hx"><h1 id="hh"></h1><p id="hp"></p></div>
 </section>
 <main id="p-map" role="tabpanel" aria-labelledby="tab-map" hidden>
 <header>
@@ -495,7 +476,6 @@ const route=()=>{const h=location.hash.slice(1);setView(['map','video','cards','
 function go(id){if(id===view)return;try{history.pushState(null,'',id==='home'?location.pathname+location.search:'#'+id)}catch(e){}setView(id)}
 tabEls.forEach((b,i)=>{b.onclick=()=>go(b.id.slice(4));
   b.addEventListener('keydown',ev=>{const d=ev.key==='ArrowRight'||ev.key==='ArrowDown'?1:ev.key==='ArrowLeft'||ev.key==='ArrowUp'?-1:0;if(!d)return;ev.preventDefault();const n=tabEls[(i+d+tabEls.length)%tabEls.length];n.focus();n.click()})});
-for(const b of document.querySelectorAll('[data-go]'))b.onclick=()=>{go(b.dataset.go);$('tab-'+b.dataset.go).focus({preventScroll:true})};
 addEventListener('hashchange',route);addEventListener('popstate',route);route();
 }
 </script>

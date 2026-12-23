@@ -1,65 +1,38 @@
-// Start page: one simulated courier day on Akat's streets, with four small moving pictures that open the site's sections.
-// t runs in seconds from 08:00 to 02:00 (64800). Data: home/home.json (P nodes in metres from the depot, E edges, T courier legs, D half-hourly dial).
+// Start page: a mosaic of small abstract loops, one idea of the project each. Everything repeats every LOOP ms without a visible seam.
 {
-const $=i=>document.getElementById(i),END=64800,cv=$('hmap'),g=cv.getContext('2d'),heat=document.createElement('canvas'),h=heat.getContext('2d'),base=document.createElement('canvas'),b=base.getContext('2d');
-const TX={tr:{h:'Kenti yeniden öğrenmek',p:'Kent uyurken kim yolda? Bir kuryelik gününü izle ya da haritaya dokunup sipariş ver.',on:'kurye yolda',km:'km sürüldü',play:'Oynat',pause:'Durdur',time:'Günün saati',map:'Akat sokaklarında simüle edilmiş kurye hareketi. Dokununca depodan o noktaya bir kurye yola çıkar.',src:'Kurye verisi simülasyondur · araç ve insan ritmi: İBB Açık Veri, 2024 · sokaklar: OpenStreetMap',go:'Siparişin yola çıktı',done:'Siparişin için kurye {} km sürdü',
-  t:[['Zihin haritası','Aynı saat, üç ayrı ritim'],['Video','Bir kuryenin zikzak günü'],['Unlearning Cards','Bir inanış, bir yeni okuma'],['Oyun','Dört kart çek, kenti oku']],dep:'Depo',far:'uzaklık',
-  c:[['Tek bir saat vardır.','Mahalle ve kurye farklı saatlerle çalışır.'],['Konut sokakları sakindir.','Siparişlerin çoğu konut sokaklarına gider.'],['Teslimat tek yönlüdür.','Dönüş yolu da emektir.'],['İstanbul hiç uyumaz.','Kent uyur, hareket kuryeyle sürer.']],k:['Emek','Zaman','Mekân','Yöntem']},
- en:{h:'Relearning the city',p:'Who is on the road while the city sleeps? Watch a day of courier rides, or tap the map to place an order.',on:'couriers on the road',km:'km ridden',play:'Play',pause:'Pause',time:'Time of day',map:'Simulated courier movement on the streets of Akat. Tap to send a courier from the depot to that point.',src:'Courier data is simulated · vehicle and people rhythms: IMM Open Data, 2024 · streets: OpenStreetMap',go:'Your order is on its way',done:'A courier rode {} km for your order',
-  t:[['Mind map','Same hour, three rhythms'],['Video',"One courier's zigzag day"],['Unlearning Cards','One belief, one new reading'],['Game','Draw four cards, read the city']],dep:'Depot',far:'distance',
-  c:[['There is one clock.','The neighborhood and the courier run on different clocks.'],['Residential streets are quiet.','Most orders go to residential streets.'],['Delivery is one-way.','The ride back is labor too.'],['Istanbul never sleeps.','The city sleeps, movement continues with the courier.']],k:['Labor','Time','Space','Method']}};
-const OR='#f0833f',BL='#7aa2ff',GR='#8d95a5',TE='#4fc3c0',INK='#ece7db',KC=['#f0a06e','#8db4f0','#7fcfcf','#b9a5ee'];
-const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let L='tr',D=null,A=null,t=39000,run=!still,vis=false,raf=0,last=0,W=0,H=0,dp=1,z=1,cx=0,cy=0,mine=null,msgT=0,ci=0,hidx=0;
-const X=n=>cx+D.P[n*2]*z,Y=n=>cy-D.P[n*2+1]*z,hm=s=>{const m=Math.floor(s/60)+480;return String(Math.floor(m/60)%24).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
-function prep(l){let s=0;const c=[0];for(let i=1;i<l.length;i++){s+=Math.hypot(D.P[l[i]*2]-D.P[l[i-1]*2],D.P[l[i]*2+1]-D.P[l[i-1]*2+1]);c.push(s)}return c}
-function at(l,c,f){const d=f*c[c.length-1];let i=1;while(i<c.length-1&&c[i]<d)i++;const u=(d-c[i-1])/((c[i]-c[i-1])||1),a=l[i-1],e=l[i]??a;return[X(a)+(X(e)-X(a))*u,Y(a)+(Y(e)-Y(a))*u,i]}
-function size(){const r=cv.getBoundingClientRect();if(!r.width||!D)return;W=r.width;H=r.height;dp=Math.min(2,devicePixelRatio||1);for(const c of[cv,heat,base]){c.width=W*dp;c.height=H*dp;c.getContext('2d').setTransform(dp,0,0,dp,0,0)}
- const wide=W>820;z=Math.max(W/(wide?4700:3300),(H-(wide?150:0))/3300);cx=W*(wide?.6:.52);cy=H*(W>600?.4:.56);
- b.clearRect(0,0,W,H);b.lineCap='round';for(const m of[0,1]){b.strokeStyle=m?'rgba(236,231,219,.3)':'rgba(236,231,219,.13)';b.lineWidth=m?1.3:.8;b.beginPath();for(let i=0;i<D.E.length;i+=3)if(D.E[i+2]===m){b.moveTo(X(D.E[i]),Y(D.E[i]));b.lineTo(X(D.E[i+1]),Y(D.E[i+1]))}b.stroke()}
- rebuild();draw()}
-// streets already ridden today stay lit
-function stamp(T){h.beginPath();T[4].forEach((n,i)=>i?h.lineTo(X(n),Y(n)):h.moveTo(X(n),Y(n)));h.stroke()}
-function rebuild(){h.clearRect(0,0,W,H);h.lineJoin='round';h.strokeStyle='rgba(240,131,63,.13)';h.lineWidth=1.7;hidx=0;while(hidx<D.T.length&&D.T[hidx][2]<=t)stamp(D.T[hidx++])}
-function draw(){if(!W)return;const l=TX[L],hr=t/3600+8,day=Math.max(0,Math.min(1,(18.6-hr)/1.6));
- g.fillStyle=`rgb(${17+day*20},${18+day*23},${20+day*27})`;g.fillRect(0,0,W,H);g.drawImage(base,0,0,W,H);g.drawImage(heat,0,0,W,H);
- let n=0;g.lineCap=g.lineJoin='round';
- for(const T of D.T){if(T[1]>t||T[2]<t)continue;n++;const f=(t-T[1])/(T[2]-T[1]||1),p=at(T[4],T[5],f);g.strokeStyle=T[3]?OR:'rgba(240,131,63,.45)';g.lineWidth=2.6;g.beginPath();for(let i=0;i<p[2];i++)i?g.lineTo(X(T[4][i]),Y(T[4][i])):g.moveTo(X(T[4][i]),Y(T[4][i]));g.lineTo(p[0],p[1]);g.stroke();
-  if(T[3]){const e=T[4][T[4].length-1];g.strokeStyle=OR;g.lineWidth=1.5;g.beginPath();g.arc(X(e),Y(e),5+3*Math.sin(t/90),0,7);g.stroke()}
-  g.fillStyle='rgba(240,131,63,.22)';g.beginPath();g.arc(p[0],p[1],14,0,7);g.fill();g.fillStyle=OR;g.beginPath();g.arc(p[0],p[1],8.5,0,7);g.fill();g.fillStyle='#17120e';g.font='800 11px "Inter Tight",sans-serif';g.textAlign='center';g.fillText(T[0],p[0],p[1]+4)}
- if(mine){const m=mine,p=at(m.l,m.c,m.f);g.strokeStyle=BL;g.lineWidth=3;g.beginPath();for(let i=0;i<p[2];i++)i?g.lineTo(X(m.l[i]),Y(m.l[i])):g.moveTo(X(m.l[i]),Y(m.l[i]));g.lineTo(p[0],p[1]);g.stroke();g.beginPath();g.arc(X(m.d),Y(m.d),9,0,7);g.stroke();if(m.f<1){g.fillStyle=BL;g.beginPath();g.arc(p[0],p[1],8,0,7);g.fill()}}
- const x=X(0),y=Y(0);g.fillStyle=INK;g.fillRect(x-7,y-7,14,14);g.font='700 14px "Inter Tight",sans-serif';g.textAlign='left';g.lineWidth=5;g.strokeStyle='#141518';g.strokeText(l.dep,x+13,y+5);g.fillText(l.dep,x+13,y+5);
- let km=0;for(const T of D.T){if(T[1]>=t)continue;km+=T[5][T[5].length-1]*Math.min(1,(t-T[1])/(T[2]-T[1]||1))/1000}
- $('hclock').textContent=hm(t);$('hon').textContent=n+' '+l.on;$('hkm').textContent=Math.round(km)+' '+l.km;$('hr').value=t;$('hr').setAttribute('aria-valuetext',hm(t));dial();path()}
-function fit(c){const w=c.clientWidth,q=c.clientHeight;if(c.width!==Math.round(w*dp)||c.height!==Math.round(q*dp)){c.width=Math.round(w*dp);c.height=Math.round(q*dp)}const k=c.getContext('2d');k.setTransform(dp,0,0,dp,0,0);k.clearRect(0,0,w,q);return[k,w,q]}
-function dial(){const[k,w,q]=fit($('v0'));if(!w)return;const R=Math.min(w,q)/2-3,x=w/2,y=q/2,an=v=>v/24*Math.PI*2-Math.PI/2,now=(t/3600+8)%24;
- [[0,GR,.7],[1,TE,.45],[2,OR,.2]].forEach(([s,c,r])=>{const v=D.D[s],mx=Math.max(...v),r0=R*r;k.fillStyle=c;for(let i=0;i<48;i++){if(!v[i])continue;const p=(now*2-i+48)%48;k.globalAlpha=p<1?1:.55;k.beginPath();k.arc(x,y,r0+R*.22*v[i]/mx,an(i/2),an(i/2+.5));k.arc(x,y,r0,an(i/2+.5),an(i/2),true);k.fill()}});
- k.globalAlpha=1;k.strokeStyle=INK;k.lineWidth=2;k.beginPath();k.moveTo(x,y);k.lineTo(x+Math.cos(an(now))*R,y+Math.sin(an(now))*R);k.stroke();k.fillStyle=INK;k.beginPath();k.arc(x,y,3,0,7);k.fill()}
-// distance from the depot (up) against time (right) for courier 3
-function path(){const[k,w,q]=fit($('v1'));if(!w)return;const s0=28800,sx=s=>4+(s-s0)/(END-s0)*(w-8),sy=d=>q-6-d/2200*(q-14),dn=n=>Math.hypot(D.P[n*2],D.P[n*2+1]);
- k.lineJoin='round';for(const[al,lim]of[[.25,END],[1,t<s0?END:t]]){k.globalAlpha=t<s0&&al===1?.5:al;k.strokeStyle=OR;k.lineWidth=al===1?2:1.2;k.beginPath();let px=sx(s0),py=sy(0);k.moveTo(px,py);
-  for(const T of D.T){if(T[0]!==3||T[1]>lim)continue;const L0=T[4].length-1;for(let i=0;i<=L0;i+=Math.max(1,L0>>3)){const s=T[1]+(T[2]-T[1])*T[5][i]/(T[5][L0]||1);if(s>lim)break;k.lineTo(sx(s),sy(dn(T[4][i])))}if(T[2]<=lim)k.lineTo(sx(T[2]),sy(dn(T[4][L0])))}k.stroke()}
- k.globalAlpha=1;if(t>=s0){k.strokeStyle='rgba(236,231,219,.5)';k.lineWidth=1;k.beginPath();k.moveTo(sx(t),4);k.lineTo(sx(t),q-4);k.stroke()}}
-function tick(n){raf=0;if(!vis)return;const d=Math.min(60,n-last);last=n;if(run){t+=d*.5;if(t>=END){t=0;rebuild()}while(hidx<D.T.length&&D.T[hidx][2]<=t)stamp(D.T[hidx++])}
- if(mine&&mine.f<1){mine.f=Math.min(1,mine.f+d/(still?1:mine.ms));if(mine.f===1){say(TX[L].done.replace('{}',(mine.km*2).toLocaleString(L,{maximumFractionDigits:1})));setTimeout(m=>{if(mine===m){mine=null;draw()}},4000,mine)}}
- draw();loop()}
-function loop(){if(vis&&D&&!raf&&(run||(mine&&mine.f<1))){last=performance.now();raf=requestAnimationFrame(tick)}}
-function say(s){$('hmsg').textContent=s;$('hmsg').classList.add('on');clearTimeout(msgT);msgT=setTimeout(()=>$('hmsg').classList.remove('on'),5000)}
-function order(px,py){let d=-1,m=1e9;for(let i=1;i<A.length;i++){const q=Math.hypot(X(i)-px,Y(i)-py);if(q<m&&R0[i]<1e9){m=q;d=i}}if(d<0)return;const l=[d];while(l[0]!==0)l.unshift(PV[l[0]]);const c=prep(l),km=c[c.length-1]/1000,back=l.slice(0,-1).reverse(),a=l.concat(back);mine={d,l:a,c:prep(a),f:0,km,ms:1800+km*1500};say(TX[L].go);loop()}
-let R0,PV;
-function graph(){const n=D.P.length/2;A=Array.from({length:n},()=>[]);for(let i=0;i<D.E.length;i+=3){const a=D.E[i],e=D.E[i+1],w=Math.hypot(D.P[a*2]-D.P[e*2],D.P[a*2+1]-D.P[e*2+1]);A[a].push([e,w]);A[e].push([a,w])}
- // shortest distances from the depot, once
- R0=new Float64Array(n).fill(1e9);PV=new Int32Array(n);R0[0]=0;const q=[[0,0]],up=i=>{while(i){const p=i-1>>1;if(q[p][0]<=q[i][0])break;[q[p],q[i]]=[q[i],q[p]];i=p}};
- while(q.length){const[w,u]=q[0],e=q.pop();if(q.length){q[0]=e;let i=0;for(;;){let c=2*i+1;if(c>=q.length)break;if(c+1<q.length&&q[c+1][0]<q[c][0])c++;if(q[i][0]<=q[c][0])break;[q[i],q[c]]=[q[c],q[i]];i=c}}if(w>R0[u])continue;for(const[v,k]of A[u])if(w+k<R0[v]){R0[v]=w+k;PV[v]=u;q.push([w+k,v]);up(q.length-1)}}}
-function face(){const l=TX[L],c=l.c[ci%4];$('v2f').textContent=c[0];$('v2b').textContent=c[1]}
-setInterval(()=>{if(!vis||!run)return;const c=$('v2');if(c.classList.contains('on')){c.classList.remove('on');setTimeout(()=>{ci++;face()},350)}else c.classList.add('on')},2800);
-window.homeView={show(v){vis=v;if(v)requestAnimationFrame(()=>{size();loop()})},
- lang(l){L=l;const x=TX[l];$('hh').textContent=x.h;$('hp').textContent=x.p;$('hsrc').textContent=x.src;cv.setAttribute('aria-label',x.map);$('hr').setAttribute('aria-label',x.time);$('hplay').setAttribute('aria-label',run?x.pause:x.play);
-  x.t.forEach((v,i)=>{$('t'+i).querySelector('b').textContent=v[0];$('t'+i).querySelector('small').textContent=v[1]});$('v3').innerHTML=x.k.map((k,i)=>`<i style="--k:${i};background:${KC[i]}">${k}</i>`).join('');face();if(D&&vis)draw()}};
-const icon=()=>{$('hplay').innerHTML=run?'<svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>':'<svg viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></svg>';$('hplay').setAttribute('aria-label',run?TX[L].pause:TX[L].play)};icon();
-$('hplay').onclick=()=>{run=!run;icon();loop()};
-$('hr').oninput=e=>{t=+e.target.value;rebuild();draw()};
-cv.onclick=e=>{if(!D)return;const r=cv.getBoundingClientRect();order(e.clientX-r.left,e.clientY-r.top)};
-const hro=new ResizeObserver(()=>{if(vis)size()});hro.observe(cv);
-fetch('home/home.json').then(r=>r.json()).then(j=>{D=j;D.T.sort((a,e)=>a[2]-e[2]);for(const T of D.T)T.push(prep(T[4]));D.T.sort((a,e)=>a[2]-e[2]);graph();if(vis){size();loop()}}).catch(()=>{});
+const LOOP=12000,TAU=Math.PI*2,OR='#f0833f',BL='#7aa2ff',TE='#0b6f75',PU='#b9a5ee',CR='#ece7db',DK='#17181b',YE='#f0c15c',NV='#1f2c5c';
+const home=document.getElementById('home'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,cl=x=>Math.max(0,Math.min(1,x)),fr=x=>x-Math.floor(x);
+const dot=(g,x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.arc(x,y,Math.max(0,r),0,TAU);g.fill()},rr=(g,x,y,w,h,r,c)=>{g.fillStyle=c;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+// first f of a polyline's length; returns the point reached
+function part(g,P,f0,f1){let T=0;const S=[];for(let i=1;i<P.length;i++){const d=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);S.push(d);T+=d}const at=d=>{let i=0;while(i<S.length-1&&d>S[i])d-=S[i++];const u=S[i]?d/S[i]:0;return[P[i][0]+(P[i+1][0]-P[i][0])*u,P[i][1]+(P[i+1][1]-P[i][1])*u,i]};
+ const a=at(f0*T),b=at(f1*T);g.beginPath();g.moveTo(a[0],a[1]);for(let i=a[2]+1;i<=b[2];i++)g.lineTo(P[i][0],P[i][1]);g.lineTo(b[0],b[1]);g.stroke();return b}
+const V={
+// one depot, many doors: paths leave the centre, a door lights up, the path is pulled back
+depot(g,w,h,p){const n=9,s=Math.min(w,h)/(n+.6),cx=w/2,cy=h/2,nx=Math.ceil(w/s/2),ny=Math.ceil(h/s/2);for(let i=-nx;i<=nx;i++)for(let j=-ny;j<=ny;j++)dot(g,cx+i*s,cy+j*s,s*.055,'#17181b88');
+ const R=[[[0,-2],[3,-2],[3,-3]],[[-2,0],[-2,3],[-4,3]],[[0,3],[2,3],[2,4]],[[-1,0],[-1,-3],[-3,-3]],[[2,0],[2,1],[4,1]],[[0,1],[-1,1],[-1,4]],[[1,0],[1,-4]],[[-3,0],[-3,-1],[-4,-1]]];
+ g.lineCap=g.lineJoin='round';g.lineWidth=s*.17;R.forEach((r,i)=>{const q=fr(p*2-i/8);if(q>.62)return;const P=[[0,0],...r].map(a=>[cx+a[0]*s,cy+a[1]*s]),e=P[P.length-1],o=ez(cl(q/.24)),b=ez(cl((q-.36)/.26)),k=Math.sin(cl((q-.2)/.34)*Math.PI);
+  dot(g,e[0],e[1],s*.52*k,CR);g.strokeStyle=DK;if(o-b>.005){const t=part(g,P,0,b?1-b:o);dot(g,t[0],t[1],s*.2,DK)}});
+ const z=s*(.62+.05*Math.sin(p*TAU*8));rr(g,cx-z/2,cy-z/2,z,z,s*.1,CR)},
+// three rhythms on one clock, never in step
+dial(g,w,h,p){const x=w/2,y=h/2,R=Math.min(w,h)*.4;g.lineCap='round';[[1,NV,0,.62],[.68,TE,-.16,.46],[.36,OR,-.36,.34]].forEach(([r,c,o,l],i)=>{const a=(p+o)*TAU,q=(l+.1*Math.sin(p*TAU*2+i*2))*TAU;g.lineWidth=R*.21;g.strokeStyle='#17181b14';g.beginPath();g.arc(x,y,R*r,0,TAU);g.stroke();g.strokeStyle=c;g.beginPath();g.arc(x,y,R*r,a-q,a);g.stroke()});dot(g,x,y,R*.07,DK)},
+// staying home rises straight; the courier zigzags; they meet once
+meet(g,w,h,p){const m=h*.1,N=9,cx=w*.5,P=[],a=Math.min(w*.32,h*.34);for(let i=0;i<=N;i++)P.push([cx-a*.75+(i===5?a*.75:(i%2?1:-1)*a*(.35+.12*(i%3))-a*.1),h-m-(h-2*m)*i/N]);const S=[[cx,h-m],[cx,m]],f=ez(cl(p/.6)),b=ez(cl((p-.72)/.26));g.lineCap=g.lineJoin='round';
+ g.lineWidth=Math.min(w,h)*.028;g.strokeStyle=CR;if(f>b)part(g,S,b,f);g.strokeStyle=OR;if(f>b){const t=part(g,P,b,f);dot(g,t[0],t[1],g.lineWidth*1.25,OR)}
+ const k=cl((p-.36)/.2),o=1-cl((p-.7)/.1);if(k>0&&o>0){const[x,y]=P[5];g.lineWidth*=.6;g.globalAlpha=o;g.strokeStyle=CR;g.beginPath();g.arc(x,y,a*.32*ez(k),0,TAU);g.stroke();dot(g,x,y,a*.1*ez(k),CR);g.globalAlpha=1}},
+// a belief is struck out and turned over
+card(g,w,h,p){const q=fr(p*2),H=Math.min(h*.72,w*1.02),W=H*.7,t=ez(cl((q-.34)/.16))+ez(cl((q-.84)/.16)),c=Math.cos(t*Math.PI),back=c<0;g.save();g.translate(w/2,h/2);g.rotate(-.1+.05*Math.sin(p*TAU));g.scale(Math.max(.02,Math.abs(c)),1);rr(g,-W/2,-H/2,W,H,W*.1,back?DK:CR);
+ if(back){const s=1+.06*Math.sin(p*TAU*4);dot(g,0,0,W*.26*s,OR);dot(g,W*.12,-W*.1,W*.17*s,YE)}else{g.fillStyle=BL;g.beginPath();g.ellipse(0,0,W*.34,H*.39,-.42,0,TAU);g.fill();const f=ez(cl((q-.08)/.18));g.strokeStyle=DK;g.lineCap='round';g.lineWidth=W*.055;if(f>0&&q<.5){g.beginPath();g.moveTo(-W*.3,0);g.lineTo(-W*.3+W*.6*f,0);g.stroke()}}g.restore()},
+// windows go dark, one light keeps moving
+sleep(g,w,h,p){const nx=5,ny=Math.max(4,Math.round(5*h/w)),s=Math.min(w/(nx+1),h/(ny+1)),x0=(w-s*(nx-1))/2,y0=(h-s*(ny-1))/2;for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const d=((i*7+j*11)%13)/13*.3,o=ez(cl((p-.08-d)/.07))-ez(cl((p-.6-d)/.07)),z=s*.5;g.globalAlpha=1-.87*o;rr(g,x0+i*s-z/2,y0+j*s-z/2,z,z,z*.14,CR);g.globalAlpha=1}
+ const P=[];for(let j=0;j<=ny;j++){const y=y0+(j-.5)*s;P.push(...(j%2?[[x0+(nx-.5)*s,y],[x0-.5*s,y]]:[[x0-.5*s,y],[x0+(nx-.5)*s,y]]))}g.strokeStyle=OR;g.lineCap=g.lineJoin='round';g.lineWidth=s*.12;const f=p<.5?ez(p*2):1-ez(p*2-1),t=part(g,P,Math.max(0,f-.07),Math.min(1,f+.0001));dot(g,t[0],t[1],s*.17,OR)},
+// the city's day and the courier's day: the same wave, late
+wave(g,w,h,p){const f=(o,a,y)=>{g.beginPath();g.moveTo(0,h);for(let x=0;x<=w+4;x+=4)g.lineTo(x,y-a*Math.pow(.5+.5*Math.sin((x/w*1.5-p*2+o)*TAU),1.6));g.lineTo(w+4,h);g.fill()};const X=w*.5,v=(o,a,y)=>y-a*Math.pow(.5+.5*Math.sin((.75-p*2+o)*TAU),1.6);g.fillStyle=CR;f(0,h*.5,h*.82);dot(g,X,v(0,h*.5,h*.82),h*.045,DK);g.fillStyle=OR;f(-.3,h*.42,h*.94);dot(g,X,v(-.3,h*.42,h*.94),h*.045,YE)},
+// work and stopping: the pauses between the bars open and close
+pause(g,w,h,p){const n=11,q=w/n;for(let i=0;i<n;i++){const s=.5+.5*Math.sin(p*TAU*2+i*1.9),u=.16+.66*s,H=h*(.34+.36*(.5+.5*Math.sin(p*TAU+i*.7)));rr(g,i*q+q*(1-u)/2,h/2-H/2,q*u,H,Math.min(q*u/2,6),i===5?OR:DK)}}};
+const C=[...home.querySelectorAll('canvas')].map(c=>({c,g:c.getContext('2d'),f:V[c.dataset.v]}));let vis=false,raf=0,t0=performance.now();
+function draw(p){const d=Math.min(2,devicePixelRatio||1);for(const {c,g,f} of C){const w=c.clientWidth,h=c.clientHeight;if(!w)continue;const W=Math.round(w*d),H=Math.round(h*d);if(c.width!==W||c.height!==H){c.width=W;c.height=H}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);f(g,w,h,p)}}
+function tick(n){raf=0;if(!vis)return;draw(fr((n-t0)/LOOP));raf=requestAnimationFrame(tick)}
+window.homeView={show(v){vis=v;if(!v){cancelAnimationFrame(raf);raf=0}else if(still)requestAnimationFrame(()=>draw(.3));else if(!raf)raf=requestAnimationFrame(tick)},
+ lang(l){document.getElementById('hh').textContent=l==='tr'?'Kenti yeniden öğrenmek':'Relearning the city';document.getElementById('hp').textContent=l==='tr'?'Kentin ritmini kim tutar?':"Who keeps the city's rhythm?"}};
+if(still)addEventListener('resize',()=>vis&&draw(.3));
 }

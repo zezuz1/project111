@@ -42,7 +42,7 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heig
 </style>
 <header id="bar"><div class="in top"><h1 data-t="title">Ters saat oyunu</h1><button id="lang">English</button><nav id="tabs"><a href="#game" data-t="n0">Oyun</a><a href="#deck" data-t="n3">Tüm kartlar</a><a href="#hands" data-t="n2">Eller</a><a href="#rules" data-t="n4">Kurallar</a></nav></div></header>
 <section id="game" class="band" data-tab="game"><div class="in">
- <p class="big" data-t="big">Kenti kimin gözünden okuyorsun?</p><p data-t="lead">Aktörünü seç, dört kartı çevir; ritim analizi senin seçtiğin koşullarla yeniden çizilsin.</p>
+ <p class="big" data-t="big">Kenti kimin gözünden okuyorsun?</p><p data-t="lead">Aktör sonucu değiştirmez, bakışı değiştirir: önce kenti onun gözünden oku, sonra kartları aç ve aslında ne olduğunu gör.</p>
  <div class="actors" id="actors"></div><p id="old"></p>
  <div class="hand" id="hand"></div>
  <div class="acts"><button class="main" id="flip"></button><button id="deal" data-t="deal">Yeni el dağıt</button></div>
@@ -99,7 +99,7 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#
 const TX={
 title:["Ters saat oyunu","Reverse Hours game"],n0:["Oyun","Game"],n2:["Eller","Hands"],n3:["Tüm kartlar","All cards"],n4:["Kurallar","Rules"],
 big:["Kenti kimin gözünden okuyorsun?","Through whose eyes do you read the city?"],
-lead:["Aktörünü seç, dört kartı çevir; ritim analizi senin seçtiğin koşullarla yeniden çizilsin.","Pick an actor and flip the four cards; the rhythm analysis is redrawn under the conditions you chose."],
+lead:["Aktör sonucu değiştirmez, bakışı değiştirir: önce kenti onun gözünden oku, sonra kartları aç ve aslında ne olduğunu gör.","The actor does not change the result, only the view: first read the city through their eyes, then open the cards and see what is really there."],
 deal:["Yeni el dağıt","Deal a new hand"],play:["Günü oynat","Play the day"],save:["Bu eli kaydet","Save this hand"],hh:["Oynanan eller","Hands played"],copy:["Elleri metin olarak kopyala","Copy hands as text"],
 abc:["A: 20 kartlık renkli deste · B: 16 kartlık koyu deste · C: oyun için yazılan yeni kartlar","A: 20-card colour deck · B: 16-card dark deck · C: new cards written for the game"],dh:["Deste: 60 kart, her başlıktan 15","The deck: 60 cards, 15 per heading"],
 ruh:["Nasıl oynanır?","How to play"],rdh:["Veri ve sınırlar","Data and limits"]};

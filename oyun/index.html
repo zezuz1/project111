@@ -132,7 +132,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 <section id="rules" class="band" data-tab="rules" hidden><div class="in g"><div><h2 data-t="ruh">Nasıl oynanır?</h2><ol id="r1"></ol><div class="acts" id="rb"><button class="main" data-t="begin">Oyuna geç</button></div></div><div><h2 data-t="rdh">Veri ve sınırlar</h2><ul id="r2"></ul></div></div></section>
 
 <script src="cards.js?v=3"></script>
-<script src="tepki.js?v=4"></script>
+<script src="tepki.js?v=5"></script>
 <script>
 {
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -357,8 +357,8 @@ shopkeeper:me+p('M-16 34V17h32v17z')+l('M-16 17L-9 7M16 17L9 7M-7 24h14v6h-14z')
 family:g('translate(-20 4) scale(.88)',me)+g('translate(20 7) scale(.8)',c(0,-36,6)+me+l('M-15.5-21Q2-20 7-31.5Q9-23 15.5-21'))+p('M-15 34c0-18 30-18 30 0z')+c(0,11,9),
 planner:me+l('M-11.5-17a5 5 0 1 0 10 0a5 5 0 1 0-10 0M1.5-17a5 5 0 1 0 10 0a5 5 0 1 0-10 0M-1.5-17h3')+p('M-23 11l15 4 16-4 15 4v19l-15-4-16 4-15-4z')+l('M-8 15v19M8 11v19'),
 night:me+p('M-17-19C-17-41 17-41 17-19z')+l('M-14 8L-7 34M14 8L7 34M-31 25h21M31 25h-21')+p('M37-40a10 10 0 1 0 10 14a9 9 0 0 1-10-14z')}})();
-// one colour per actor, stronger than the four pale theme colours so the two are not mixed up
-const HUE={mayor:'#f5b81f',courier:'#ff6b3d',resident:'#4fc46a',governor:'#4c8dff',platform:'#e35ad6',shopkeeper:'#c3dc3f',family:'#ff8fb1',planner:'#22c7d9',night:'#9d7dff'};
+// one colour per actor, soft but deeper than the four pale theme colours so the two are not mixed up
+const HUE={mayor:'#d8bd76',courier:'#db9879',resident:'#8fbc8f',governor:'#7fa3d4',platform:'#c48fc0',shopkeeper:'#b7bf7c',family:'#e2a6ba',planner:'#74b4ba',night:'#a698d8'};
 const an=a=>`<span class="an" style="--a:${HUE[a]}">${esc(ACTORS[a].n[lg])}</span>`;
 let SENT=[];
 // one seat per actor: everyone who played it sits together; c counts how many of its players picked a word

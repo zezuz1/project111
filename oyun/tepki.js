@@ -110,7 +110,7 @@ night:["Dost canlısı","Friendly","Pazar tarifesinde otobüs yarıya iniyor, be
 };
 // What each actor says at the coalition table: what it wants, accepts or refuses. SAY[topic][actor] = [TR, EN]
 // SEAT sends a few words to the topic that fits their sentence on the table better than TOPIC does
-const SEAT={L2:'count',L8:'near',L9:'rest',L5:'near',L13:'promise',S5:'ride',S9:'rest',S10:'near',T3:'night',T8:'street',T9:'promise',T11:'night',T12:'night',M6:'count',M11:'rest',M12:'night'};
+const SEAT={L2:'count',L8:'near',L9:'rest',L5:'count',L13:'promise',S5:'ride',S9:'rest',S10:'near',T3:'night',T8:'street',T9:'promise',T11:'night',T12:'night',M6:'count',M11:'rest',M12:'night'};
 const SAY={
 rest:{
 mayor:["Bunu meclis kararlarına ölçüt olarak koyarım. Veriyi platformlarla birlikte toplamak isterim.","I will make this a criterion in council decisions. I want to gather the data together with the platforms."],

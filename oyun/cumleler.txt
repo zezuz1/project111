@@ -2,7 +2,7 @@ L0|L7,L1,M11|Dinlenme süresi, ulaşım ve konut gibi plan kararlarında bir öl
 L1|T1,L0,L5|Bir meydanla ilgili karar, orada çalışanların günü incelenmeden alınmamalı.|No decision about a square should be made before studying the day of those who work there.
 L2|S5,S0,S10|Kent planı kurye ve temizlik işçisi gibi sokakta çalışanları da hesaba katmalı.|City plans should also count people who work on the street, such as couriers and cleaners.
 L3|S1,M1,L2|Ulaşım planı kuryenin boş dönüş yolunu da hesaba katmalı, yalnızca teslimatı değil.|The transport plan should count the courier’s empty ride back, not only the delivery.
-L5|T3,L8|Belediye yatırımı önce en az hizmet alan mahalleye yapmalı, merkez beklese bile.|The city should invest first in the least served neighbourhood, even if the centre has to wait.
+L5|L2,S4,M4|Belediye yatırım kararlarını verirken kent kullanıcılarının bütününü dikkate almalı. Mekân ve kullanıcı bu süreçte beraber çalışmalı.|When deciding on investment, the city should consider all its users. Space and user should work together in this process.
 L7|S3,L0,L1,M11|Depo izni, kuryelerin nerede ve ne kadar beklediği incelenmeden verilmemeli.|No depot should get a permit before checking where and how long its couriers wait.
 L7|L5,L2,M13|Kuryelerin bekleme süresi kent verisi sayılmalı ve plan kararlarında kullanılmalı.|The time couriers spend waiting should count as city data and be used in planning decisions.
 L8|S1,T0|Erişim planı düz mesafeyi değil, yokuşu çıkanın harcadığı emeği ölçmeli.|Access plans should measure the effort of climbing the hill, not the straight-line distance.

@@ -6,7 +6,7 @@ L5|L2,S4,M4|Belediye yatırım kararlarını verirken kent kullanıcılarının 
 L7|S3,L0,L1,M11|Depo konumunun izni, kurye rotaları dikkate alınarak verilmeli.|Permits for depot locations should be given with the couriers’ routes in mind.
 L7|L5,L2,M13|Kuryelerin bekleme süresi kent verisi sayılmalı ve plan kararlarında kullanılmalı.|The time couriers spend waiting should count as city data and be used in planning decisions.
 L8|S1,T0|Erişim planı düz mesafeyi değil, topografik birimleri ve mevsimleri de dahil ederek harcanan emeği ölçmeli.|Access plans should measure the effort spent, including terrain and seasons, not the straight-line distance.
-L9|T8,L1|Platformlar kuryelerin çalışma ve dinlenme sürelerini belediyeye bildirmek zorunda olmalı.|Platforms should have to report couriers’ working and resting hours to the city.
+L9|T8,L1|Platformlar kuryelerin çalışma ve dinlenme sürelerini ilgili kurum ve kuruluşlara bildirmek zorunda olmalı.|Platforms should have to report couriers’ working and resting hours to the relevant institutions and organisations.
 L13|L1,S1,S6|Teslimat motorları için ayrı şerit açılmalı, arabalara kalan yol daralsa bile.|Delivery motorbikes should have their own lane, even if there is less road for cars.
 T0|S4,T3,T6,M9,T14|Gece yarısından sonra konut sokakları motorlu teslimata kapanmalı, ana caddeler açık kalmalı.|After midnight, motorbike deliveries should use only main roads, not residential streets.
 T1|M9,T4,T3|Belediye otobüs saatlerini yalnızca sabah ve akşama göre değil, gece çalışana göre de ayarlamalı.|The city should plan bus hours for night workers too, not only for the morning and evening.

@@ -472,7 +472,7 @@ function buildUC(){
 }
 ucf.onclick=()=>{const all=ucAll();for(const b of pcs)if((b.getAttribute('aria-pressed')==='true')===all)b.click()};
 function applyLang(){
-  const t=T[lang];document.documentElement.lang=lang;document.title=t.title;
+  const t=T[lang];document.documentElement.lang=lang;document.title=t.title;document.querySelector('.lang').setAttribute('aria-label',lang==='tr'?'Dil':'Language');
   $('h1').textContent=t.h1;$('intro').textContent=t.intro;
   const tl=(id,x)=>{$(id).querySelector('span').textContent=x};tl('tab-home',t.home);tl('tab-map',t.tabMap);tl('tab-video',t.tabVideo);tl('tab-game',t.tabGame);homeView.lang(lang);$('gframe').title=t.gameT;if($('gframe').src)$('gframe').contentWindow.postMessage({lang},location.origin);$('tablist').setAttribute('aria-label',t.tabs);$('uclead').textContent=t.uclead;$('ucs1').textContent=t.ucs1;$('ucs2').textContent=t.ucs2;buildUC();$('vplayer').setAttribute('aria-label',t.tabVideo);
   $('key').innerHTML='<span><i style="border-top:3px dotted var(--blue)"></i></span><span><i style="border-top:1.5px solid var(--ink);opacity:.5"></i></span><span></span>';

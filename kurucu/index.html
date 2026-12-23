@@ -22,11 +22,14 @@ function draw(){
  const a=sel?hit(sel):R;$('all').hidden=!sel;$('cnt').textContent=sel?`“${nm(sel)}” ile bağlantılı ${a.length} cümle.`:`${R.length} cümle. Bir kelimeye dokununca yalnızca onunla bağlantılı cümleler kalır; yanındaki sayı kaç cümleyle bağlantılı olduğunu gösterir.`;
  $('list').innerHTML=Object.keys(H).map(h=>{const b=a.filter(r=>r.id[0]===h);return b.length?`<section class="${h}"><h2>${H[h]}</h2>${b.map(r=>`<div class="r"><div class="k">${nm(r.id)}</div><p class="s">${esc(r.t)}</p><div class="ch">${r.to.map(x=>chip(x)).join('')}</div></div>`).join('')}</section>`:''}).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){const inList=$('list').contains(b);sel=sel===b.dataset.w?'':b.dataset.w;draw();if(inList)$('st').scrollIntoView({block:'start'});else document.querySelector(`#fil [data-w="${b.dataset.w}"]`).focus()}else if(e.target.id==='all'){sel='';draw()}});
+// open to everyone for now, from the public list; set PANEL to false to require the founder link again
+const PANEL=true,rows=t=>t.trim().split('\n').map(l=>{const [id,to,s]=l.trim().split('|');return{id,to:to.split(',').filter(Boolean),t:s}});
 async function open_(){const k=location.hash.slice(1);R=[];sel='';$('app').hidden=true;$('msg').hidden=false;
+ if(!k&&PANEL){try{const q=await fetch('../oyun/cumleler.txt?v='+Date.now());if(!q.ok)throw 0;R=rows(await q.text());draw();$('msg').hidden=true;$('app').hidden=false}catch{$('msg').textContent='Cümleler yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'}return}
  if(!/^[0-9a-f]{32}$/.test(k))return $('msg').textContent='Bu sayfa yalnızca kurucu linkiyle açılır.';
  let raw;try{const q=await fetch('veri.txt?v='+Date.now());if(!q.ok)throw 0;raw=(await q.text()).trim().split('.')}catch{return $('msg').textContent='Cümleler yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'}
  try{const key=await crypto.subtle.importKey('raw',hex(k),'AES-CBC',false,['decrypt']),b=Uint8Array.from(atob(raw[1]),c=>c.charCodeAt());
  const t=new TextDecoder('utf-8',{fatal:true}).decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:hex(raw[0])},key,b));
- R=t.trim().split('\n').map(l=>{const [id,to,s]=l.trim().split('|');return{id,to:to.split(','),t:s}});localStorage.setItem('to-founder',k);if(!EM){sessionStorage.setItem('to-open','1');return location.replace('../#game')}draw();$('msg').hidden=true;$('app').hidden=false}catch{if(localStorage.getItem('to-founder')===k)localStorage.removeItem('to-founder');$('msg').textContent='Link eksik ya da yanlış. Kurucu linkini baştan sona kopyaladığından emin ol.'}}
+ R=rows(t);localStorage.setItem('to-founder',k);if(!EM){sessionStorage.setItem('to-open','1');return location.replace('../#game')}draw();$('msg').hidden=true;$('app').hidden=false}catch{if(localStorage.getItem('to-founder')===k)localStorage.removeItem('to-founder');$('msg').textContent='Link eksik ya da yanlış. Kurucu linkini baştan sona kopyaladığından emin ol.'}}
 addEventListener('hashchange',open_);open_();
 </script></body></html>

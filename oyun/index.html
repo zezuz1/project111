@@ -331,7 +331,8 @@ const load=h=>({id:h.id,k:h.k,d:h.d,a:h.a,c:h.c.map(i=>CARDS[i].src),w:okw(h.w),
 // hands of everyone, newest first; this browser's own copy wins over the one in the table
 const pool=()=>{if(!far.length)return hands;const ids=new Set([...hands,...gone].map(h=>h.id)),own=new Set(hands.filter(h=>!h.id).map(same));return [...hands,...far.filter(h=>!ids.has(h.id)&&!own.has(same(h)))].sort((a,b)=>(b.d||0)-(a.d||0))};
 // founder: a browser that opened the founder link. The table checks the key itself; here it only decides what is shown.
-const boss=()=>localStorage.getItem('to-founder')||'';let err='',me=null,cutoff=0,saved=0;
+// The founder link opens the site with ?kurucu; without it (the players' link) nothing of the founder is shown, even in a founder's browser.
+const FND=new URLSearchParams(location.search).has('kurucu'),boss=()=>FND&&localStorage.getItem('to-founder')||'';let err='',me=null,cutoff=0,saved=0;
 const post=async o=>{const r=await fetch(SHEET,{method:'POST',keepalive:true,body:JSON.stringify(o)});return (await r.json()).ok===true};
 // sends what changed since the last successful send; anything that fails stays queued for next time
 async function sync(){if(!SHEET)return;if(busy){again=1;return}busy=1;let ok=true;try{for(const x of [...gone])if(await post({id:x.id,k:x.k,sil:1,kur:boss()})){gone=gone.filter(y=>y!==x);far=far.filter(h=>h.id!==x.id);put('to-gone',JSON.stringify(gone))}else ok=false;
@@ -510,7 +511,7 @@ $('copy').onclick=async()=>{const t=hands.map(h=>(h.p?h.p+' · ':'')+ACTORS[h.a]
 $('lang').onclick=()=>{lg=1-lg;put('to-lang',lg);full()};
 let fsec='hands';document.querySelectorAll('[data-fs]').forEach(b=>b.onclick=()=>{fsec=b.dataset.fs;show()});
 // the Compare tab is switched off for now; set CMP to true to bring it back
-// the Founder tab shows only in browsers that opened the founder link; set PANEL to true to open it to everyone, read only
+// the Founder tab shows only on the address the founder link leads to; set PANEL to true to open it to everyone, read only
 const PANEL=false;
 const CMP=false;$('ct').hidden=!CMP;
 // after a hand is saved: what the other eight actors feel, think and live through because of its cards and words
@@ -523,7 +524,7 @@ function drawRx(){if(!rx)return;const l=answers(rx),n=an(rx.a);$('rxh').textCont
  $('rv').innerHTML=l.map((x,i)=>`<article class="ax" style="--a:${HUE[x.a]};animation-delay:${i*.12}s"><div class="bb"><b>${x.r[lg]}</b><p>${x.r[2+lg]}</p><small>${x.by[0]}${esc(x.by[1])}</small></div><svg viewBox="-64 -47 128 84" aria-hidden="true">${FIG[x.a]}</svg><strong class="an">${ACTORS[x.a].n[lg]}</strong></article>`).join('');
  $('rgo').textContent=L(['Koalisyon masasına geç','Go to the coalition table']);$('rnew').textContent=L(['Yeni oyun','New game'])}
 $('rgo').onclick=()=>go('coalition');$('rnew').onclick=()=>go('game');
-const show=()=>{const fk=localStorage.getItem('to-founder');$('ft').hidden=!fk&&!PANEL;const t=['game','deck',...(CMP?['compare']:[]),'coalition','rules',...(rx?['react']:[]),...(fk||PANEL?['founder']:[])].find(x=>'#'+x===location.hash)||'rules';document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!==t);document.querySelectorAll('#tabs a').forEach(a=>{a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(t==='founder'){$('hands').hidden=fsec!=='hands';$('founder').hidden=fsec!=='founder';document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===fsec))}if(t==='game'){$('begin').hidden=!!me;$('game').hidden=$('rhythm').hidden=!me}scrollTo(0,0);if(t==='founder'&&fsec==='hands'){drawLive();watch()}if(t==='compare'||t==='coalition'||t==='founder')pull();sayA=null;if($('sayb'))$('sayb').remove();if(t==='coalition')sentences();if(t==='react')drawRx();if(t==='founder'&&fsec==='founder'&&!$('ff').src)$('ff').src='../kurucu/?embed&v=4&lang='+L(['tr','en'])+(fk?'#'+fk:'')};
+const show=()=>{const fk=boss();$('ft').hidden=!fk&&!PANEL;const t=['game','deck',...(CMP?['compare']:[]),'coalition','rules',...(rx?['react']:[]),...(fk||PANEL?['founder']:[])].find(x=>'#'+x===location.hash)||'rules';document.querySelectorAll('[data-tab]').forEach(e=>e.hidden=e.dataset.tab!==t);document.querySelectorAll('#tabs a').forEach(a=>{a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});if(t==='founder'){$('hands').hidden=fsec!=='hands';$('founder').hidden=fsec!=='founder';document.querySelectorAll('[data-fs]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.fs===fsec))}if(t==='game'){$('begin').hidden=!!me;$('game').hidden=$('rhythm').hidden=!me}scrollTo(0,0);if(t==='founder'&&fsec==='hands'){drawLive();watch()}if(t==='compare'||t==='coalition'||t==='founder')pull();sayA=null;if($('sayb'))$('sayb').remove();if(t==='coalition')sentences();if(t==='react')drawRx();if(t==='founder'&&fsec==='founder'&&!$('ff').src)$('ff').src='../kurucu/?embed&v=5&lang='+L(['tr','en'])+(fk?'#'+fk:'')};
 const go=t=>{if(location.hash==='#'+t)show();else location.hash=t};addEventListener('hashchange',show);if(sessionStorage.getItem('to-open')){sessionStorage.removeItem('to-open');history.replaceState(null,'','#founder')}
 try{const j=JSON.parse(sessionStorage.getItem('to-play'));if(j&&j.me&&Object.hasOwn(ACTORS,j.S.a)){me=j.me;S=j.S;$('note').value=j.n||'';}}catch(e){}
 if(!me)draw();show();

@@ -144,11 +144,11 @@ planner:["Her sokağa aynı kural olmaz. Konut sokağında sessizlik, ana cadded
 night:["Gece açık park, kütüphane ve otobüs istiyorum. Ben de bu kentin kullanıcısıyım.","I want parks, libraries and buses open at night. I use this city too."]},
 clock:{
 mayor:["Bütün kente tek bir saat düzeni kurmak kolayıma geliyor. Yine de iki ayrı tarife deneyebilirim.","One timetable for the whole city is easier for me. Still, I could try two."],
-courier:["Yolu saatlere bölecekseniz benim yoğun saatimi de yazın: öğlen ve akşam.","If you divide the road by hours, include my busy hours: noon and evening."],
+courier:["Kentin saatleri konuşulurken benim yoğun saatim de yazılsın: öğlen ve akşam.","When you talk about the city's hours, write down my busy hours too: noon and evening."],
 resident:["Teslimatın belli saatleri olsun. Ben de siparişimi ona göre veririm.","Let deliveries have fixed hours. I will order around them."],
 governor:["Saat kuralı koyarsak uygulayacak ekip de gerekir. Kâğıt üstünde kalmasın.","If we set hours, we need a team to enforce them. It should not stay on paper."],
 platform:["Belediyenin koyduğu saate uyarım, ama bütün kentte aynı olsun. Sokak sokak değişen kuralı yönetemem.","I will follow the city's hours, but make them the same everywhere. I can't manage rules that change by street."],
-shopkeeper:["Mal bana sabah erken geliyor. Sokak o saatte kapanırsa dükkânı açamam.","My goods arrive early in the morning. If the street is closed then, I can't open."],
+shopkeeper:["Mal bana sabah erken geliyor. Saatler belirlenirken dükkânın saati de hesaba katılsın.","My goods arrive early in the morning. When you set the hours, count the shop's hours too."],
 family:["Okul çıkış saatinde sokağımızda araç olmasın. Gerisini konuşuruz.","No vehicles on our street when school ends. We can discuss the rest."],
 planner:["Her sokak için bir saat tablosu çizebilirim. Kararı ise birlikte verelim.","I can draw a timetable for every street. But let's decide together."],
 night:["Ortak saat derken yine gündüzü kastetmeyin. Akşam sekiz benim sabahım.","When you say shared clock, don't mean the daytime again. Eight in the evening is my morning."]},

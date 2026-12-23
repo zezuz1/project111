@@ -4,29 +4,29 @@
 <meta name="claude:search" content="A card game for reading a city through its couriers. The player picks one of nine actors, such as a mayor, courier, shopkeeper or urban planner, draws one card each from Labor, Time, Space and Method, flips them from Unlearn to Relearn, and watches a rhythm analysis chart and street map of Akat, Istanbul change. A second tab shows all 60 cards, in Turkish and English.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;0,900;1,900&display=swap">
 <style>
-:root{color-scheme:light;--bg:#f8f9f6;--ink:#1b2220;--mut:#55625c;--line:#d3d9d3;--soft:#eceee9;--blue:#c04d16;--city:#6a746f;--ppl:#0b7f86;--kur:#c9531a;--kur2:#f0bd9c}
+:root{color-scheme:dark;--bg:#111214;--ink:#ece7db;--mut:#a3a199;--line:#36383d;--soft:#17181b;--up:#26282c;--on:#17120e;--blue:#f0833f;--city:#8d95a5;--ppl:#4fc3c0;--kur:#f0833f;--kur2:#84492a}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,'SF Pro Text',Inter,'Helvetica Neue',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .band{padding:clamp(24px,4vw,52px) max(4vw,16px)}.in{max-width:1240px;margin:0 auto}
 h1,h2{font-weight:700;letter-spacing:-.025em;line-height:1.08;margin:0}h1{font-size:21px}h2{font-size:clamp(28px,4vw,42px);margin-bottom:10px}h3{font-size:17px;margin:0 0 6px}p{margin:0 0 10px;max-width:70ch}
 button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:22px;border:0;padding:0 18px;font-weight:600;transition:background .2s}
-:focus-visible{outline:3px solid #1d63c466;outline-offset:2px}
+:focus-visible{outline:3px solid #7aa2ff;outline-offset:2px}
 .L{--c:#f3c9ae;--d:#a3400f}.T{--c:#b9d0ef;--d:#1a55a8}.S{--c:#b2dada;--d:#0a666c}.M{--c:#cfc4ec;--d:#5a3aa8}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style></head><body>
 
 <style>
-#game{background:var(--soft)}#hands,#deck,#rules{min-height:70vh}.big{font-weight:700;letter-spacing:-.025em;font-size:clamp(30px,5vw,52px);line-height:1.06;max-width:18em;margin:0 0 10px}
-#bar{position:sticky;top:0;z-index:5;background:#f8f9f6d9;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:8px max(4vw,16px);border-bottom:1px solid #0000001a}.top{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
-#lang{background:none;color:var(--blue);margin-left:auto;padding:0 4px}#tabs{display:flex;background:#7878801f;border-radius:12px;padding:3px;overflow-x:auto}#tabs a{flex:1 0 auto;text-align:center;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:9px 16px;border-radius:9px}#tabs a[aria-current]{background:#fff;font-weight:600;box-shadow:0 3px 8px #0000001f,0 1px 1px #0000000a}
+#game{background:var(--soft)}#hands,#deck,#rules{min-height:calc(100vh - 62px)}.big{font-weight:700;letter-spacing:-.025em;font-size:clamp(30px,5vw,52px);line-height:1.06;max-width:18em;margin:0 0 10px}
+#bar{position:sticky;top:0;z-index:5;background:#111214d9;-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);padding:8px max(4vw,16px);border-bottom:1px solid var(--line)}.top{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center}
+#lang{background:none;color:var(--blue);margin-left:auto;padding:0 4px}#tabs{display:flex;background:#7878801f;border-radius:12px;padding:3px;overflow-x:auto}#tabs a{flex:1 0 auto;text-align:center;color:var(--ink);text-decoration:none;font-weight:500;font-size:15px;padding:9px 16px;border-radius:9px}#tabs a[aria-current]{background:#3a3d43;font-weight:600;box-shadow:0 3px 8px #0000001f,0 1px 1px #0000000a}
 @media(min-width:761px){#tabs{order:1;margin:0 auto}#lang{order:2;margin:0}}@media(max-width:760px){#tabs{width:100%}#tabs a{padding:9px 8px}}
 .emb h1,.emb #lang{display:none}
 [hidden]{display:none!important}
-.actors{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}.actors button{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 3px #00000014}.actors button[aria-pressed=true]{background:var(--ink);color:#fff;font-weight:600}
+.actors{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 12px}.actors button{background:var(--up);color:var(--ink);font-weight:500;box-shadow:0 1px 3px #00000014}.actors button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}
 #old{font-size:19px;color:var(--mut);max-width:62ch;min-height:3em}
 .hand{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:14px 0 18px}
 @media(max-width:860px){.hand{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
-.slot select{width:100%;min-height:44px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:0 8px;font-size:16px}
+.slot select{width:100%;min-height:44px;margin-top:8px;border-radius:10px;border:1px solid var(--line);background:var(--up);color:var(--ink);padding:0 8px;font-size:16px}
 .card{transition:transform .25s}.hand .card:hover{transform:translateY(-4px)}.card{display:block;width:100%;aspect-ratio:63/88;min-height:0;padding:0;background:none;border-radius:20px;perspective:1100px;text-align:center}
 .card>span{display:block;position:relative;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1)}.card[aria-pressed=true]>span{transform:rotateY(180deg)}
 .f,.b{position:absolute;inset:0;border-radius:20px;background:var(--c);color:var(--d);backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;box-shadow:0 2px 6px #0000000f,0 12px 28px #0000001a}
@@ -38,7 +38,7 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heig
 .b strong{font-weight:900;font-size:clamp(14px,1.4vw,18px);line-height:1.2}.b .st{background:var(--c);border-radius:10px;padding:6px 10px;width:100%;font-weight:500;font-size:13px;line-height:1.25}.b .st i{display:block;font-weight:900;font-size:clamp(17px,1.9vw,25px);line-height:1.1}
 .b .cd{margin-top:auto;font-size:13px;line-height:1.3;font-weight:500;color:#14161f}
 @media(max-width:480px){.b .cd{display:none}.b .st{font-size:13px}}
-.acts{display:flex;gap:10px;flex-wrap:wrap}.acts button{background:#dfe3dc;color:var(--ink)}.acts .main{background:var(--blue);color:#fff}
+.acts{display:flex;gap:10px;flex-wrap:wrap}.acts button{background:var(--up);color:var(--ink)}.acts .main{background:var(--blue);color:var(--on)}
 </style>
 <header id="bar"><div class="in top"><h1 data-t="title">Ters saat oyunu</h1><button id="lang">English</button><nav id="tabs"><a href="#game" data-t="n0">Oyun</a><a href="#deck" data-t="n3">Tüm kartlar</a><a href="#hands" data-t="n2">Eller</a><a href="#rules" data-t="n4">Kurallar</a></nav></div></header>
 <section id="game" class="band" data-tab="game"><div class="in">
@@ -52,14 +52,14 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heig
 .rg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:900px){.rg{grid-template-columns:minmax(0,1fr)}}
 #chart{display:block;width:100%;height:480px}#chart text{fill:var(--mut);font-size:13px}#chart .k{fill:var(--ink);font-weight:700}
 #map{display:block;width:100%;aspect-ratio:1/1;background:var(--soft);border-radius:20px}
-.play{display:flex;gap:12px;align-items:center;margin-top:10px}.play input{flex:1;accent-color:var(--kur);min-height:44px}.play button{background:var(--kur);color:#fff}.play output{font-weight:900;font-size:20px;width:3.2em}
+.play{display:flex;gap:12px;align-items:center;margin-top:10px}.play input{flex:1;accent-color:var(--kur);min-height:44px}.play button{background:var(--kur);color:var(--on)}.play output{font-weight:900;font-size:20px;width:3.2em}
 .key{color:var(--mut);font-size:14px;margin:8px 0 0}
 .nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:22px 0 8px;border-top:1px solid var(--line);padding-top:20px}@media(max-width:900px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nums b{display:block;font-weight:700;letter-spacing:-.03em;font-size:clamp(25px,3vw,36px);line-height:1.1}.nums span{font-size:14px;color:var(--mut);display:block;line-height:1.35}.nums .ch b{color:var(--kur)}
 #read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:22px}@media(max-width:760px){#read{grid-template-columns:minmax(0,1fr)}}
-.rd{background:color-mix(in srgb,var(--c) 38%,#fff);color:var(--ink);border-radius:20px;padding:20px 22px}.rd p{margin:0 0 6px}.rd q{font-weight:700;quotes:none}.rd s{color:#3c4050}.rd .ask{border-top:1.5px solid #14161f40;padding-top:8px;margin:8px 0 0;font-weight:500}
+.rd{background:color-mix(in srgb,var(--c) 13%,var(--soft));border-left:4px solid var(--c);color:var(--ink);border-radius:20px;padding:20px 22px}.rd p{margin:0 0 6px}.rd q{font-weight:700;quotes:none}.rd s{color:var(--mut)}.rd .ask{border-top:1px solid color-mix(in srgb,var(--c) 35%,transparent);padding-top:8px;margin:8px 0 0;font-weight:500}
 textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:12px;font-size:16px}
-.save{display:grid;gap:10px;margin-top:22px}.save button,.hb button{background:var(--blue);color:#fff;justify-self:start}
+.save{display:grid;gap:10px;margin-top:22px}.save button,.hb button{background:var(--blue);color:var(--on);justify-self:start}
 </style>
 <section id="rhythm" class="band" data-tab="game"><div class="in">
  <h2 id="rh"></h2><p id="rsub"></p>
@@ -79,8 +79,8 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 <section id="hands" class="band" data-tab="hands" hidden><div class="in"><h2 data-t="hh">Oynanan eller</h2><p id="hsub"></p><div class="hb"><div id="hl" class="hb"></div><button id="copy" data-t="copy">Elleri metin olarak kopyala</button></div></div></section>
 
 <style>
-.fil{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.fil button{background:var(--soft);color:var(--ink)}.fil button[aria-pressed=true]{background:var(--ink);color:#fff}
-#wall{margin:0 0 22px}#wall button{background:var(--blue);color:#fff}#dl h3{grid-column:1/-1;font-size:26px;font-weight:700;letter-spacing:-.02em;margin:18px 0 0}#dl .slot .t{font-size:14px;color:var(--mut);margin:12px 0 6px;line-height:1.35}#dl .slot .t b{color:var(--ink)}#dl .slot .go{background:var(--d);color:#fff}#dl .f,#dl .b{box-shadow:none}#dl .b{box-shadow:inset 0 0 0 9px var(--c)}#dl .slot{background:var(--soft);border-radius:18px;padding:10px 10px 14px}
+.fil{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 18px}.fil button{background:var(--up);color:var(--ink)}.fil button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#wall{margin:0 0 22px}#wall button{background:var(--blue);color:var(--on)}#dl h3{grid-column:1/-1;font-size:26px;font-weight:700;letter-spacing:-.02em;margin:18px 0 0}#dl .slot .t{font-size:14px;color:var(--mut);margin:12px 0 6px;line-height:1.35}#dl .slot .t b{color:var(--ink)}#dl .slot .go{background:var(--d);color:#fff}#dl .f,#dl .b{box-shadow:none}#dl .b{box-shadow:inset 0 0 0 9px var(--c)}#dl .slot{background:var(--soft);border-radius:18px;padding:10px 10px 14px}
 @media(max-width:480px){#dl{gap:10px!important}#dl .slot{padding:6px 6px 12px}#dl .go{padding:0 12px}}
 #dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,232px),1fr));gap:18px}
 .dc{background:var(--c);color:#14161f;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}.dc header{display:flex;justify-content:space-between;color:var(--d);font-weight:700;font-size:14px}.dc header i{font-weight:900;font-size:24px;line-height:1}
@@ -134,7 +134,7 @@ case'dark':return x([`Aynı sipariş eğrisiyle karanlıkta sürüş payı aral�
 case'night':return x([`20:00–02:00 arasında gelen siparişlerin payı: ${pc(sum(d.ord.slice(12))/sum(d.ord))}.`,`${pc(sum(d.ord.slice(12))/sum(d.ord))} of orders fall between 20:00 and 02:00.`]);
 case'join':return x([`08:00–02:00 arasında araçların ortası ${hm(med(G.veh))}, insanların ${hm(med(G.ppl))}, kuryenin ${hm(med(kt))}.`,`Between 08:00 and 02:00 the midpoint is ${hm(med(G.veh))} for vehicles, ${hm(med(G.ppl))} for people and ${hm(med(kt))} for the courier.`]);
 case'net':return x([`Günlük paketli yol: ${nf(sum(b.ld),0)} → ${nf(sum(d.ld),0)} km. Ortalama teslim ${nf(d.dt)} dk.`,`Loaded riding rose from ${nf(sum(b.ld),0)} to ${nf(sum(d.ld),0)} km a day; average delivery takes ${nf(d.dt)} min.`]);
-case'area':return x(["Depo haritaya girdi. Turkuaz alan, deponun 10 dakikada ulaştığı havza; koyu sokaklar ilçe sınırının dışında kalıyor.","The depot is on the map. The teal area is the catchment it reaches in 10 minutes; the dark streets lie outside the district."]);
+case'area':return x(["Depo haritaya girdi. Turkuaz alan, deponun 10 dakikada ulaştığı havza; açık renkli sokaklar ilçe sınırının dışında kalıyor.","The depot is on the map. The teal area is the catchment it reaches in 10 minutes; the pale streets lie outside the district."]);
 case'closed':return x([`Kapalı kurumlara düşen siparişler çıkınca günlük sipariş azalıyor: ${nf(b.n,0)} → ${nf(d.n,0)}.`,`Without orders to closed institutions, ${nf(b.n,0)} orders a day become ${nf(d.n,0)}.`]);
 case'inner':return x(["Haritada iç sokaklar öne çıktı, ana yollar geri çekildi: hareketin son durağı hep iç sokak.","Inner streets came forward on the map and main roads stepped back: every trip ends on an inner street."]);
 case'types':return x([`${nf(d.km[0])} km sokak her saat, ${nf(d.km[1])} km gündüz, ${nf(d.km[2])} km akşam, ${nf(d.km[3])} km gece ağırlıklı kullanılıyor.`,`${nf(d.km[0])} km of street is used at all hours, ${nf(d.km[1])} km mostly by day, ${nf(d.km[2])} km in the evening and ${nf(d.km[3])} km at night.`]);
@@ -155,7 +155,7 @@ function rows(){const o=on(),d=D[mask(o)],b=D[0],n=o.size;
 function chart(o,d,b){const s=$('chart'),W=s.clientWidth||600,l=0,r=W,X=h=>l+(h-8)/18*(r-l);let g='';
  const y1=[34,120],y2=[158,292],y3=[330,440];
  if(o.has('dark'))g+=`<rect x="${X(G.setD)}" y="20" width="${r-X(G.setD)}" height="425" fill="var(--ink)" opacity=".09"/><rect x="${X(G.setJ)}" y="20" width="${r-X(G.setJ)}" height="425" fill="var(--ink)" opacity=".12"/>`;
- if(o.has('night'))g+=`<rect x="${X(20)}" y="20" width="${r-X(20)}" height="425" fill="#1d63c4" opacity=".2"/><text x="${r-4}" y="16" text-anchor="end">20:00–02:00</text>`;
+ if(o.has('night'))g+=`<rect x="${X(20)}" y="20" width="${r-X(20)}" height="425" fill="#7aa2ff" opacity=".2"/><text x="${r-4}" y="16" text-anchor="end">20:00–02:00</text>`;
  const pt=(a,mx,[t,u])=>a.map((v,h)=>[X(8.5+h),u-v/mx*(u-t)]);
  const crv=p=>{let q=`M${l},${p[0][1]} L${p[0]}`;for(let i=1;i<p.length;i++){const m=(p[i-1][0]+p[i][0])/2;q+=` C${m},${p[i-1][1]} ${m},${p[i][1]} ${p[i]}`}return q+` L${r},${p[17][1]}`};
  const area=(p,u)=>crv(p)+` L${r},${u} L${l},${u}Z`;
@@ -164,7 +164,7 @@ function chart(o,d,b){const s=$('chart'),W=s.clientWidth||600,l=0,r=W,X=h=>l+(h-
  const mk=move(d,o),mb=b.ld,mx=Math.max(...mk,...mb,...(o.has('days')?d.days.flat():[]))*1.04;
  if(o.has('ride'))g+=`<path d="${area(pt(mk,mx,y2),y2[1])}" fill="var(--kur2)"/>`;
  g+=`<path d="${area(pt(d.ld,mx,y2),y2[1])}" fill="var(--kur)"/>`;
- if(o.has('days'))d.days.forEach(a=>g+=`<path d="${crv(pt(a,mx,y2))}" fill="none" stroke="#c9a10f" stroke-width="1.6"/>`);
+ if(o.has('days'))d.days.forEach(a=>g+=`<path d="${crv(pt(a,mx,y2))}" fill="none" stroke="#f0c15c" stroke-width="1.6"/>`);
  if(o.has('join'))g+=`<path d="${crv(pt(G.veh,mv,y2))}" fill="none" stroke="var(--city)" stroke-width="3"/><path d="${crv(pt(G.ppl,mp,y2))}" fill="none" stroke="var(--ppl)" stroke-width="3" stroke-dasharray="7 5"/>`;
  if(o.size)g+=`<path d="${crv(pt(mb,mx,y2))}" fill="none" stroke="var(--ink)" stroke-width="1.8" opacity=".55"/>`;
  g+=`<text class="k" x="0" y="${y2[0]-8}">${L(['Kurye yolda','Courier on the road'])}</text><text x="${r}" y="${y2[0]-8}" text-anchor="end">${L(['en çok','peak'])} ${nf(Math.max(...mk),0)} km/${L(['saat','h'])}</text>`;
@@ -174,9 +174,9 @@ function chart(o,d,b){const s=$('chart'),W=s.clientWidth||600,l=0,r=W,X=h=>l+(h-
  for(const h of W<480?[8,12,16,20]:[8,12,16,20,24])g+=`<text x="${X(h)}" y="464" text-anchor="${h===8?'start':'middle'}">${hm(h)}</text><line x1="${X(h)}" x2="${X(h)}" y1="444" y2="449" stroke="var(--mut)"/>`;g+=`<text x="${r}" y="464" text-anchor="end">02:00</text>`;
  s.setAttribute('viewBox',`0 0 ${W} 480`);s.innerHTML=g;s.setAttribute('aria-label',L(['Günün ritmi: kent, yoldaki kurye, boştaki kurye','Rhythm of the day: city, courier on the road, courier idle']));
  const K=[L(['Kent: gri araçlar, kesik turkuaz insanlar.','City: grey is vehicles, dashed teal is people.'])];
- if(o.has('ride'))K.push(L(['Açık ton: paketsiz yol.','Pale tone: unloaded riding.']));if(o.has('rest'))K.push(L(['Boşta: turuncu 5 dakikadan kısa, açık turkuaz 5–20 dakika, koyu turkuaz 20 dakikadan uzun ara.','Idle: orange under 5 minutes, pale teal 5–20, solid teal over 20.']));if(o.has('dark'))K.push(L([`Gölge: karanlık. Gün batımı aralıkta ${hm(G.setD)}, haziranda ${hm(G.setJ)}.`,`Shade: darkness, from ${hm(G.setD)} in December and ${hm(G.setJ)} in June.`]));if(o.has('days'))K.push(L(['Sarı çizgiler: yedi ayrı gün, paketli yol.','Yellow lines: seven separate days, loaded riding.']));$('ckey').textContent=K.join(' ')}
+ if(o.has('ride'))K.push(L(['Soluk ton: paketsiz yol.','Muted tone: unloaded riding.']));if(o.has('rest'))K.push(L(['Boşta: turuncu 5 dakikadan kısa, soluk turkuaz 5–20 dakika, parlak turkuaz 20 dakikadan uzun ara.','Idle: orange under 5 minutes, muted teal 5–20, bright teal over 20.']));if(o.has('dark'))K.push(L([`Açık zemin: karanlık saatler. Gün batımı aralıkta ${hm(G.setD)}, haziranda ${hm(G.setJ)}.`,`Lighter band: darkness, from ${hm(G.setD)} in December and ${hm(G.setJ)} in June.`]));if(o.has('days'))K.push(L(['Sarı çizgiler: yedi ayrı gün, paketli yol.','Yellow lines: seven separate days, loaded riding.']));$('ckey').textContent=K.join(' ')}
 const coreCut=d=>{const u=[...b64(d.use)].filter(v=>v).sort((a,b)=>b-a);let t=sum(u)/2,i=0;while(t>0)t-=u[i++];return u[i-1]};
-const TC=['#5a3aa8','#c9a10f','#c9531a','#1d63c4','','' ],b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const TC=['#b9a5ee','#f0c15c','#f0833f','#7aa2ff','','' ],b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 function map(){if(!D)return;const c=$('map'),W=c.clientWidth,dp=Math.min(2,devicePixelRatio||1);if(!W)return;c.width=c.height=W*dp;const x=c.getContext('2d');x.scale(dp,dp);x.lineCap='round';
  const o=on(),d=D[mask(o)],col=v=>getComputedStyle(document.documentElement).getPropertyValue(v),tmp=(v)=>{c.style.color=`var(${v})`;return getComputedStyle(c).color},ink=tmp('--ink'),kur=tmp('--kur'),lin=tmp('--mut'),grn=tmp('--ppl');
  const z=W/3700,px=v=>W*.5+(v+60)*z,py=v=>W*.5-(v+60)*z,E=G.E,n=E.length/8,h=+$('hr').value,st=streets(o);
@@ -186,7 +186,7 @@ function map(){if(!D)return;const c=$('map'),W=c.clientWidth,dp=Math.min(2,devic
  if(o.has('area')){x.strokeStyle=ink;x.globalAlpha=.75;x.lineWidth=1;x.beginPath();for(let i=0;i<n;i++)if(!E[i*8+6]&&E[i*8+5])seg(i);x.stroke()}
  if(st){const u=d._u||(d._u=b64(d.use)),t=d._t||(d._t=b64(d.ty)),cut=o.has('core')?coreCut(d):0,cs=d._c||(d._c=b64(d.cs)),ty=o.has('types'),inn=o.has('inner');
   for(let i=0;i<n;i++){if(!u[i])continue;const m=E[i*8+4];x.beginPath();x.globalAlpha=inn?(m?.18:.95):.85;x.lineWidth=(.8+Math.sqrt(u[i]/3)*.62)*(W/500)*(inn&&!m?1.5:1);x.strokeStyle=ty?(TC[t[i]]||lin):kur;if(ty&&!TC[t[i]]){x.globalAlpha=.35;x.lineWidth=1}if((o.has('core')&&u[i]<cut)||(o.has('share')&&cs[i]<20)){x.globalAlpha*=.3;x.lineWidth=1}seg(i);x.stroke()}}
- if(o.has('grade')){x.strokeStyle='#7a5a33';x.globalAlpha=.9;x.lineWidth=1.8;x.beginPath();for(let i=0;i<n;i++)if(E[i*8+7]>10)seg(i);x.stroke()}
+ if(o.has('grade')){x.strokeStyle='#c9a27a';x.globalAlpha=.9;x.lineWidth=1.8;x.beginPath();for(let i=0;i<n;i++)if(E[i*8+7]>10)seg(i);x.stroke()}
  const P=d.pts,all=h>=18;x.fillStyle=x.strokeStyle=kur;
  for(let i=0;i<P.length;i+=4){const k=P[i+2];if(!all&&k!==h)continue;if(!st){x.globalAlpha=all?.4:.9;x.lineWidth=all?1:2;x.beginPath();x.moveTo(px(0),py(0));x.lineTo(px(P[i]),py(P[i+1]));x.stroke()}
   x.globalAlpha=1;x.fillStyle=all?kur:ink;x.beginPath();x.arc(px(P[i]),py(P[i+1]),(all?2.2:6)*(o.has('promise')&&P[i+3]>100?2.4:1),0,7);x.fill()}

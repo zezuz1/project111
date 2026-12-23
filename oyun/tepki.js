@@ -153,7 +153,7 @@ family:["Okul çıkış saatinde sokağımızda araç olmasın. Gerisini konuşu
 planner:["Her sokak için bir saat tablosu çizebilirim. Kararı ise birlikte verelim.","I can draw a timetable for every street. But let's decide together."],
 night:["Ortak saat derken yine gündüzü kastetmeyin. Akşam sekiz benim sabahım.","When you say shared clock, don't mean the daytime again. Eight in the evening is my morning."]},
 street:{
-mayor:["Bütün iç sokakları birden onaramam. Hangisinden başlayacağımı bu masa söylesin.","I can't repair every inner street at once. Let this table tell me where to start."],
+mayor:["Ortak kullanımı ilke olarak yazarım. Ama her sokakta dengeyi ayrı kurmam gerekir.","I will write shared use down as a principle. But I have to find the balance street by street."],
 courier:["Sokak motora kapanırsa paketi yürüyerek götürürüm. Ama o süre de verilen sözün içine sayılsın.","If the street closes to motorbikes, I will walk the parcel in. But count that time in the promise."],
 resident:["Sokağım için son sözü orada yaşayanlar söylemeli. Çalışanları da dinlerim.","Those who live on my street should have the last word. I will listen to those who work there too."],
 governor:["İç sokakta hız sınırı isterim. Kimin sokağı olduğu bu kuralı değiştirmez.","I want a speed limit on inner streets. Whose street it is does not change that rule."],

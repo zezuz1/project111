@@ -20,10 +20,8 @@ T12|S12,T0|Dükkânlar kapandıktan sonra sokağın canlı kalması için gece a
 S0|M3,S1,S6|Market, park ve sağlık ocağı her eve yürüme mesafesinde olmalı, bina yoğunluğu artsa bile.|Shops, parks and clinics should be within walking distance of every home, even if density rises.
 S1|M3,L8|Eğimli mahallelerde yatırım önceliği ayrı bir erişim ölçütüyle belirlenmeli.|In hilly neighbourhoods, investment priorities should follow a separate access standard.
 S4|L2,T8|Mahalleyle ilgili kararlarda her gün oradan geçen kuryelerin de oyu olmalı.|Couriers who pass through every day should also have a vote in neighbourhood decisions.
-S4|T0,M9,T3|Bir sokakta orada oturanların rahatı, orada çalışanların işinden önce gelir.|On a street, the comfort of those who live there comes before the work of those who work there.
+S4|T0,M9,T3|Bir sokakta orada oturanların rahatı, orada çalışanların işinden önce gelmemeli. Kent ve sokaklar ortak kullanım alanıdır, bu gözetilmelidir.|On a street, the comfort of those who live there should not come before the work of those who work there. The city and its streets are shared spaces, and this must be respected.
 S5|L3,T8,L2|Teslimat tek tek kapılara göre değil, bütün mahalle düşünülerek planlanmalı.|Delivery should be planned for the whole neighbourhood, not door by door.
-S6|S0,S3,L5|Uzak mahalleye toplu taşıma götürmek, merkezdeki yolları yenilemekten önce gelmeli.|Bringing public transport to distant neighbourhoods should come before renewing roads in the centre.
-S8|S2,S9,M2|Motosikletli kuryeler yalnızca ana yolu kullanmalı, iç sokaklara yürüyerek girmeli.|Motorbike couriers should use only the main road and enter the inner streets on foot.
 S9|L7,M3,S3|Kuryelerin beklediği köşeler, plan analizinde birer iş yeri olarak okunmalı.|The corners where couriers wait should be read as workplaces in the planning analysis.
 S10|L2,L5|Yeni konut projelerinde otopark yerine bakkal ve ortak alan zorunlu tutulmalı.|New housing projects should be required to include a corner shop and shared space instead of parking.
 S10|L2,L5,S5|Plan, kapıya teslimatı değil yürüyerek alışverişi kolaylaştırmalı.|The plan should make it easier to shop on foot, not to get deliveries at the door.

@@ -1,0 +1,32 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Kurucu paneli</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#111214;--ink:#ece7db;--mut:#a3a199;--line:#36383d;--up:#26282c}
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Inter,system-ui,sans-serif}main{max-width:1120px;margin:0 auto;padding:44px 24px 90px}
+h1{font-size:clamp(32px,4vw,46px);letter-spacing:-.03em;line-height:1.1;margin:0 0 8px}h2{font-size:26px;letter-spacing:-.02em;margin:44px 0 4px;color:var(--c)}p{margin:0;max-width:70ch}.mut{color:var(--mut)}
+.L{--c:#f3c9ae;--d:#a3400f}.T{--c:#b9d0ef;--d:#1a55a8}.S{--c:#b2dada;--d:#0a666c}.M{--c:#cfc4ec;--d:#5a3aa8}
+button{font:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #f0833f;outline-offset:2px}
+#fil{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin:26px 0 18px}@media(max-width:860px){#fil{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){#fil{grid-template-columns:minmax(0,1fr)}}
+#fil h3{margin:0 0 8px;font-size:15px;color:var(--c)}#fil div>div,.ch{display:flex;flex-wrap:wrap;gap:6px}
+.w{border-radius:20px;padding:4px 12px;min-height:34px;font-size:14.5px;font-weight:600;background:color-mix(in srgb,var(--c) 15%,var(--bg));color:var(--c)}.w:hover{background:color-mix(in srgb,var(--c) 28%,var(--bg))}.w[aria-pressed=true]{background:var(--c);color:#14161f}.w i{font-style:normal;font-weight:400;opacity:.75;margin-left:5px}
+#st{display:flex;gap:16px;align-items:center;min-height:40px}#all{background:var(--up);color:var(--ink);border-radius:20px;padding:6px 16px;font-weight:600;font-size:15px}
+.r{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,330px);gap:8px 24px;padding:18px 0;border-top:1px solid var(--line);align-items:start}.r .k{font-weight:700;color:var(--c)}.r .s{font-size:19px;line-height:1.4}@media(max-width:860px){.r{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main><h1>Kurucu paneli</h1><p id="msg" class="mut">Açılıyor…</p>
+<div id="app" hidden><p>Her anahtar kelime için bir cümle. Yanında, aynı cümlenin sorgulattığı diğer kelimeler durur.</p><div id="fil"></div><div id="st"><p id="cnt" class="mut" aria-live="polite"></p><button id="all" hidden>Hepsini göster</button></div><div id="list"></div></div></main>
+<script>
+const H={L:'Emek',T:'Zaman',S:'Mekân',M:'Yöntem'},W={L:['Dinlenme','Mola hakkı','Görünmeyen emek','Dönüş yolu','Algoritma','Adalet','Hız baskısı','Beklemek','Yorgunluk','Dayanışma'],T:['Gece','Zirve saat','Gün batımı','Vardiya','Ritim','Hafta sonu','Sessizlik','Acele','Karşılaşma','Mevsim'],S:['Yakınlık','Yokuş','İç sokak','Karanlık mağaza','Mahalle','Kapı önü','Erişim','Ortak sokak','Ana yol','Görünmez yerler'],M:['Ortalama','Sayım','Veri','Harita','Model','Tekrar','Belirsizlik','Yağmur','Ölçülmeyen','Farklı nabızlar']};
+const $=i=>document.getElementById(i),nm=id=>W[id[0]][id[1]],esc=s=>s.replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),hex=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+let R=[],sel='';
+const chip=(id,n)=>`<button class="w ${id[0]}" data-w="${id}" aria-pressed="${sel===id}">${nm(id)}${n==null?'':`<i>${n}</i>`}</button>`,hit=id=>R.filter(r=>r.id===id||r.to.includes(id));
+function draw(){
+ $('fil').innerHTML=Object.keys(H).map(h=>`<div class="${h}"><h3>${H[h]}</h3><div>${W[h].map((_,i)=>chip(h+i,hit(h+i).length)).join('')}</div></div>`).join('');
+ const a=sel?hit(sel):R;$('all').hidden=!sel;$('cnt').textContent=sel?`“${nm(sel)}” ile bağlantılı ${a.length} cümle.`:`${R.length} cümle. Bir kelimeye dokununca yalnızca onunla bağlantılı cümleler kalır; yanındaki sayı kaç cümleyle bağlantılı olduğunu gösterir.`;
+ $('list').innerHTML=Object.keys(H).map(h=>{const b=a.filter(r=>r.id[0]===h);return b.length?`<section class="${h}"><h2>${H[h]}</h2>${b.map(r=>`<div class="r"><div class="k">${nm(r.id)}</div><p class="s">${esc(r.t)}</p><div class="ch">${r.to.map(x=>chip(x)).join('')}</div></div>`).join('')}</section>`:''}).join('')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(b){const inList=$('list').contains(b);sel=sel===b.dataset.w?'':b.dataset.w;draw();if(inList)$('st').scrollIntoView({block:'start'});else document.querySelector(`#fil [data-w="${b.dataset.w}"]`).focus()}else if(e.target.id==='all'){sel='';draw()}});
+async function open_(){const k=location.hash.slice(1);R=[];sel='';$('app').hidden=true;$('msg').hidden=false;
+ if(!/^[0-9a-f]{32}$/.test(k))return $('msg').textContent='Bu sayfa yalnızca kurucu linkiyle açılır.';
+ let raw;try{const q=await fetch('veri.txt?v='+Date.now());if(!q.ok)throw 0;raw=(await q.text()).trim().split('.')}catch{return $('msg').textContent='Cümleler yüklenemedi. Bağlantını kontrol edip sayfayı yenile.'}
+ try{const key=await crypto.subtle.importKey('raw',hex(k),'AES-CBC',false,['decrypt']),b=Uint8Array.from(atob(raw[1]),c=>c.charCodeAt());
+ const t=new TextDecoder('utf-8',{fatal:true}).decode(await crypto.subtle.decrypt({name:'AES-CBC',iv:hex(raw[0])},key,b));
+ R=t.trim().split('\n').map(l=>{const [id,to,s]=l.trim().split('|');return{id,to:to.split(','),t:s}});draw();$('msg').hidden=true;$('app').hidden=false}catch{$('msg').textContent='Link eksik ya da yanlış. Kurucu linkini baştan sona kopyaladığından emin ol.'}}
+addEventListener('hashchange',open_);open_();
+</script></body></html>

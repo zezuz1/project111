@@ -14,7 +14,7 @@ T4|M9,M1|Bir sokağın gündüz ve gece ritimleri farklı okunmalı: gündüz tr
 T5|S4,T8,M14|Mahallenin ana sokağı ile ilgili kararlar aktörlerle beraber verilmeli.|Decisions about the neighbourhood’s main street should be made together with the actors.
 T6|T0,L2,S13|Konut bölgelerinde gece gürültü sınırı olmalı, sınırı aşan depo başka yere taşınmalı.|Residential areas should have a night noise limit, and depots that exceed it should move.
 T8|S5,S4,M9|Mahallelinin, esnafın ve kuryelerin buluşacağı bir meydan otoparktan daha önemli olabilir.|A square where residents, shopkeepers and couriers can meet may matter more than a car park.
-T9|L8,T0|Sokaklar güneşli güne göre değil, kışın karanlık ve yağmurlu gününe göre tasarlanmalı.|Streets should be designed for a dark, rainy winter day, not for a sunny one.
+T9|L8,T0|Sokaklar tüm mevsimlerin şartları gözetilerek tasarlanmalı.|Streets should be designed with the conditions of every season in mind.
 T11|T3,L5|Park, kütüphane ve spor alanları akşam çalışanlar için gece geç saatte de açık olmalı.|Parks, libraries and sports areas should stay open late for people who work evenings.
 T12|S12,T0|Dükkânlar kapandıktan sonra sokağın canlı kalması için gece açık yerlere izin verilmeli.|Places that open at night should be allowed, so the street stays alive after the shops close.
 T14|T0,T6,L2|Gece hareketli bölgeler planda ayrılmalı, konut bölgeleri gece sakin kalmalı.|The plan should set aside areas for night activity and keep residential areas quiet at night.

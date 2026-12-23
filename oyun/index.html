@@ -50,10 +50,18 @@ button,select,textarea{font:inherit;color:inherit}button{cursor:pointer;min-heig
 
 <style>
 .rg{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:28px;align-items:start}@media(max-width:900px){.rg{grid-template-columns:minmax(0,1fr)}}
-#chart{display:block;width:100%;height:480px}#chart text{fill:var(--mut);font-size:13px}#chart .k{fill:var(--ink);font-weight:700}
+#chart{display:block;width:100%;height:400px}#chart text{fill:var(--mut);font-size:13px}#chart .k{fill:var(--ink);font-weight:700}
 #map{display:block;width:100%;aspect-ratio:1/1;background:var(--soft);border-radius:20px}
 .play{display:flex;gap:12px;align-items:center;margin-top:10px}.play input{flex:1;accent-color:var(--kur);min-height:44px}.play button{background:var(--kur);color:var(--on)}.play output{font-weight:900;font-size:20px;width:3.2em}
 #now{margin:10px 0 0;min-height:4.5em;font-weight:500}#now b{color:var(--kur)}#cur{transition:transform .5s ease-out}
+#dif{display:flex;flex-wrap:wrap;gap:4px 18px;margin:6px 0 0;font-size:14px;font-weight:500;min-height:1.5em}#dif i{display:inline-block;width:22px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px}#dif .o{height:0;border-top:3px dashed var(--ink);border-radius:0;vertical-align:4px}
+#dif .g{background:repeating-linear-gradient(135deg,#ffe3c4 0 3px,var(--kur) 3px 6px)}#dif .m{background:repeating-linear-gradient(135deg,#7aa2ff 0 3px,var(--bg) 3px 6px)}
+#mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 0}@media(max-width:560px){#mini{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mc{display:block;width:100%;min-height:0;padding:0;background:none;border-radius:14px;perspective:800px;text-align:left}
+.mc>span{display:grid;height:100%;min-height:128px;transform-style:preserve-3d;transition:transform .5s cubic-bezier(.4,0,.2,1)}.mc[aria-pressed=true]>span{transform:rotateY(180deg)}
+.mf,.mb{grid-area:1/1;display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;color:var(--d);backface-visibility:hidden;-webkit-backface-visibility:hidden;font-size:13.5px;line-height:1.22;font-weight:800;overflow-wrap:break-word}
+.mf{background:var(--c)}.mb{background:#fff;box-shadow:inset 0 0 0 4px var(--c);transform:rotateY(180deg)}.mc em{font-style:normal;font-size:12px;font-weight:700;display:flex;justify-content:space-between;gap:6px}.mb small{margin-top:auto;font-size:12px;font-weight:600;line-height:1.25}.mb small b{font-weight:900;font-size:15px}
+#fx{margin:10px 0 0;font-size:15px;font-weight:500;min-height:3em}
 .key{color:var(--mut);font-size:14px;margin:8px 0 0}
 .nums{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin:22px 0 8px;border-top:1px solid var(--line);padding-top:20px}@media(max-width:900px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .nums b{display:block;font-weight:700;letter-spacing:-.03em;font-size:clamp(25px,3vw,36px);line-height:1.1}.nums span{font-size:14px;color:var(--mut);display:block;line-height:1.35}.nums .ch b{color:var(--kur)}
@@ -64,7 +72,7 @@ textarea{width:100%;min-height:96px;border:1px solid var(--line);border-radius:1
 </style>
 <section id="rhythm" class="band" data-tab="game"><div class="in">
  <h2 id="rh"></h2><p id="rsub"></p>
- <div class="rg"><div><svg id="chart" role="img"></svg><p class="key" id="ckey"></p></div>
+ <div class="rg"><div><svg id="chart" role="img"></svg><p id="dif"></p><div id="mini"></div><p id="fx"></p><p class="key" id="ckey"></p></div>
  <div><canvas id="map" role="img"></canvas><div class="play"><button id="play" data-t="play">Kentin bir gününü izle</button><input id="hr" type="range" min="0" max="18" value="18" aria-label="Saat / Hour"><output id="ho"></output></div><p id="now"></p><p class="key" id="mkey"></p></div></div>
  <div class="nums" id="nums"></div>
  <div id="read"></div>
@@ -123,9 +131,12 @@ const rest=(d,o)=>(o.has('rest')?sum(d.g[2]):sum(d.g.map(sum)))/sum(d.on);
 const face=(c,at,f)=>{const h=c.h,q=CONDS[c.k];return `<button class="card" ${at} aria-pressed="${!!f}" aria-label="${esc(HEADS[h][1-lg])} ${c.n}: ${esc(f?c.r[lg]:c.u[lg])}"><span><span class="f"><i>${c.n}</i><em>${HEADS[h][1-lg]}</em><b><small>Unlearn</small><s>${esc(c.u[lg])}</s></b><u>${c.n}</u></span><span class="b"><small>Relearn</small><strong>${esc(c.r[lg])}</strong>${c.s?`<span class="st"><i>${esc(c.s)}</i>${esc(c.sl[lg])}</span>`:''}<span class="cd">${esc(q[4+lg])}</span></span></span></button>`};
 const slot=h=>{const c=CARDS[S.c[h]];return `<div class="slot ${h}">${face(c,`data-h="${h}"`,S.f[h])}
  <select id="sel${h}" data-s="${h}" aria-label="${L(['Kart seç','Choose card'])}">${CARDS.filter(x=>x.h===h).map(x=>`<option value="${x.i}"${x.i===c.i?' selected':''}>${x.n}. ${esc(x.u[lg])}</option>`).join('')}</select></div>`};
-function drawHand(){$('hand').innerHTML=['L','T','S','M'].map(slot).join('');label()}
+const mini=h=>{const c=CARDS[S.c[h]],t=HEADS[h][1-lg];return `<button class="mc ${h}" data-h="${h}" aria-pressed="${!!S.f[h]}" aria-label="${mlab(h)}"><span><span class="mf"><em><span>${t}</span><span>${c.n}</span></em><s>${esc(c.u[lg])}</s></span><span class="mb"><em><span>Relearn</span><span>${c.n}</span></em>${esc(c.r[lg])}${c.s?`<small><b>${esc(c.s)}</b> ${esc(c.sl[lg])}</small>`:''}</span></span></button>`};
+const mlab=h=>{const c=CARDS[S.c[h]];return esc(`${HEADS[h][1-lg]} ${c.n}: ${S.f[h]?c.r[lg]:c.u[lg]}`)};
+function drawHand(){$('hand').innerHTML=['L','T','S','M'].map(slot).join('');$('mini').innerHTML=['L','T','S','M'].map(mini).join('');label()}
+
 function label(){const n=sum(Object.values(S.f).map(Number));$('flip').textContent=n<4?L(['Kartları aç','Open the cards']):L(['Kartları kapat','Close the cards'])}
-function setCard(h){const b=document.querySelector(`.card[data-h=${h}]`);b.setAttribute('aria-pressed',!!S.f[h]);label()}
+function setCard(h){const b=document.querySelector(`.card[data-h=${h}]`);b.setAttribute('aria-pressed',!!S.f[h]);const m=document.querySelector(`.mc[data-h=${h}]`);m.setAttribute('aria-pressed',!!S.f[h]);m.setAttribute('aria-label',mlab(h).replace(/&quot;/g,'"').replace(/&amp;/g,'&'));label()}
 function find(k,d,b,o){const kt=move(d,o),x=L;switch(k){
 case'curve':return x([`Siparişlerin ortası kaydı: ${hm(med(b.ord))} → ${hm(med(d.ord))}.`,`The midpoint of orders moved from ${hm(med(b.ord))} to ${hm(med(d.ord))}.`]);
 case'rest':return x([`Boş zamanın vardiyadaki payı ${pc(sum(d.g.map(sum))/sum(d.on))}, ama 20 dakikayı geçen kesintisiz araların payı ${pc(sum(d.g[2])/sum(d.on))}. Günde ${nf(d.gn[0],0)} ara 5 dakikadan kısa.`,`Idle time is ${pc(sum(d.g.map(sum))/sum(d.on))} of the shift, but unbroken gaps over 20 minutes make up ${pc(sum(d.g[2])/sum(d.on))}. ${nf(d.gn[0],0)} gaps a day are under 5 minutes.`]);
@@ -148,38 +159,45 @@ case'slope':{const e=D[mask(o)&~4];return x([`Sabit hızla ${nf(e.dt)} dk görü
 default:return x(["Grafik değişmedi. Bu kartın verisi simülasyonda yok; masada konuşun.","The chart did not change. This card has no data in the simulation; talk it through at the table."])}}
 function rows(){ended=false;const o=on(),d=D[mask(o)],b=D[0],n=o.size;
  $('rh').textContent=n?L(['Senin kartlarınla kentin ritmi',"The city's rhythm with your cards"]):L(['Eski varsayımların kenti','The city of the old assumptions']);
- $('rsub').textContent=n?L(['Gri çizgi kartları çevirmeden önceki ritim, renkli alan şimdiki.','The grey line is the rhythm before the cards were flipped, the coloured area is now.']):L(['Tüm kartlar kapalı: kent, vazgeçilmesi gereken varsayımlarla okunuyor. Bir kart çevir.','All cards are face down: the city is read with the assumptions to be unlearned. Flip a card.']);
+ $('rsub').textContent=n?L(['Kesik çizgi kartları çevirmeden önceki ritim, renkli alan şimdiki. Çizgili yerler aradaki fark.','The dashed line is the rhythm before the cards were flipped, the coloured area is now. Striped parts are the difference.']):L(['Tüm kartlar kapalı: kent, vazgeçilmesi gereken varsayımlarla okunuyor. Bir kart çevir.','All cards are face down: the city is read with the assumptions to be unlearned. Flip a card.']);
  const M=[[hm(med(d.ord)),hm(med(b.ord)),L(['siparişlerin ortası','midpoint of orders'])],[nf(sum(move(d,o)),0)+' km',nf(sum(b.ld),0)+' km',L(['günde görünen kurye hareketi','courier movement seen per day'])],[nf(d.dt)+L([' dk',' min']),nf(b.dt)+L([' dk',' min']),L(['ortalama teslim','average delivery'])],[pc(rest(d,o)),pc(rest(b,new Set)),L(['vardiyada dinlenme sayılan süre','share of shift counted as rest'])],[nf(d.tc[0],0)+' · '+nf(Math.min(...d.tc),0),nf(b.tc[0],0)+' · '+nf(Math.min(...b.tc),0),L(['tur: akşam vardiyasının en yoğun ve en az yoğun kuryesi','tours: busiest and least busy courier of the evening shift'])]];
  $('nums').innerHTML=M.map(([v,w,l])=>`<div class="${v!==w?'ch':''}"><b>${v}</b><span>${l}${v!==w?`<br>${L(['önce','before'])} ${w}`:''}</span></div>`).join('');
  const A=ACTORS[S.a];$('read').innerHTML=['L','T','S','M'].filter(h=>S.f[h]).map(h=>{const c=CARDS[S.c[h]];return `<article class="rd ${h}"><p>${L(['Önce sanıyordum:','I used to think:'])} <s>${esc(c.u[lg])}</s></p><p>${L(['Şimdi görüyorum:','Now I see:'])} <q>${esc(c.r[lg])}</q></p><p>${find(c.k,d,b,o)}</p><p class="ask">${esc(A.q[c.k][lg])}</p></article>`}).join('');
  $('nl').textContent=L([A.n[0]+' artık neye farklı bakıyor?','What does the '+A.n[1].toLowerCase()+' see differently now?']);chart(o,d,b);map()}
+// one scale for all 16 open/closed states of the hand, so the old line stays put when a card is flipped
+const TOP=()=>{const k=Object.values(S.c).map(i=>CARDS[i].k);let m=0;for(let q=0;q<16;q++){const o=new Set(k.filter((_,i)=>q>>i&1)),d=D[mask(o)];m=Math.max(m,...move(d,o),...(o.has('days')?d.days.flat():[]))}return m};
 function chart(o,d,b){const s=$('chart'),W=s.clientWidth||600,l=0,r=W,X=h=>l+(h-8)/18*(r-l);let g='';
- const y1=[34,120],y2=[158,292],y3=[330,440];
- if(o.has('dark'))g+=`<rect x="${X(G.setD)}" y="20" width="${r-X(G.setD)}" height="425" fill="var(--ink)" opacity=".09"/><rect x="${X(G.setJ)}" y="20" width="${r-X(G.setJ)}" height="425" fill="var(--ink)" opacity=".12"/>`;
- if(o.has('night'))g+=`<rect x="${X(20)}" y="20" width="${r-X(20)}" height="425" fill="#7aa2ff" opacity=".2"/><text x="${r-4}" y="16" text-anchor="end">20:00–02:00</text>`;
+ const y1=[32,92],y2=[126,256],y3=[290,366];
+ if(o.has('dark'))g+=`<rect x="${X(G.setD)}" y="20" width="${r-X(G.setD)}" height="351" fill="var(--ink)" opacity=".09"/><rect x="${X(G.setJ)}" y="20" width="${r-X(G.setJ)}" height="351" fill="var(--ink)" opacity=".12"/>`;
+ if(o.has('night'))g+=`<rect x="${X(20)}" y="20" width="${r-X(20)}" height="351" fill="#7aa2ff" opacity=".2"/><text x="${r-4}" y="16" text-anchor="end">20:00–02:00</text>`;
  const pt=(a,mx,[t,u])=>a.map((v,h)=>[X(8.5+h),u-v/mx*(u-t)]);
  const crv=p=>{let q=`M${l},${p[0][1]} L${p[0]}`;for(let i=1;i<p.length;i++){const m=(p[i-1][0]+p[i][0])/2;q+=` C${m},${p[i-1][1]} ${m},${p[i][1]} ${p[i]}`}return q+` L${r},${p[17][1]}`};
  const area=(p,u)=>crv(p)+` L${r},${u} L${l},${u}Z`;
  const mv=Math.max(...G.veh),mp=Math.max(...G.ppl);
  g+=`<text class="k" x="0" y="${y1[0]-6}">${L(['Kent','City'])}</text><path d="${area(pt(G.veh,mv,y1),y1[1])}" fill="var(--city)" opacity=".28"/><path d="${crv(pt(G.veh,mv,y1))}" fill="none" stroke="var(--city)" stroke-width="2.5"/><path d="${crv(pt(G.ppl,mp,y1))}" fill="none" stroke="var(--ppl)" stroke-width="2.5" stroke-dasharray="7 5"/>`;
- const mk=move(d,o),mb=b.ld,mx=Math.max(...mk,...mb,...(o.has('days')?d.days.flat():[]))*1.04;
+ const mk=move(d,o),mb=b.ld,mx=TOP()*1.04;
  if(o.has('ride'))g+=`<path d="${area(pt(mk,mx,y2),y2[1])}" fill="var(--kur2)"/>`;
  g+=`<path d="${area(pt(d.ld,mx,y2),y2[1])}" fill="var(--kur)"/>`;
  if(o.has('days'))d.days.forEach(a=>g+=`<path d="${crv(pt(a,mx,y2))}" fill="none" stroke="#f0c15c" stroke-width="1.6"/>`);
  if(o.has('join'))g+=`<path d="${crv(pt(G.veh,mv,y2))}" fill="none" stroke="var(--city)" stroke-width="3"/><path d="${crv(pt(G.ppl,mp,y2))}" fill="none" stroke="var(--ppl)" stroke-width="3" stroke-dasharray="7 5"/>`;
- if(o.size)g+=`<path d="${crv(pt(mb,mx,y2))}" fill="none" stroke="var(--ink)" stroke-width="1.8" opacity=".55"/>`;
+ if(o.size){const N=area(pt(mk,mx,y2),y2[1]),O=area(pt(mb,mx,y2),y2[1]),st=(i,c)=>`<pattern id="${i}" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="3.5" height="7" fill="${c}"/></pattern>`;
+  g+=`<defs>${st('pg','#ffe3c4')}${st('pm','#7aa2ff')}<clipPath id="cn"><path d="${N}"/></clipPath><clipPath id="co"><path d="${O}"/></clipPath></defs><path d="${N}${O}" fill-rule="evenodd" clip-path="url(#cn)" fill="url(#pg)"/><path d="${N}${O}" fill-rule="evenodd" clip-path="url(#co)" fill="url(#pm)"/><path d="${crv(pt(mb,mx,y2))}" fill="none" stroke="var(--bg)" stroke-width="6" opacity=".55"/><path d="${crv(pt(mb,mx,y2))}" fill="none" stroke="var(--ink)" stroke-width="3" stroke-dasharray="9 6"/>`}
+ diff(o,d,b,mk,mb);
  g+=`<text class="k" x="0" y="${y2[0]-8}">${L(['Kurye yolda','Courier on the road'])}</text><text x="${r}" y="${y2[0]-8}" text-anchor="end">${L(['en çok','peak'])} ${nf(Math.max(...mk),0)} km/${L(['saat','h'])}</text>`;
  const tot=d.on.map(v=>v||1),w=(r-l)/18,H=y3[1]-y3[0];
- for(let h=0;h<18;h++){const p=[2,1,0].map(k=>d.g[k][h]/tot[h]);let y=y3[1];const cs=o.has('rest')?[['var(--ppl)',1],['var(--ppl)',.4],['var(--kur)',.75]]:[['var(--ppl)',1],['var(--ppl)',1],['var(--ppl)',1]];p.forEach((v,i)=>{const e=v*H;y-=e;g+=`<rect x="${l+h*w+1.5}" y="${y}" width="${w-3}" height="${Math.max(0,e)}" fill="${cs[i][0]}" opacity="${cs[i][1]}"/>`})}
+ for(let h=0;h<18;h++){const p=[2,1,0].map(k=>d.g[k][h]/tot[h]);let y=y3[1];const cs=o.has('rest')?[['var(--ppl)',1],['var(--ppl)',.4],['var(--kur)',.75]]:[['var(--ppl)',1],['var(--ppl)',1],['var(--ppl)',1]];p.forEach((v,i)=>{const e=v*H;y-=e;g+=`<rect x="${l+h*w+1.5}" y="${y}" width="${w-3}" height="${Math.max(0,e)}" fill="${cs[i][0]}" opacity="${cs[i][1]}"/>`});if(o.size){const q=y3[1]-H*sum(b.g.map(k=>k[h]))/(b.on[h]||1);g+=`<path d="M${l+h*w+1.5} ${q}h${w-3}" stroke="var(--bg)" stroke-width="5"/><path d="M${l+h*w+1.5} ${q}h${w-3}" stroke="var(--ink)" stroke-width="2.5"/>`}}
  g+=`<text class="k" x="0" y="${y3[0]-8}">${L(['Kurye boşta','Courier idle'])}</text><text x="${r}" y="${y3[0]-8}" text-anchor="end">${L(['vardiyanın payı','share of shift'])}</text>`;
- for(const h of W<480?[8,12,16,20]:[8,12,16,20,24])g+=`<text x="${X(h)}" y="464" text-anchor="${h===8?'start':'middle'}">${hm(h)}</text><line x1="${X(h)}" x2="${X(h)}" y1="444" y2="449" stroke="var(--mut)"/>`;g+=`<text x="${r}" y="464" text-anchor="end">02:00</text>`;
- g+=`<g id="cur" data-w="${w}" visibility="hidden"><rect x="0" y="20" width="${w}" height="425" fill="var(--ink)" opacity=".14"/><path d="M${w/2} 20V445" stroke="var(--ink)" stroke-width="2"/></g>`;
- s.setAttribute('viewBox',`0 0 ${W} 480`);s.innerHTML=g;s.setAttribute('aria-label',L(['Günün ritmi: kent, yoldaki kurye, boştaki kurye','Rhythm of the day: city, courier on the road, courier idle']));
+ for(const h of W<480?[8,12,16,20]:[8,12,16,20,24])g+=`<text x="${X(h)}" y="391" text-anchor="${h===8?'start':'middle'}">${hm(h)}</text><line x1="${X(h)}" x2="${X(h)}" y1="370" y2="375" stroke="var(--mut)"/>`;g+=`<text x="${r}" y="391" text-anchor="end">02:00</text>`;
+ g+=`<g id="cur" data-w="${w}" visibility="hidden"><rect x="0" y="20" width="${w}" height="351" fill="var(--ink)" opacity=".14"/><path d="M${w/2} 20V371" stroke="var(--ink)" stroke-width="2"/></g>`;
+ s.setAttribute('viewBox',`0 0 ${W} 400`);s.innerHTML=g;s.setAttribute('aria-label',L(['Günün ritmi: kent, yoldaki kurye, boştaki kurye','Rhythm of the day: city, courier on the road, courier idle']));
  const K=[L(['Kent: gri araçlar, kesik turkuaz insanlar.','City: grey is vehicles, dashed teal is people.'])];
  if(o.has('ride'))K.push(L(['Soluk ton: paketsiz yol.','Muted tone: unloaded riding.']));if(o.has('rest'))K.push(L(['Boşta: turuncu 5 dakikadan kısa, soluk turkuaz 5–20 dakika, parlak turkuaz 20 dakikadan uzun ara.','Idle: orange under 5 minutes, muted teal 5–20, bright teal over 20.']));if(o.has('dark'))K.push(L([`Açık zemin: karanlık saatler. Gün batımı aralıkta ${hm(G.setD)}, haziranda ${hm(G.setJ)}.`,`Lighter band: darkness, from ${hm(G.setD)} in December and ${hm(G.setJ)} in June.`]));if(o.has('days'))K.push(L(['Sarı çizgiler: yedi ayrı gün, paketli yol.','Yellow lines: seven separate days, loaded riding.']));$('ckey').textContent=K.join(' ')}
 const coreCut=d=>{const u=[...b64(d.use)].filter(v=>v).sort((a,b)=>b-a);let t=sum(u)/2,i=0;while(t>0)t-=u[i++];return u[i-1]};
 const TC=['#b9a5ee','#f0c15c','#f0833f','#7aa2ff','','' ],b64=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 // one sentence for the hour on the slider, built from the same series as the chart; at the end of a playback, before and after
+function diff(o,d,b,mk,mb){const up=sum(mk.map((v,h)=>Math.max(0,v-mb[h]))),dn=sum(mk.map((v,h)=>Math.max(0,mb[h]-v))),f=v=>nf(v,0);
+ $('dif').innerHTML=!o.size?'':`<span><i class="o"></i>${L(['Kartlardan önce','Before the cards'])}</span>`+(up>=.5?`<span><i class="g"></i>${L(['Eklenen yol','Added travel'])} +${f(up)} km</span>`:'')+(dn>=.5?`<span><i class="m"></i>${L(['Azalan yol','Reduced travel'])} −${f(dn)} km</span>`:'')+(up<.5&&dn<.5?`<span>${L(['Kurye yolu değişmedi','Courier travel did not change'])}</span>`:'');
+ $('fx').innerHTML=!o.size?L(['Bir karta dokun, etkisini grafikte ve haritada hemen gör.','Tap a card and see its effect on the chart and map at once.']):last&&S.f[last]?`<b>${CARDS[S.c[last]].n}.</b> ${find(CARDS[S.c[last]].k,d,b,o)}`:L(['Açık kartlar birlikte:','Open cards together:'])+` ${L(['kurye yolu','courier travel'])} ${f(sum(mb))} → <b>${f(sum(mk))} km</b>, ${L(['dinlenme sayılan süre','time counted as rest'])} ${pc(rest(b,new Set))} → <b>${pc(rest(d,o))}</b>.`}
 let ended=false;
 const trend=(a,h)=>{const m=Math.max(...a),v=a[h]/m,x=h?v-a[h-1]/m:0;return v>=.88?'top':v<.4&&x<.03?'low':x>.03?'up':x<-.03?'down':'flat'};
 function now(){const o=on(),d=D[mask(o)],b=D[0],h=+$('hr').value,cu=$('cur');
@@ -219,9 +237,11 @@ function drawHands(){$('hsub').textContent=hands.length?L(['Her satır bir el: k
 function text(){document.documentElement.lang=L(['tr','en']);document.querySelectorAll('[data-t]').forEach(e=>e.textContent=TX[e.dataset.t][lg]);$('lang').textContent=L(['English','Türkçe']);$('r1').innerHTML=R1.map(r=>`<li>${r[lg]}</li>`).join('');$('r2').innerHTML=R2.map(r=>`<li>${r[lg]}</li>`).join('')}
 function full(){text();drawActors();drawHand();drawDeck();drawHands();if(D)rows()}
 $('actors').onclick=e=>{const k=e.target.dataset.a;if(!k)return;S.a=k;drawActors();if(D)rows()};
-$('hand').onclick=e=>{const b=e.target.closest('.card');if(!b)return;const h=b.dataset.h;S.f[h]=S.f[h]?0:1;setCard(h);if(D)rows()};
+let last=null;
+const turn=q=>e=>{const b=e.target.closest(q);if(!b)return;const h=b.dataset.h;S.f[h]=S.f[h]?0:1;last=S.f[h]?h:null;setCard(h);if(D)rows()};
+$('hand').onclick=turn('.card');$('mini').onclick=turn('.mc');
 $('hand').onchange=e=>{const h=e.target.dataset.s;if(!h)return;S.c[h]=+e.target.value;S.f[h]=0;drawHand();$('sel'+h).focus();if(D)rows()};
-$('flip').onclick=()=>{const n=sum(Object.values(S.f).map(Number))<4?1:0;for(const h in S.f){S.f[h]=n;setCard(h)}if(D)rows()};
+$('flip').onclick=()=>{const n=sum(Object.values(S.f).map(Number))<4?1:0;for(const h in S.f){S.f[h]=n;setCard(h)}last=null;if(D)rows()};
 $('deal').onclick=()=>{let ks;do{for(const h in S.c){const a=CARDS.filter(c=>c.h===h&&c.i!==S.c[h]);S.c[h]=a[Math.floor(Math.random()*a.length)].i;S.f[h]=0}ks=new Set(Object.values(S.c).map(i=>CARDS[i].k))}while(ks.size<4);$('note').value='';drawHand();if(D)rows()};
 $('fil').onclick=e=>{const b=e.target.closest('[data-f]');if(b){fil=b.dataset.f;drawDeck()}};
 $('allf').onclick=()=>{const all=wf.size<60;wf=new Set(all?CARDS.map(c=>c.i):[]);drawDeck()};

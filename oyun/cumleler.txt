@@ -30,7 +30,7 @@ M2|L8,L7|Platformlar teslimat verilerini belediyeyle ve kuryelerle paylaşmak zo
 M3|T0,T4,S9|Belediye, gece çalışanlar için ayrı bir kent haritası hazırlamalı.|The city should make a separate map for people who work at night.
 M4|L8,L1|Ulaşım kararı yalnızca bilgisayar modeline değil, sokağı kullananların sözüne de dayanmalı.|Transport decisions should rest on what street users say, not only on a computer model.
 M4|M5,M6,T4|Kent planı ortalama insana göre değil, topluluk bütünlüğünü gözeterek yapılmalı.|City plans should be made for the community as a whole, not for the average person.
-M5|M4,T4,M6|Bir sokağın kuralını değiştirmeden önce orayı en az bir yıl izlemeliyiz.|We should watch a street for at least a year before changing its rules.
+M5|M4,T4,M6|Bir sokağın kuralını değiştirmeden önce orayı en az bir yıl izlemeli ve katılımcı planlama yolunu benimsemeliyiz.|Before changing a street’s rules, we should watch it for at least a year and take the path of participatory planning.
 M6|L7,T3|Kent planı kesin olmamalı, mahalle değiştikçe birkaç yılda bir yenilenmeli.|A city plan should not be fixed; it should be renewed every few years as the area changes.
 M9|T4,T1|Sokaklar günün bazı saatlerinde arabalara kapatılıp yayalara ve kuryelere bırakılmalı.|Streets should be closed to cars at certain hours and left to pedestrians and couriers.
 M11|L7,L0,M2|Boş arsaların kullanımına, çevresinde gece ve gündüz çalışanlar da dinlenerek karar verilmeli.|Decisions on empty plots should also hear the people who work nearby, by day and by night.

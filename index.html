@@ -43,6 +43,17 @@ svg{display:block;width:100%;min-width:980px;height:auto;user-select:none}
 .card small{font:600 13px "Inter Tight",sans-serif;color:var(--blue);letter-spacing:.04em}
 .card h2{margin:2px 0 6px;font:800 26px/1.15 "Inter Tight",sans-serif}
 .card p{margin:0 auto;max-width:60ch;font-size:16px}
+/* desktop: the explanation sits above the map; its fixed height keeps the map still while the text changes */
+@media(min-width:701px){
+ #p-map:not([hidden]){display:flex;flex-direction:column;position:relative}#p-map>*{width:100%}
+ #p-map .card{order:1;height:180px;min-height:0;max-width:1600px;margin:0 auto;padding:16px 20px 0;text-align:left}#p-map .card p{margin:0;max-width:72ch;font-size:15.5px;line-height:1.5}
+ #p-map .scroll{order:2}#p-map .key{order:3}
+ #p-map .card.def h2{display:none}
+}
+@media(min-width:1540px){
+ #p-map header{min-height:216px;align-items:start;padding-right:20px}
+ #p-map .card{position:absolute;top:28px;right:calc(max(0px,(100% - 1600px)/2) + 190px);width:clamp(440px,calc(100% - 850px),640px);height:188px;padding:0 0 0 28px;border-left:1px solid var(--faint)}
+}
 .key{max-width:1600px;margin:0 auto;padding:16px 20px 24px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 28px;font:14px "Inter Tight",sans-serif;color:var(--soft);align-items:center}
 .key i{display:inline-block;width:30px;height:0;margin-right:8px;vertical-align:middle}
 @media(prefers-reduced-motion:no-preference){.n{animation:in .6s ease-out backwards}@keyframes in{from{opacity:0}}}
@@ -261,7 +272,7 @@ const tx=(p,a,s)=>{const e=mk('text',a,p);e.textContent=s;return e};
 const wob=(r,k)=>{let s='';for(let i=0;i<=48;i++){const a=i/48*Math.PI*2,rr=r*(1+.035*Math.sin(i*1.3+k)+.02*Math.sin(i*2.9+k));s+=(i?'L':'M')+(Math.cos(a)*rr).toFixed(1)+' '+(Math.sin(a)*rr).toFixed(1)}return s+'Z'};
 const card=$('card'),pb=$('play');
 let B={},E=[],laneEl={},pinned=null,timer=null;
-const setCard=(sm,h,p)=>{card.innerHTML='<small></small><h2></h2><p></p>';card.querySelector('small').textContent=sm;card.querySelector('h2').textContent=h;card.querySelector('p').textContent=p};
+const setCard=(sm,h,p)=>{card.classList.remove('def');card.innerHTML='<small></small><h2></h2><p></p>';card.querySelector('small').textContent=sm;card.querySelector('h2').textContent=h;card.querySelector('p').textContent=p};
 const LN=id=>{const i=L.findIndex(l=>l.id===id);return T[lang].Kol+' '+(i+1)+' · '+L[i].n[lang]};
 function show(id,step){const n=B[id];setCard((step?`${step} / ${J.length} · `:'')+LN(n.ln),n.lb,n.d)}
 function focus(id){svg.classList.add('dim');for(const n of Object.values(B))n.el.classList.toggle('on',n.id===id);
@@ -269,7 +280,7 @@ function focus(id){svg.classList.add('dim');for(const n of Object.values(B))n.el
 function focusLane(l){svg.classList.add('dim');for(const n of Object.values(B))n.el.classList.toggle('on',n.ln===l);
   for(const e of E){const on=B[e.a].ln===l&&B[e.b].ln===l;e.el.classList.toggle('on',on);e.tl&&e.tl.classList.remove('on')}}
 const clear=()=>svg.classList.remove('dim');
-const defCard=()=>setCard(T[lang].cardS,T[lang].cardH,T[lang].cardP);
+const defCard=()=>{setCard(T[lang].cardS,T[lang].cardH,T[lang].cardP);card.classList.add('def')};
 const restore=()=>{card.classList.toggle('pin',!!pinned);if(!pinned){clear();return defCard()}if(pinned.startsWith('L:')){const l=pinned.slice(2);focusLane(l);const o=L.find(x=>x.id===l);setCard(LN(l),o.q[lang].join(' '),o.d[lang])}else{focus(pinned);show(pinned)}};
 function stop(){clearInterval(timer);timer=null;pb.textContent=T[lang].play;card.classList.toggle('pin',!!pinned)}
 const MQ=matchMedia('(max-width:700px)');
